@@ -91,7 +91,7 @@
 		if(highest_votes >= victory_threshold)
 			log_dynamic("Victory threshold ([victory_threshold]) reached! Winner(s): [highest_choices.Join(", ")] with [highest_votes] votes",
 				list("winners" = highest_choices, "votes" = highest_votes))
-			elimination_results += "[highest_choices[1]]以[highest_votes]/[total_voters]票达到获胜阈值！"
+			elimination_results += "[choice_display(highest_choices[1])]以[highest_votes]/[total_voters]票达到获胜阈值！"
 			if(istype(src, /datum/vote/storyteller))
 				SSgamemode.vote_datum.elimination_results = elimination_results.Copy()
 			return highest_choices
@@ -121,7 +121,7 @@
 
 		// Remove the eliminated option from choices
 		choices -= option_to_eliminate
-		elimination_results += "[option_to_eliminate]"
+		elimination_results += "[choice_display(option_to_eliminate)]"
 
 		// Update rankings and redistribute votes
 		var/redistribution_text = "Vote redistribution after eliminating [option_to_eliminate]:\n"
@@ -201,7 +201,7 @@
 	// If we're down to one option, it's the winner
 	if(length(choices) == 1)
 		log_dynamic("Only one option remains: [choices[1]] is the winner!", list("winner" = choices[1]))
-		elimination_results += "[choices[1]]"
+		elimination_results += "[choice_display(choices[1])]"
 		if(istype(src, /datum/vote/storyteller))
 			SSgamemode.vote_datum.elimination_results = elimination_results.Copy()
 		return list(choices[1])

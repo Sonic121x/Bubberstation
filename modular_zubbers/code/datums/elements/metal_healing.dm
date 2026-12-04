@@ -32,8 +32,8 @@
 	if(!do_after(attacker, 1 SECONDS, holder))
 		return
 	if(material.use(1))
-		to_chat(attacker, span_warning("You feed metal to [holder] to heal them!"))
+		to_chat(attacker, span_warning("你给 [holder] 喂了些金属，帮助其修复身体！"))
 		holder.adjust_brute_loss(-10, forced = TRUE)
 		holder.adjust_fire_loss(-10, forced=TRUE)
 		if(holder.health >= holder.maxHealth)
-			to_chat(attacker, span_notice("[holder] can no longer integrate material into their mass!"))
+			to_chat(attacker, span_notice("[holder] 的身体已经无法再吸收材料了！"))

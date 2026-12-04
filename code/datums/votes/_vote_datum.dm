@@ -218,7 +218,7 @@
 				percentage_text += "[text]%"
 			else
 				percentage_text = "    0%"
-			returned_text += "[percentage_text] | [span_bold(option)]: [choices[option]]"
+			returned_text += "[percentage_text] | [span_bold(choice_display(option))]: [choices[option]]"
 
 	if(!real_winner) // vote has no winner or cannot be won, but still had votes
 		return returned_text
@@ -242,9 +242,9 @@
 	if(length(all_winners) > 1)
 		returned_text += "\n[span_bold("票数相同的选项：")]"
 		for(var/a_winner in all_winners)
-			returned_text += "\n\t[a_winner]"
+			returned_text += "\n\t[choice_display(a_winner)]"
 
-	returned_text += span_bold("\n投票结果：[real_winner]")
+	returned_text += span_bold("\n投票结果：[choice_display(real_winner)]")
 	return returned_text
 
 /**

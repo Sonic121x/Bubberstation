@@ -100,8 +100,8 @@
 		var/player_pop = SSgamemode.get_correct_popcount()
 		var/pop_required = SSgamemode.min_pop_thresholds[track]
 		if(player_pop < pop_required)
-			message_admins("故事讲述者因人口不足，未能为 [track] 轨道挑选事件。（要求： [track] 需要 [pop_required] 名活跃玩家。当前：[player_pop]）")
-			log_admin("故事讲述者因人口不足，未能为 [track] 轨道挑选事件。（要求： [track] 需要 [pop_required] 名活跃玩家。当前：[player_pop]）")
+			message_admins("[chinese_storyteller_track_display(track)]轨道需要 [pop_required] 名活跃玩家，目前只有 [player_pop] 名，本次跳过。")
+			log_admin("[chinese_storyteller_track_display(track)]轨道需要 [pop_required] 名活跃玩家，目前只有 [player_pop] 名，本次跳过。")
 			SSgamemode.event_track_points[track] *= TRACK_FAIL_POINT_PENALTY_MULTIPLIER
 			return
 		calculate_weights(track)
@@ -118,8 +118,8 @@
 				log_dynamic("[event] 不符合纳入标准，已跳过。")
 		///If we didn't get any events, remove the points inform admins and dont do anything
 		if(!length(valid_events))
-			message_admins("故事讲述者未能为 [track] 轨道挑选事件。")
-			log_admin("故事讲述者未能为 [track] 轨道挑选事件。")
+			message_admins("故事讲述者未能为 [chinese_storyteller_track_display(track)] 轨道挑选事件。")
+			log_admin("故事讲述者未能为 [chinese_storyteller_track_display(track)] 轨道挑选事件。")
 			SSgamemode.event_track_points[track] *= TRACK_FAIL_POINT_PENALTY_MULTIPLIER
 			return
 		picked_event = pick_weight(valid_events)
@@ -139,8 +139,8 @@
 	if(!bought_event.roundstart)
 		total_cost *= (1 - (rand(0, cost_variance) / 100)) //Apply cost variance if not roundstart event
 	mode.event_track_points[track] = max(0, mode.event_track_points[track] - total_cost)
-	message_admins("故事讲述者已在 [track] 轨道上购买并触发了 [bought_event] 事件，消耗 [total_cost] 点数。")
-	log_admin("故事讲述者已在 [track] 轨道上购买并触发了 [bought_event] 事件，消耗 [total_cost] 点数。")
+	message_admins("故事讲述者已在 [chinese_storyteller_track_display(track)] 轨道上购买并触发了 [bought_event] 事件，消耗 [total_cost] 点数。")
+	log_admin("故事讲述者已在 [chinese_storyteller_track_display(track)] 轨道上购买并触发了 [bought_event] 事件，消耗 [total_cost] 点数。")
 	if(bought_event.roundstart)
 		log_dynamic("故事讲述者根据权重抽取选定了回合开始事件 [bought_event]！")
 		mode.TriggerEvent(bought_event)

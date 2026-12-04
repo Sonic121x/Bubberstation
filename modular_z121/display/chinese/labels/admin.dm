@@ -1,3 +1,26 @@
+/datum/vote/proc/choice_display(value)
+	return value
+
+/datum/vote/storyteller/choice_display(value)
+	return chinese_storyteller_display(value)
+
+/proc/chinese_storyteller_display(value)
+	var/static/list/labels = list(
+		"Light (Low Event/Antag Rolls)" = "轻度（事件/反派抽取较少）",
+		"Fragile (Mid-Low Event/Antag Rolls)" = "脆弱（事件/反派抽取中低）",
+		"Default Andy (Normal Event/Antag Rolls)" = "默认安迪（正常事件/反派抽取）",
+		"Bomb (Destructive Event Focus)" = "爆破（侧重破坏性事件）",
+		"Heavy (Crew Antag Spawns Focus)" = "重度（侧重船员反派生成）",
+		"Enemy Within (Crew Antag Spawns Ultra-Focus)" = "内鬼（船员反派生成极致侧重）",
+		"Swarm (Hostile NPC Focus)" = "蜂群（侧重敌对 NPC）",
+		"Whimsy (Low Events, Silly Focus)" = "奇趣（事件较少，偏重搞怪）",
+	)
+	return labels[value] || value
+
+/proc/chinese_storyteller_track_display(value)
+	var/static/list/labels = list("Mundane" = "日常事件", "Moderate" = "中等事件", "Major" = "重大事件", "Crewset" = "船员反派事件", "Ghostset" = "幽灵反派事件")
+	return labels[value] || value
+
 /proc/chinese_batch_four_admin_display(value)
 	var/static/list/names
 	if(isnull(names))

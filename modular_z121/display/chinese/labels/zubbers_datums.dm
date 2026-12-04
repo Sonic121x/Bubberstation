@@ -2,6 +2,7 @@
 	var/static/list/display_names
 	if(isnull(display_names))
 		display_names = list(
+			"Theobromine Intolerance" = "可可碱不耐受",
 			"Hydraulic Leak" = "液压泄漏", "Dusting Sickness" = "化灰症", "Brain Degeneration" = "脑退化症", "Positronic Cascade Anomaly" = "正电子级联异常",
 			"Criminal Underworlder" = "犯罪地下世界成员", "Dirty" = "污垢缠身", "Gifted" = "天赋异禀", "Heavy Sleeper" = "沉睡者", "Small" = "小个子", "Microsized" = "微型体格", "Microscopic" = "极微体格",
 			"Nerve Stapled" = "神经钉植入", "Permanent Limp" = "永久跛行", "Unrobust Brain" = "脆弱大脑", "Aphrodisiacal Bite" = "催情之咬", "Body Morpher" = "身体塑形者", "Death Consequences" = "死亡后遗症",

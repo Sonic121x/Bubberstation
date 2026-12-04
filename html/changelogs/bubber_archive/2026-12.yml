@@ -1,23 +1,23 @@
 2026-12-01:
   Arturlang:
-  - bugfix: med console no longer BSOD's
-  - rscadd: projectiles might be a bit less laggy now
+  - bugfix: 医疗终端不会再蓝屏。
+  - rscadd: 大量投射物同时飞行时，卡顿可能会有所减轻。
   Bm0n:
-  - bugfix: Cat tails are able to wag again
+  - bugfix: 猫尾巴又能摇动了。
   StrangeWeirdKitten:
-  - rscadd: Proteans have been switched from an arbitrary metal value to nutrition.
-      They still eat metal.
-  - rscadd: Protean suits now have a seperate cell charge. They begin with a super-capacity
-      cell (200kj).
-  - rscadd: Proteans have the ability to convert nutrition to cell charge inside their
-      suit. Better cells give more kJ's per point of nutrition.
-  - balance: Protean health regeneration has been modified. You lose 2.5x the amount
-      of nutrition per point of health healed.
-  - bugfix: Protean suits are no longer infinite power.
+  - rscadd: 普罗蒂安改用营养值衡量金属储量，
+      仍然靠吃金属补充营养。
+  - rscadd: 普罗蒂安的外骨骼现在独立储电，初始配有一块
+      200 kJ 的超容量电池。
+  - rscadd: 普罗蒂安可以消耗营养给外骨骼电池充电。
+      电池越好，每点营养转化的电能就越多。
+  - balance: 调整了普罗蒂安的再生消耗。
+      每恢复 1 点生命值消耗 2.5 点营养。
+  - bugfix: 普罗蒂安外骨骼不再拥有无限电力。
   thegrb93:
-  - bugfix: Make emote panel accessible again
-  - bugfix: Make View Skills button accessible again
+  - bugfix: 恢复了表情面板入口。
+  - bugfix: 恢复了“查看技能”按钮。
 2026-12-02:
   SapphoQueer:
-  - bugfix: Moves a mistakenly placed wall mounted space heater from a roundstart
-      techweb, to experimental tools.
+  - bugfix: 壁挂式暖风机原本被误列为开局科技，
+      现已移至实验工具节点。

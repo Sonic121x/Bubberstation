@@ -1,10 +1,10 @@
 /datum/quirk/theobromine_intolerance
 	name = "Theobromine Intolerance"
-	desc = "Your physiology is unable to digest theobromine properly, resulting in toxin build-up if cocoa products are consumed."
+	desc = "你的身体无法正常代谢可可碱。食用可可制品会让毒素在体内积聚。"
 	value = -1
-	medical_record_text = "Patient's physiology is unable to process theobromine. Excessive consumption will lead to fatal toxin build-up."
-	gain_text = span_danger("You feel like eating chocolate is a bad idea.")
-	lose_text = span_notice("You feel like eating chocolate is a great idea!")
+	medical_record_text = "患者无法代谢可可碱，摄入过量可导致致命的毒素积聚。"
+	gain_text = span_danger("你觉得还是别吃巧克力为妙。")
+	lose_text = span_notice("你觉得来点巧克力再好不过了！")
 	icon = FA_ICON_COOKIE_BITE
 	mail_goodies = list(/obj/item/food/chocolatebar, /obj/item/reagent_containers/cup/glass/waterbottle/tea) //Tea to remove some of the toxins if you do eat chocolate.
 	species_blacklist = list(SPECIES_VULP)

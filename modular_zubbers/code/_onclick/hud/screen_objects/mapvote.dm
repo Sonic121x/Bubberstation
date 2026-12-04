@@ -193,7 +193,7 @@
 	// Find out if we need to use wide buttons or not. If any choice is longer than 16 characters, we use wide buttons.
 	var/use_wide_buttons = FALSE
 	for(var/choice in choices)
-		if(length(choice) >= 16)
+		if(length(vote.choice_display(choice)) >= 16)
 			use_wide_buttons = TRUE
 			break
 
@@ -352,7 +352,7 @@
 		return
 	choice = wanted_choice
 	theme_color = color_preference
-	maptext = MAPTEXT("<div align='center' valign='middle' style='position:relative;'><font color='[color_preference]'>[choice]</font></div>")
+	maptext = MAPTEXT("<div align='center' valign='middle' style='position:relative;'><font color='[color_preference]'>[SSvote.current_vote?.choice_display(choice) || choice]</font></div>")
 
 /atom/movable/screen/mapvote_button/proc/set_selected(selected)
 	src.selected = selected
@@ -363,7 +363,7 @@
 /atom/movable/screen/mapvote_button/proc/update_theme_color(new_theme_color)
 	theme_color = new_theme_color
 	if(choice)
-		maptext = MAPTEXT("<div align='center' valign='middle' style='position:relative;'><font color='[theme_color]'>[choice]</font></div>")
+		maptext = MAPTEXT("<div align='center' valign='middle' style='position:relative;'><font color='[theme_color]'>[SSvote.current_vote?.choice_display(choice) || choice]</font></div>")
 	set_selected(selected)
 
 /atom/movable/screen/mapvote_button/Click(location, control, params)

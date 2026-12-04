@@ -1,309 +1,309 @@
 2026-11-01:
   ArrisFairburne:
-  - qol: Ghost Cafe visitors now get the Return spell to disappear from the cafe from
-      anywhere
-  - qol: Ghost Cafe visitors now get TRAIT_NO_HUNGER, preventing the hunger message
-      from showing up randomly.
-  - qol: Ghost Cafe visitors now get qdel'd instead of disintegrated if they leave
-      ghost cafe turfs or exit their body, preventing moods based on them from being
-      given to others.
-  - map: Fixed a bug where the Ghost Cafe captain's bedroom had an error image as
-      its floor.
-  - qol: The Ghost Cafe areas no longer occupy like 90% of the total ghost teleport
-      POIs; only the arrival shuttle appears for ghosts.
-  - bugfix: fixed a bug where the sec airlocks would change colors upon destruction
+  - qol: 幽灵咖啡馆的访客现在会获得“返回”法术，
+      在任何地方都能用它离开咖啡馆。
+  - qol: 幽灵咖啡馆的访客现在不会感到饥饿，
+      也不会再无缘无故收到饥饿提示。
+  - qol: 访客离开咖啡馆地面或脱离身体时，
+      系统会直接移除其身体，其他人也就不会
+      因为目睹身体瓦解而受到心情影响。
+  - map: 修正了幽灵咖啡馆船长卧室的地板，
+      现在会显示正确的贴图。
+  - qol: 幽灵的传送地点列表中，咖啡馆只保留抵达穿梭机，
+      不再有近九成的条目都指向咖啡馆。
+  - bugfix: 修复了安保气闸被破坏时变色的问题。
   thegrb93:
-  - bugfix: Fix the air in alleyway and fastfood condos
+  - bugfix: 修复了巷道公寓和快餐公寓的空气问题。
 2026-11-02:
   Arturlang:
-  - rscdel: charges for heretic spells, you need focuses again
+  - rscdel: 移除了异端法术的充能次数，现在施法又需要法器了。
   KateAnbolho:
-  - rscadd: Adds a Wylom order to security's armory.
-  - rscadd: Adds a Lanca goodie
-  - bugfix: the cargo shuttle will no longer brick itself at the concept of an illegal
-      magazine
-  - balance: Increases the .60 Strela's Dest Mod.
+  - rscadd: 安保军械库现在可以订购“破阵”反器材步枪。
+  - rscadd: 新增可单独订购的“骑枪”。
+  - bugfix: 货运穿梭机遇到非法弹匣时，
+      不会再彻底停摆。
+  - balance: 提高了 .60 口径“利箭”的破坏倍率。
   SapphoQueer:
-  - bugfix: Penises no longer render in front of breasts and bellies
+  - bugfix: 修复了阴茎图层盖在胸部和腹部前方的问题。
 2026-11-03:
   NanoCats:
-  - bugfix: ERT members now use their chosen ERT Operative Alias by default instead
-      of a random name.
+  - bugfix: 紧急响应小组成员现在默认使用自己选定的行动代号，
+      原先会被分配一个随机名字。
 2026-11-04:
   SapphoQueer:
-  - rscadd: Gibtonite now can be sold through the cargo shuttle, giving a larger sum
-      of credits depending on how close it was to detonating.
+  - rscadd: 现在可用货运穿梭机出售爆裂矿。
+      越接近引爆时稳住的矿石，卖价越高。
   Swan:
-  - rscadd: The telepathy quirk now gives out a balloon alert if the telepathy mutation
-      is not obtained.
+  - rscadd: 带有心灵感应怪癖的角色如果没能获得对应突变，
+      现在会看到气泡提示。
 2026-11-05:
   NanoCats:
-  - rscadd: Rapid Construction Fabricators can now be opened and hacked to access
-      autolathe contraband designs.
-  - rscadd: The Rapid Construction Fabricator has an internal battery, so it can print
-      without station power.
-  - rscadd: Planetary Ore Thumpers have a very small chance of causing an earthquake
-      while fracking.
-  - rscadd: Restored soup pots to the Rapid Construction Fabricator.
-  - rscadd: Added the field multitool and GAGS for colony tools
-  - balance: The Rapid Construction Fabricator costs more, its tools are slower, and
-      its design list was trimmed
-  - bugfix: Fixed colony wind turbines and Stirling generators to work correctly with
-      the current power system
-  - bugfix: Fixed deployable colony solar panel overlays
-  - bugfix: Made ore thumpers work as intended and improved Ore Thumper usability
-  - bugfix: The colony recycler no longer eats things it shouldn't
-  - bugfix: Fixed infinite biomass from the Colonial Supply Core
-  - qol: DeForest bioregenerator stackables now print a full stack instead of a single
-      item.
-  - image: Updated colony gear sprites
+  - rscadd: 现在可以打开快速建造制造机并破解它，
+      以使用自动车床的违禁设计。
+  - rscadd: 快速建造制造机装上了内置电池，
+      空间站断电时也能打印。
+  - rscadd: 行星捣矿机进行压裂作业时，
+      有极小概率引发地震。
+  - rscadd: 快速建造制造机恢复了汤锅设计。
+  - rscadd: 新增野外多功能工具，殖民地工具现支持灰度配色。
+  - balance: 提高了快速建造制造机的价格，降低了其工具的作业速度，
+      并精简了可制造的设计。
+  - bugfix: 修复了殖民地风力涡轮机和斯特林发电机，
+      使其能与现行供电系统配合工作。
+  - bugfix: 修复了可部署殖民地太阳能板的图层。
+  - bugfix: 修复了捣矿机的功能，让它更容易操作。
+  - bugfix: 殖民地回收机不会再吞掉不该回收的东西。
+  - bugfix: 修复了殖民地补给核心可无限产出生物质的问题。
+  - qol: 德福雷斯特牌生物再生机制造可堆叠物品时，
+      现在一次产出一整叠。
+  - image: 更新了殖民地装备的贴图。
 2026-11-06:
   ArrisFairburne:
-  - rscadd: Woodstock shotguns can now be bought for the security armory in packs
-      of 3
-  - balance: Instead of two renosters and two lesslethal renosters, the armory now
-      spawns three woodstocks and two lesslethal renosters
-  - balance: Adjusted shotgun single-pack order prices (double-barrel 1000cr > 700cr,
-      woodstock 1200cr > 1000cr, renoster 1400cr > 1800cr). The three-packs are priced
-      similarly.
-  - balance: The shotgun ammobelt and ammopouch have been moved into their own cargo
-      orders at 100cr
+  - rscadd: 安保军械库现在能订购伍德斯托克霰弹枪，
+      每组三支。
+  - balance: 军械库原本配备两支犀牛和两支低致命性犀牛，
+      现改为三支伍德斯托克和两支低致命性犀牛。
+  - balance: 调整了霰弹枪单支订购价格。双管霰弹枪从 1000 降至 700 信用点，
+      伍德斯托克从 1200 降至 1000，犀牛从 1400 升至 1800。
+      三支装的价格也作了相应调整。
+  - balance: 霰弹弹药腰带和弹药袋各自成为独立的货运订单，
+      单价均为 100 信用点。
   xPokee:
-  - rscadd: Added the Noble dragon-shark plushie, available from the loadout and Good
-      Clean Fun vendors.
+  - rscadd: 新增高贵龙鲨毛绒玩偶，可在开局装备中选择，
+      也可在纯良娱乐售货机购买。
 2026-11-07:
   KateAnbolho:
-  - bugfix: fixes the lanca
+  - bugfix: 修复了“骑枪”。
   SapphoQueer:
-  - rscadd: Security now gets a lethal sidearm voucher in their lockers as opposed
-      to just the murphy, featuring three whole options!
+  - rscadd: 安保人员的储物柜里现在放着致命副武器兑换券，
+      除了墨菲，还能选择另外两种武器！
 2026-11-08:
   Maia-J:
-  - rscdel: Removed all remnants of antag tickets
-  - rscdel: Disabled pipe carp until we can get them working again
-  - bugfix: non-destructive anomalies no longer have the destructive tag.
-  - balance: Drop pod attacks have had their tracks and weights rebalanced
-  - code_imp: All events are now in the events module
-  - code_imp: Antag prompting is now nested under storyteller
+  - rscdel: 清理了反派票券机制的残留内容。
+  - rscdel: 暂时停用管道鲤鱼，待修复后重新启用。
+  - bugfix: 非破坏性异常不再带有破坏标签。
+  - balance: 调整了空降舱袭击事件的轨道和权重。
+  - code_imp: 所有事件都已移入事件模块。
+  - code_imp: 反派邀请机制现归入故事讲述者模块。
   StrangeWeirdKitten:
-  - rscadd: Adds Wyvern borgs
+  - rscadd: 新增飞龙型机器人。
 2026-11-09:
   Aeri:
-  - bugfix: Company imports ordered from a request console now go to cargo's request
-      list for approval instead of being charged straight to the cargo budget.
+  - bugfix: 通过请求终端订购的公司进口商品现在会进入货运审批列表，
+      等待批准后再从货运预算扣款。
   Robwo:
-  - image: subtly modified window icons
-  - image: resprited newer tiled variants of floors
-  - image: resprited various newer glass floors
+  - image: 微调了窗户图标。
+  - image: 重绘了较新的拼花地板变体。
+  - image: 重绘了多种较新的玻璃地板。
   thegrb93:
-  - rscadd: Oviparity max eggs and egg rate config options
-  - bugfix: Fix xeno queen unable to hive chat
+  - rscadd: 卵生怪癖现在可配置产卵上限和产卵速度。
+  - bugfix: 修复了异形女王无法使用虫巢聊天的问题。
   xPokee:
-  - image: Removed a stray pixel on the 'Cool thigh highs'.
+  - image: 移除了“酷炫过膝袜”贴图上的一个杂点。
 2026-11-11:
   Maia-J:
-  - bugfix: the fleshmind learned from its mistakes and is now more powerful with
-      its reinforcement routine
-  - balance: The secondary message for fake blob happens later.
+  - bugfix: 血肉心智吸取了教训，
+      现在的增援程序更强了。
+  - balance: 推迟了假凝块事件的第二条消息。
   xPokee:
-  - map: Removed the mapped in rat king at the Lavaland Lizard Gas.
+  - map: 移除了熔岩星蜥蜴加油站地图预置的鼠王。
 2026-11-12:
   Maia-J:
-  - bugfix: The fleshdrive also no longer gets stuck on reinforces
+  - bugfix: 血肉驱动器也不会再卡在增援流程了。
   thegrb93:
-  - qol: Add back sleep button in IC tab
+  - qol: 在 IC 标签页恢复了睡眠按钮。
 2026-11-13:
   Odairu:
-  - balance: revert malf weight nerf
+  - balance: 撤销了对故障 AI 出现权重的削弱。
   SapphoQueer:
-  - balance: Flatpacked colony gear can no longer be deployed on station.
-  - balance: The colony core biomass machine can no longer be deployed on station.
+  - balance: 平板包装的殖民地设备不能再在空间站上展开。
+  - balance: 殖民地核心生物质机器不能再部署在空间站上。
   thegrb93:
-  - bugfix: Fix bad caching causing vox/teshari/lizard digitigrade sprites to mix
-      up
+  - bugfix: 修复了缓存错误导致沃克斯、特沙利和蜥蜴人
+      趾行腿贴图相互混用的问题。
 2026-11-14:
   Arturlang:
-  - bugfix: dragons are crusher immune again
+  - bugfix: 龙恢复了对粉碎者的免疫。
   Maia-J:
-  - balance: The wireweed now uses intelligent deployment routines (It lets a player
-      tell it where to spawn)
-  - balance: The wirepriest staff is now nodrop
-  - bugfix: Wireweed conversion hopefully no longer wipes antag datums upon being
-      lost.
-  - bugfix: Wireweed projectiles now contain friend-foe identification routines
-  - bugfix: Wireweed turret targeting now actually targets alive foes.
-  - bugfix: Machine corruption retaliations can now discern friend and foe.
+  - balance: 线缆蔓采用了智能部署程序，
+      也就是说，玩家可以告诉它该在哪里出现。
+  - balance: 线缆祭司的法杖现在无法丢弃。
+  - bugfix: 修复了线缆蔓转化效果消失时可能
+      一并清除反派身份的问题。
+  - bugfix: 线缆蔓的投射物现在能够识别敌我。
+  - bugfix: 线缆蔓炮塔现在会正确瞄准活着的敌人。
+  - bugfix: 受腐化机械在反击时也能识别敌我了。
   SapphoQueer:
-  - bugfix: Cargo imports now support custom descriptions properly again
-  - bugfix: The station restriction to the colony core biomass machine can no longer
-      by bypassed through a flatpacker
-  - bugfix: The frontier kitchen crate now has contents come in its flatpacked forms,
-      as opposed to being fully constructed out of the box.
-  - rscadd: Colony machines unavailable on station now have a description within the
-      cargo console that states that it's not available to be deployed on station.
-  - rscadd: Secmeds also get a sidearm voucher.
+  - bugfix: 货运进口商品重新支持自定义说明。
+  - bugfix: 已无法再通过平板打包机绕过
+      殖民地核心生物质机器的站内部署限制。
+  - bugfix: 边疆厨房货箱里的设备现在以平板包装交付，
+      开箱后需要部署才能使用。
+  - rscadd: 无法在站内部署的殖民地机器，
+      现在会在货运终端的说明中标明这一限制。
+  - rscadd: 安保医师现在也能获得副武器兑换券。
   thegrb93:
-  - bugfix: Broken pod person, synth, and zombie mechanics
+  - bugfix: 修复了豆荚人、合成人和丧尸的相关机制。
   xPokee:
-  - balance: Wire Priest's hoods have welding protection now.
+  - balance: 线缆祭司的兜帽现在提供焊接防护。
 2026-11-15:
   xPokee:
-  - qol: Added in-game documentation to wireweed structures, provided you are converted.
+  - qol: 被转化后，你可以在游戏内查看线缆蔓结构的说明。
 2026-11-16:
   ArrisFairburne:
-  - rscdel: Reverted skyrat description of woodstock shotguns back to the tg description
-  - map: fixed voidraptor's BZ chamber to not use engine BZ
+  - rscdel: 将伍德斯托克霰弹枪的说明从 Skyrat 版恢复为 /tg/ 版。
+  - map: 修复了虚空猛禽号的 BZ 气室误用引擎 BZ 的问题。
   Maia-J:
-  - bugfix: The wirepriest eye now deletes itself after the priest spawns in
-  - code_imp: Checks for wireweed and magical light valid spawning locations got improved.
-  - balance: Wireweed mobs are now spaceproof
+  - bugfix: 线缆祭司生成后，祭司之眼会自行移除。
+  - code_imp: 改进了线缆蔓和魔法光源的生成位置检查。
+  - balance: 线缆蔓生物现在可以在太空生存。
   MrGloopy:
-  - balance: Enforcer Pistol - Increased damage of less lethal projectile from 20
-      to 25. Lethal projectile damage increased from 18 to 20. Projectile speed increased
-      to 1.3, from previous value of 1.25, the default ballistic speed.
-  - balance: Lancer SMG - Increased damage of less lethal projectile from 16 to 18.
-      Lethal projectile damage increased from 14 to 16. Projectile speed increased
-      to 1.3 from previous value of 1.25, the default ballistic speed.
+  - balance: 执法者手枪的低致命性弹伤害由 20 提高至 25，
+      致命弹伤害由 18 提高至 20。
+      弹速从默认的 1.25 提高至 1.3。
+  - balance: 枪骑兵冲锋枪的低致命性弹伤害由 16 提高至 18，
+      致命弹伤害由 14 提高至 16。
+      弹速从默认的 1.25 提高至 1.3。
   SapphoQueer:
-  - qol: The tarkon "creamatorium" has been replaced with a regular crematorium
+  - qol: 塔肯的“冰淇淋焚化炉”已换成普通火葬炉。
 2026-11-17:
   BingusTheClown:
-  - rscadd: Added Traffic Console for Telecomms
-  - rscadd: Two achievements related to the Traffic Console
-  - map: Mapped in consoles (TBD)
-  - code_imp: Lots of scripting to support the Traffic Console
+  - rscadd: 电信系统新增了流量控制台。
+  - rscadd: 新增两项与流量控制台有关的成就。
+  - map: 在地图中放置了控制台，具体位置待定。
+  - code_imp: 新增了支持流量控制台的脚本。
   KateAnbolho:
-  - balance: Tweaks and buffs ERT loadouts!)
+  - balance: 调整并加强了紧急响应小组的装备。
   LeatherGnome:
-  - qol: gave the service autolathe the decal painter
+  - qol: 服务部自动车床现在能制造贴花喷涂器。
   Maia-J:
-  - qol: The wirepriest and their converts can see in the dark
-  - bugfix: The wirepriest eye can now see in the dark.
+  - qol: 线缆祭司和被转化者现在能在黑暗中看清周围。
+  - bugfix: 线缆祭司之眼现在也能在黑暗中视物。
   Robwo:
-  - rscadd: Added UpdatePaths script for wall closet directional presets
-  - map: Added new arcade themed condo
-  - map: moved condo dmm files to _maps/bubber/condos
-  - bugfix: borg yoga mats are no longer in 3/4ths perspective
-  - sound: Added subtle rain ambience for fast_food.dmm and apartment_skyscraper.dmm
+  - rscadd: 新增用于更新壁柜朝向预设的 UpdatePaths 脚本。
+  - map: 新增街机厅主题公寓。
+  - map: 将公寓地图文件移至 _maps/bubber/condos。
+  - bugfix: 机器人用的瑜伽垫不再显示为斜视角。
+  - sound: 为快餐公寓和摩天公寓地图添加了轻柔的雨声。
   slightlyevilpeanut22:
-  - bugfix: thanatorenasia people can now be revived after someone takes the ghost
-      poll
-  - bugfix: death degradation makes you unreviveable with permadeath mode regardless
-      if you were ghosted when it maxxed
-  - rscadd: orbiting a person with thanatorenasia after they went dnr will make them
-      appear as reviveable on senors
-  - rscadd: death degradation permadeath and DNR quirk automatically works with thanatorenasia
-  - rscadd: people that went DNR and can't be revived won't appear in orbit menu,
-      they still can be found in observe verb if you search their name. Those who
-      are dnr and can be revived for ghost role are still showing up in orbit menu
-  - bugfix: clicking refresh death degradation variables no longer instantly resets
-      it to 0
-  - bugfix: going DNR without thanatorenasia now properly frees up
+  - bugfix: 患有死后易魂症的角色在幽灵接受接管邀请后，
+      现在可以正常复活。
+  - bugfix: 在永久死亡模式下，死亡衰退达到上限便无法复活，
+      即便达到上限时你已经出窍。
+  - rscadd: 对已选择拒绝复苏的死后易魂症角色进行环绕后，
+      传感器会将其显示为可以复活。
+  - rscadd: 死亡衰退的永久死亡模式和拒绝复苏怪癖会自动兼容死后易魂症。
+  - rscadd: 已拒绝复苏且无法复活的人不再出现在环绕菜单中，
+      仍可按名字用观察命令找到。已拒绝复苏、但身体
+      仍可复活供幽灵接管的角色继续显示在菜单中。
+  - bugfix: 点击刷新死亡衰退变量时，
+      不会再立刻将其重置为零。
+  - bugfix: 没有死后易魂症的角色现在可以正常完成拒绝复苏流程并释放占用。
   thegrb93:
-  - bugfix: Chaps don't cover genitals anymore.
+  - bugfix: 皮套裤不再遮住生殖器。
   xPokee:
-  - bugfix: Autolathes can accept the components data disks again.
+  - bugfix: 自动车床现在又能读取组件数据盘了。
 2026-11-18:
   Arturlang:
-  - balance: passive/minion/khopesh crashing are reduced to 0.5, with the exception
-      of the humanoid ghoul knowledge being 0.5
+  - balance: 异端的被动能力、仆从和镰剑知识现在只需 0.5 点，
+      人形食尸鬼知识的研究成本也是 0.5 点。
   ibexgoetia:
-  - rscadd: New chicken-flavoured, meat-like products, for all chicken nugget and
-      boneless wing enjoyers!
-  - bugfix: The Organic Rations printer now actually produces synthetic chicken, as
-      opposed to just creating the real thing.
+  - rscadd: 新增几款鸡肉风味的仿肉制品，
+      献给爱吃鸡块和无骨鸡翅的各位！
+  - bugfix: 有机口粮打印机现在会正确产出合成鸡肉，
+      以前打印出来的是真鸡肉。
   thegrb93:
-  - bugfix: Fix security bodysuit name typo
+  - bugfix: 修正了安保紧身衣名称的拼写。
 2026-11-20:
   MintyPhresh:
-  - rscadd: You can now switch the venom of the Aphrodisiacal Bite quirk in-round,
-      by right-clicking the button.
+  - rscadd: 拥有催情之咬怪癖时，现在可以在回合中
+      右键点击按钮切换毒液。
   SapphoQueer:
-  - rscadd: Synthetic Chicken, Eggs, and cornmeal are now printable through the biogenerator.
-  - rscadd: Coco powder and Caramel are now available through the soda dispenser's
-      tier 3 and tier 4 upgrades respectively.
-  - rscadd: The rapid light dispenser is now available through the engineering and
-      service lathes after the construction techweb has been researched.
-  - rscadd: The frontier/colonial clothing is now within the appropriate vendors,
-      most of it through the clothesvend, the medical stuff through the medical's,
-      and the armored stuff through security's.
-  - rscadd: The wallmounted heaters and multi-chargers are now available through the
-      appropriate techwebs.
-  - rscadd: The medipen pouch is now available through the premium tab of the medivend.
-  - rscadd: Cargo can print a frontier disk which will allow the autolathe to print
-      the frontier tools once experimental tools has been researched.
-  - rscadd: Soup pots are once again available in the autolathe
+  - rscadd: 生物质生成器现在可以打印合成鸡肉、鸡蛋和玉米面。
+  - rscadd: 汽水分配器升至三级时可提供可可粉，
+      升至四级时可提供焦糖。
+  - rscadd: 完成建造技术研究后，工程部和服务部的车床
+      都能制造快速照明部署器。
+  - rscadd: 边疆和殖民地服饰现已分配至相应的售货机。
+      大多数服饰在服装售货机供应，医疗用品在医疗售货机供应，
+      护甲在安保售货机供应。
+  - rscadd: 壁挂式暖风机和多槽充电器现在可通过
+      对应的科技节点解锁。
+  - rscadd: 医疗售货机的高级商品栏现在供应医疗注射笔袋。
+  - rscadd: 完成实验工具研究后，货运部可打印边疆设计盘，
+      用于解锁自动车床上的边疆工具。
+  - rscadd: 自动车床又能制造汤锅了。
 2026-11-21:
   thegrb93:
-  - bugfix: Fixes addictions triggering almost instantly for most drugs
+  - bugfix: 修复了大多数药物几乎会立即引发成瘾的问题。
 2026-11-22:
   thegrb93:
-  - qol: Made weed not shake the screen around and say annoying stuff. Also metabolize
-      it slower and give you red eyes.
-  - bugfix: Fix insanely broken atmos from 'plant tank' construction
+  - qol: 大麻不再让画面晃动或弹出恼人的话。现在代谢更慢，
+      还会让你的眼睛发红。
+  - bugfix: 修复了建造“植物储罐”会严重扰乱大气模拟的问题。
 2026-11-23:
   DeliciousPlushie:
-  - bugfix: Replaces the wrong Mining Dock Hangar Door of NorthStar's bridge with
-      Bridge Blast Door.
+  - bugfix: 北极星站舰桥误装了采矿码头机库门，
+      现已换回舰桥防爆门。
 2026-11-24:
   '? No AI was used in this':
-  - balance: Due to advancements at Biological Syndicate Laboratories(tm), enhanced
-      lycans can no longer be wounded, dismembered, or flashed. Due to this, the item
-      is now worth 20 TC.
+  - balance: 得益于辛迪加生物实验室™的进展，强化狼人
+      现在不会受创、断肢或被闪光致盲。
+      该物品的价格相应调整为 20 TC。
   thegrb93:
-  - bugfix: Fix snouted masks
+  - bugfix: 修复了适配长吻的面罩。
 2026-11-25:
   ArrisFairburne:
-  - rscdel: removed passive aggressive comments in the permit HUD item
+  - rscdel: 删除了许可证 HUD 物品说明中阴阳怪气的评论。
 2026-11-26:
   Danielance:
-  - rscadd: added digi sprites to the melon armors
+  - rscadd: 为甜瓜护甲添加了趾行腿贴图。
 2026-11-27:
   Arturlang:
-  - bugfix: eye transparency pref
-  - bugfix: hopefully fix lobby antags
+  - bugfix: 修复了眼睛透明度偏好设置。
+  - bugfix: 尝试修复大厅里的反派分配问题。
 2026-11-29:
   BingusTheClown:
-  - balance: changed NTSL to allow for Silicons to be able to use all but the compile
-      button
+  - balance: 硅基生命现在可以操作 NTSL 控制台，
+      但无法编译脚本。
   Maia-J:
-  - bugfix: Proteans can no longer pick robotic organ quirks
-  - bugfix: Primitive species can no longer pick robotic organ quirks or entombed
-  - code_imp: Cleaned up quirk species blacklists
+  - bugfix: 普罗蒂安无法再选择机械器官类怪癖。
+  - bugfix: 原始物种无法再选择机械器官类怪癖或“甲中囚徒”。
+  - code_imp: 整理了怪癖的物种禁用列表。
   MrGloopy:
-  - rscadd: Ports the "Experiment" tail from Splurt, which in turn was ported from
-      Ratwood. I improved the greyscaling as well. It will show up in tail selection
-      as "Expie".
-  - rscadd: Adds the "Expie" snout sprited by myself (MrGloopy/Myr). Made with 2 pixel
-      tall/wide eyes in mind.
+  - rscadd: 从 Splurt 移植了最早出自 Ratwood 的“实验体”尾巴，
+      并改进了灰度配色。在尾巴选择菜单中，
+      它的名称是“艾克斯派”。
+  - rscadd: 新增由 MrGloopy/Myr 绘制的“艾克斯派”口鼻，
+      适合搭配两像素高或宽的眼睛。
 2026-11-30:
   ArrisFairburne:
-  - qol: the ammo lathe now ejects magazines into your hand when you press the eject
-      button
+  - qol: 在弹药工作台上按下弹出按钮时，
+      弹匣现在会直接交到你手中。
   MrGloopy:
-  - rscadd: All Frontier armour added to Akh Frontier imports, including the tool
-      webbing. The missing clothing and bags have been added to the Clothesmate vendor.
-  - rscadd: Loadout Colonial Webbing to Clothesmate.
-  - rscadd: Added PSC and Military MREs along with the Colonial Thermocup to loadout.
-  - rscadd: Added Frontier Medical Jacket and medical cap to loadout (Unarmoured).
-  - rscadd: M40 Gas Mask to loadout
-  - balance: Removed quick carry from the loadout frontier gloves. Woe.
-  - balance: Increased prices of PSC Surplus CIN armour from 100 to 150. PSC uniform
-      prices increased to 100. Police armour price increased from 100 to 300, Police
-      cap at 250. CIN webbing price increased from 50 to 150.
-  - bugfix: Removed duplicated and cheaper Survival Knife goodie from Blacksteel cargo
-      imports.
-  - bugfix: Cargo Guards are now allowed to take the Imperial Police uniform in loadout.
-  - bugfix: Added thermal protection to Frontier loadout jackets.
-  - bugfix: 'Replaces the Frontier Boots in the clothesmate with the loadout version.
-      The armoured version is available from cargo imports.
+  - rscadd: 阿赫特边疆装备公司的进口目录现已收录全套边疆护甲和工具挂具。
+      服装售货机也已补上缺少的衣物和背包。
+  - rscadd: 服装售货机开始供应开局装备版殖民地挂具。
+  - rscadd: 开局装备新增泛斯拉夫联邦殖民口粮、军用口粮和殖民地保温杯。
+  - rscadd: 开局装备新增无装甲的边疆医疗夹克和医疗帽。
+  - rscadd: 开局装备新增 M40 防毒面具。
+  - balance: 开局装备中的边疆手套失去了快速搬运功能。唉。
+  - balance: 泛斯拉夫联邦剩余物资中的 CIN 护甲从 100 涨至 150，制服涨至 100。
+      警用护甲从 100 涨至 300，警帽现价 250，
+      CIN 挂具从 50 涨至 150。
+  - bugfix: 黑钢工业的进口目录移除了重复上架、
+      售价偏低的生存刀。
+  - bugfix: 货运警卫现在可以在开局装备中选择帝国警察制服。
+  - bugfix: 为开局装备版边疆夹克补上了温度防护。
+  - bugfix: '服装售货机里的边疆靴已换成开局装备版。
+      装甲款可通过货运进口。
 
-      spellcheck Added "(wide)" to the alternate Frontier Radio Headset to differentiate
-      it from the other more easily.'
-  - spellcheck: Edited description of Foreign Colonization Ration to reflect Bubber's
-      lore changes.
-  - code_imp: Nuked Skyrat Loadout "Other" category from orbit, transferred into existing
-      Zubbers equivalent. No data loss should occur. I hope. I plead "Oopsie Daisies"
-      if it does.
+      另为边疆无线电耳机的变体添加了“宽型”字样，
+      方便区分两种款式。'
+  - spellcheck: 更新了外国殖民口粮的说明，
+      使其符合本站的背景设定。
+  - code_imp: Skyrat 开局装备的“其他”分类已经移入 Bubberstation 的对应分类。
+      原有选择应该都能保留，但愿如此。
+      要是真丢了，我只能说一句“哎呀，手滑了”。
   Swan:
-  - code_imp: made storytellers be stored via config jsons rather than hard coded
+  - code_imp: 故事讲述者现改用 JSON 配置文件定义。

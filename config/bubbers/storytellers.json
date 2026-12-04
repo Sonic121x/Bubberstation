@@ -1,8 +1,8 @@
 {
 	"chill": {
 		"name": "Light (Low Event/Antag Rolls)",
-		"desc": "This storyteller will be light on events and antag rolls compared to other storytellers, especially so on ones involving combat, destruction, or chaos. The least hectic storyteller of all, while still having some spice. Best for RP-focused rounds with a few events and antags sprinkled in.",
-		"welcome_text": "If you vote for this storyteller on Ice Box, you have no originality.",
+		"desc": "事件和反派都较少，尤其少有战斗、破坏或混乱。这是最悠闲的故事讲述者，适合想专心扮演角色、偶尔又想碰上点意外的船员。",
+		"welcome_text": "如果你在冰盒站上投给这位故事讲述者，那你可真没创意。",
 		"track_data":[{
 			"Mundane": 1800,
 			"Moderate": 2700,
@@ -21,8 +21,8 @@
 	},
 	"fragile": {
 		"name": "Fragile (Mid-Low Event/Antag Rolls)",
-		"desc": "This storyteller will limit destructive, combat-focused, and chaotic events. Spawns more events than the Light storyteller, but less than Default Andy.",
-		"welcome_text": "Handle with care!",
+		"desc": "破坏、战斗和混乱事件受到限制。事件比“轻度”多，比“默认安迪”少。",
+		"welcome_text": "小心轻放！",
 		"event_repetition_multiplier": 0.5,
 		"track_data":[{
 			"Mundane": 1200,
@@ -40,8 +40,8 @@
 	},
 	"default": {
 		"name": "Default Andy (Normal Event/Antag Rolls)",
-		"desc": "This is the default Storyteller, and the comparison point for every other Storyteller. It's a midpoint between the other event storytellers. Best for an average, varied experience.",
-		"welcome_text": "If I chopped you up in a meat grinder...",
+		"desc": "默认的故事讲述者。其他讲述者的强度都以安迪为基准，适合想体验多种事件、节奏适中的船员。",
+		"welcome_text": "如果我把你丢进绞肉机里剁碎……",
 		"event_repetition_multiplier": 0.6,
 		"starting_point_multipliers":[{
 			"Mundane": 1,
@@ -72,8 +72,8 @@
 	},
 	"bomb": {
 		"name": "Bomb (Destructive Event Focus)",
-		"desc": "This storyteller will try to make more destructive events. For when you have a full engineering team. Or not, because they all cryo'd.",
-		"welcome_text": "Somebody set up us the bomb.",
+		"desc": "破坏性事件更多。最适合工程部人手齐全的时候。或者一个人都没剩下的时候，毕竟他们全钻进冷冻舱了。",
+		"welcome_text": "有人给我们装了个炸弹。",
 		"track_data":[{
 			"Mundane": 1800,
 			"Moderate": 1400,
@@ -90,8 +90,8 @@
 	},
 	"gamer": {
 		"name": "Heavy (Crew Antag Spawns Focus)",
-		"desc": "This storyteller prioritizes combat-based encounters and chaos, although the actual level of chaos may be unpredictable due to player agency. The number of destructive events is reduced.",
-		"welcome_text": "Welcome to the Gamer storyteller. Now with 50% more ahelps!",
+		"desc": "优先安排战斗和混乱事件，破坏性事件较少。场面究竟会有多乱，还得看玩家怎么做。",
+		"welcome_text": "欢迎来到玩家型故事讲述者。现在管理员求助量增加了 50%！",
 		"track_data":[{
 			"Mundane": 1200,
 			"Moderate": 1300,
@@ -110,8 +110,8 @@
 	},
 	"enemy": {
 		"name": "Enemy Within (Crew Antag Spawns Ultra-Focus)",
-		"desc": "This storyteller aims to ensure that there are only crew antagonists while also prioritizing spawns for those antagonist types.",
-		"welcome_text": "Chat, I think there is an imposter among us on this Space Station 13. I have grown suspicious.",
+		"desc": "这位故事讲述者力求只出现船员反派，并优先生成这类反派。",
+		"welcome_text": "各位，我怀疑咱们这座十三号空间站上有个内鬼。越看越可疑。",
 		"votable": 0,
 		"track_data":[{
 			"Mundane": 1200,
@@ -140,8 +140,8 @@
 	},
 	"war": {
 		"name": "Swarm (Hostile NPC Focus)",
-		"desc": "This storyteller heavily prioritizes spawning in NPC antagonists to keep combat roles active in-round, as a supplement to the standard rate of player-controlled antagonists.",
-		"welcome_text": "WAR! HOO! What is it good for? Absolutely NOTHING!",
+		"desc": "玩家反派照常生成，同时大幅增加 NPC 敌人，让战斗岗位整轮都有活干。",
+		"welcome_text": "战争！嘿！它有什么好处？一点都没有！",
 		"track_data":[{
 			"Mundane": 1200,
 			"Moderate": 1350,
@@ -166,8 +166,8 @@
 	},
 	"whimsy": {
 		"name": "Whimsy (Low Events, Silly Focus)",
-		"desc": "This storyteller spawns lots of events, but de-prioritizes combat and chaos, leaving just the mundane ones that won't kill players or cause destruction.",
-		"welcome_text": "I'm just a silly little guy!!!!!!",
+		"desc": "事件很多，但很少涉及战斗和混乱，大多是些不会致人死亡或造成破坏的日常插曲。",
+		"welcome_text": "我只是个傻乎乎的小家伙！！！！！！",
 		"track_data":[{
 			"Mundane": 1200,
 			"Moderate": 1600,

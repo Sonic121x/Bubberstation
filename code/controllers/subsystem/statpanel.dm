@@ -47,7 +47,7 @@ SUBSYSTEM_DEF(statpanels)
 			"已连接：[GLOB.clients.len] | 活跃：[active_players]/[CONFIG_GET(number/hard_popcap)] | 观察中：[observing_players]", // BUBBER EDIT ADDITION - Extra stat panel info
 			"OOC：[GLOB.ooc_allowed ? "启用" : "禁用"]", // BUBBER EDIT ADDITION - Extra stat panel info
 			" ", // BUBBER EDIT ADDITION - Extra stat panel info
-			"故事讲述者：[SSgamemode.storyteller ? SSgamemode.storyteller.name : "无"]", // BUBBER EDIT ADDITION - Extra stat panel info
+			"故事讲述者：[SSgamemode.storyteller ? chinese_storyteller_display(SSgamemode.storyteller.name) : "无"]", // BUBBER EDIT ADDITION - Extra stat panel info
 			"空间站时间：[server_timestamp(format = "YYYY-MM-DD hh:mm:ss", ic_time = TRUE)]",
 			"回合时长：[time2text(real_round_time, "hh:mm:ss", 0)]", // BUBBER EDIT CHANGE - Extra stat panel info - ORIGINAL: "Round Time: [ROUND_TIME()]"
 			"服务器时间：[time2text(world.timeofday, "YYYY-MM-DD hh:mm:ss", world.timezone)]",

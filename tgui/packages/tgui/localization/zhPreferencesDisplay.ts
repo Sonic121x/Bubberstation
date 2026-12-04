@@ -199,7 +199,7 @@ const names: Record<string, string> = {
   dark: '深色', tiger: '虎', 'data shark': '数据鲨', deathshead: '骷髅天蛾',
   deer: '鹿', antler: '鹿角', ear: '耳朵', dipped: '染尖', dog: '狗', dragon: '龙',
   dragonfly: '蜻蜓', earwig: '蠼螋', 'eastern dragon': '东方龙', eevee: '伊布',
-  elephant: '象', 'expie spike': '实验兽尖刺', fairy: '妖精', feathery: '羽毛',
+  elephant: '象', expie: '艾克斯派', 'expie spike': '艾克斯派尖刺', fairy: '妖精', feathery: '羽毛',
   fennec: '耳廓狐', firewatch: '火守蛾', fish: '鱼', floppy: '下垂', fly: '苍蝇',
   fold: '折叠', 'four ears': '四耳', fox: '狐狸', 'full and thick': '浓密厚实',
   'fuzzball antenna': '绒球触角', coloring: '配色', 'fuzzy abdomen': '绒毛腹部',

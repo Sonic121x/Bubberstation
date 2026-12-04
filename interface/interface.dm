@@ -109,7 +109,7 @@ GAME_VERB_HIDDEN(/client, hotkeys_help, "Hotkeys Help")
 
 	GLOB.hotkeys_tgui.ui_interact(mob)
 
-GAME_VERB(/client, emote_panel, "Emote Panel", "IC") // BUBBER EDIT CHANGE - PREVIOUS: GAME_VERB_HIDDEN(/client, emote_panel, "Emote Panel")
+GAME_VERB(/client, emote_panel, "表情面板", "IC") // BUBBER EDIT CHANGE - PREVIOUS: GAME_VERB_HIDDEN(/client, emote_panel, "Emote Panel")
 
 	if(!isliving(mob))
 		to_chat(mob, span_notice("你只能在存活时使用此项！"))
@@ -120,6 +120,6 @@ GAME_VERB(/client, emote_panel, "Emote Panel", "IC") // BUBBER EDIT CHANGE - PRE
 	GLOB.emote_panel.ui_interact(mob)
 
 // BUBBER EDIT ADDITION - Add back missing print levels IC button
-GAME_VERB(/client, view_skills, "View Skills", "IC")
+GAME_VERB(/client, view_skills, "查看技能", "IC")
 	mob.mind?.print_levels(src)
 // BUBBER EDIT END

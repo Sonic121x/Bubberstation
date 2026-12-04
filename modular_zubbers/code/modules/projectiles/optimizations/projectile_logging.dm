@@ -12,10 +12,10 @@
 /datum/controller/subsystem/processing/projectiles/proc/queue_combat_log(atom/user, atom/target, what_done, object, addition)
 	if (!user || !target)
 		return
-	var/postfix = "[object ? " with [object]" : ""][addition ? " [addition]" : ""]"
+	var/postfix = "[object ? "，使用 [object]" : ""][addition ? "， [addition]" : ""]"
 	queue_log(user, "[what_done] [key_name(target)][postfix]", LOG_ATTACK, "red", hp_of = target)
 	if (user != target)
-		queue_log(target, "was [what_done] by [key_name(user)][postfix]", LOG_VICTIM, "orange", log_globally = FALSE, hp_of = target)
+		queue_log(target, "攻击者 [key_name(user)] [what_done] [key_name(target)][postfix]", LOG_VICTIM, "orange", log_globally = FALSE, hp_of = target)
 
 /datum/controller/subsystem/processing/projectiles/proc/queue_log(atom/logged, message, message_type, color, log_globally = TRUE, atom/hp_of)
 	if (!logged)
@@ -37,5 +37,5 @@
 		var/atom/logged = entry[1]
 		var/mob/living/hp_of = entry[6]
 		var/count = entry[7]
-		var/hp = istype(hp_of) ? " (NEWHP: [hp_of.health])" : ""
+		var/hp = istype(hp_of) ? "（当前生命值：[hp_of.health]）" : ""
 		logged.log_message("[entry[2]][hp][count > 1 ? " (x[count])" : ""]", entry[3], color = entry[4], log_globally = entry[5])

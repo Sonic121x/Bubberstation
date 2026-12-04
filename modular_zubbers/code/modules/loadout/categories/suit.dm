@@ -177,7 +177,7 @@
 	item_path = /obj/item/clothing/suit/jacket/frontier_colonist/short/loadout
 
 /datum/loadout_item/suit/frontier_colonist_medical
-	name = "Frontier Medical Jacket"
+	name = "边疆医疗夹克"
 	item_path = /obj/item/clothing/suit/jacket/frontier_colonist/medical/loadout
 
 //Doppler hoodies.

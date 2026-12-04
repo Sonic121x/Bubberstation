@@ -178,7 +178,7 @@
 	item_path = /obj/item/clothing/head/soft/frontier_colonist
 
 /datum/loadout_item/head/soft/frontier_colonist_medical
-	name = "Frontier Medical Cap"
+	name = "边疆医疗帽"
 	item_path = /obj/item/clothing/head/soft/frontier_colonist/medic
 
 /datum/loadout_item/head/skull

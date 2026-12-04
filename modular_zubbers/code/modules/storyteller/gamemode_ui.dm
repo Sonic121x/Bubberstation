@@ -55,7 +55,7 @@
 	for(var/datum/scheduled_event/scheduled as anything in sorted_scheduled)
 		var/time = (scheduled.event.roundstart) ? null : ((scheduled.start_time - world.time) / (1 SECONDS))
 		scheduled_data[scheduled.event.name] = list(
-			"track" = chinese_storyteller_track_display(scheduled.event.track),
+			"track" = scheduled.event.track,
 			"time" = time,
 			"event_type" = scheduled.event.type,
 		)

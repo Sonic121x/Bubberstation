@@ -298,7 +298,7 @@
 		SPECIES_PERK_TYPE = SPECIES_NEUTRAL_PERK,
 		SPECIES_PERK_ICON = FA_ICON_SQUARE_VIRUS,
 		SPECIES_PERK_NAME = "普罗蒂安的异处",
-		SPECIES_PERK_DESC = "普罗蒂安是无机生命体，无法从传统食物中获取营养，而必须摄入金属——主要是铁。 \ 此外，普罗蒂安无法通过手术或药物治愈；它们会随时间自行再生身体，并为此消耗自身的营养。"
+		SPECIES_PERK_DESC = "普罗蒂安是无机生命体，靠摄入金属（主要是铁）获取营养。普通食物无法为它们提供营养，手术和药物也无法治愈它们的伤势。它们会消耗营养，逐渐修复身体。"
 	))
 
 	return perk_descriptions

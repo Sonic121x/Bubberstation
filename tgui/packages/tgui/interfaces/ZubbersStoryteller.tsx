@@ -178,7 +178,7 @@ export const ZubbersStorytellerTrackData = (props) => {
                     act('track_action', { action: 'set_pnts', track: track })
                   }
                 >
-                  {track}
+                  {track_data.name}
                 </Button>
               </Table.Cell>
               <Table.Cell>
@@ -234,7 +234,7 @@ export const ZubbersStorytellerScheduledData = (props) => {
           return (
             <Table.Row key={event_name}>
               <Table.Cell>{event_name}</Table.Cell>
-              <Table.Cell>{event_data.track}</Table.Cell>
+              <Table.Cell>{data.tracks_data[event_data.track]?.name ?? event_data.track}</Table.Cell>
               <Table.Cell>{timeNum ? `${timeNum} 秒` : '回合开始'}</Table.Cell>
               <Table.Cell>
                 <Button

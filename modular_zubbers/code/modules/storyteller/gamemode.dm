@@ -204,7 +204,7 @@ SUBSYSTEM_DEF(gamemode)
 /datum/controller/subsystem/gamemode/proc/storyteller_desc(storyteller_name)
 	for(var/storyteller_type in storytellers)
 		var/datum/storyteller/storyboy = storytellers[storyteller_type]
-		if(chinese_storyteller_display(storyboy.name) != storyteller_name)
+		if(storyboy.name != storyteller_name)
 			continue
 		return storyboy.desc
 
@@ -681,7 +681,7 @@ SUBSYSTEM_DEF(gamemode)
 			continue
 		if((storyboy.population_min && storyboy.population_min > client_amount) || (storyboy.population_max && storyboy.population_max < client_amount))
 			continue
-		choices += chinese_storyteller_display(storyboy.name)
+		choices += storyboy.name
 		///Because the vote subsystem is dumb and does not support any descriptions, we dump them into world.
 		vote_message += "<b>[chinese_storyteller_display(storyboy.name)]</b>"
 		vote_message += "[storyboy.desc]"
@@ -697,7 +697,7 @@ SUBSYSTEM_DEF(gamemode)
 		return
 	for(var/storyteller_type in storytellers)
 		var/datum/storyteller/storyboy = storytellers[storyteller_type]
-		if(chinese_storyteller_display(storyboy.name) == winner_name)
+		if(storyboy.name == winner_name)
 			voted_storyteller = storyteller_type
 			break
 

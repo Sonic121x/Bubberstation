@@ -28,7 +28,7 @@
 	if((length(choices) == 1)) // Only one choice, no need to vote.
 		var/de_facto_winner = choices[1]
 		SSgamemode.storyteller_vote_result(de_facto_winner)
-		to_chat(world, span_boldannounce("由于只剩下一名可投票的故事讲述者，本次投票已被跳过。故事讲述者已更换为 [de_facto_winner]。"))
+		to_chat(world, span_boldannounce("由于只剩下一名可投票的故事讲述者，本次投票已被跳过。故事讲述者已更换为 [choice_display(de_facto_winner)]。"))
 		return FALSE
 
 /datum/vote/storyteller/can_be_initiated(mob/by_who, forced = FALSE)

@@ -11,7 +11,7 @@
 	var/obj/item/stock_parts/power_store/cell = species_modsuit?.get_cell()
 	var/obj/item/organ/stomach/protean/stomach = owner.get_organ_slot(ORGAN_SLOT_STOMACH)
 	var/can_convert = FALSE
-	if(!isnull(owner.get_organ_slot(ORGAN_SLOT_STOMACH)) && cell?.chargerate != 0)
+	if(istype(stomach) && cell?.chargerate) // 自定义修改：仅在装有重构厂和可充电电池时启用转换按钮
 		can_convert = TRUE
 
 	data["metal"] = get_metal()
@@ -61,7 +61,7 @@
 			if(COOLDOWN_FINISHED(src, transform_cooldown)) // Anti-spam
 				COOLDOWN_START(src, transform_cooldown, 1 SECONDS)
 				if(isnull(species_modsuit.wearer))
-					to_chat(owner, span_warning("You need a wearer!"))
+					to_chat(owner, span_warning("需要有人穿上外骨骼才能变形！"))
 					return
 				var/component = species_modsuit.wearer.GetComponent(/datum/component/transformation)
 				if(component)
@@ -81,11 +81,11 @@
 /datum/species/protean/proc/toggle_convert()
 	var/obj/item/organ/stomach/protean/stomach = owner.get_organ_slot(ORGAN_SLOT_STOMACH)
 	playsound(owner, 'sound/machines/click.ogg', 25)
-	if(isnull(stomach))
-		to_chat(owner, span_warning("You don't have a refactory!"))
+	if(!istype(stomach)) // 自定义修改：防止把其他类型的胃当作重构厂操作
+		to_chat(owner, span_warning("你没有重构厂！"))
 		return
-	var/obj/item/stock_parts/power_store/cell/cell = species_modsuit.get_cell()
-	if(cell.chargerate == 0 || isnull(cell))
+	var/obj/item/stock_parts/power_store/cell/cell = species_modsuit?.get_cell() // 自定义修改：允许外骨骼缺失时安全处理转换请求
+	if(!cell?.chargerate) // 自定义修改：电池缺失或不可充电时忽略转换请求
 		return
 	stomach.converting_metal = !stomach.converting_metal
 

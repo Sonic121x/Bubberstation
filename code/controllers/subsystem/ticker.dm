@@ -138,7 +138,7 @@ SUBSYSTEM_DEF(ticker)
 		// BUBBERSTATION EDIT START
 			var/storyteller = CONFIG_GET(string/default_storyteller)
 			if(storyteller)
-				SSgamemode.set_storyteller(storyteller, TRUE)
+				SSgamemode.set_storyteller(findtextEx(storyteller, "/datum/storyteller/") == 1 ? copytext(storyteller, length("/datum/storyteller/") + 1) : storyteller, TRUE) // 自定义修改：兼容旧服务器配置中的故事讲述者类型路径
 			else
 				SSvote.initiate_vote(/datum/vote/storyteller, "故事讲述者投票", forced = TRUE)
 		// BUBBERSTATION EDIT END

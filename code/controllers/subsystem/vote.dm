@@ -348,7 +348,7 @@ SUBSYSTEM_DEF(vote)
 			var/list/choices = list()
 			for(var/key in current_vote.choices)
 				choices += list(list(
-					"name" = key,
+					"name" = key, "displayName" = current_vote.choice_display(key),
 					"votes" = current_vote.choices[key],
 				))
 

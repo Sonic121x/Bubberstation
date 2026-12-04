@@ -177,7 +177,7 @@
 	var/obj/item/stock_parts/power_store/cell = /obj/item/stock_parts/power_store/cell
 
 /obj/item/radio/headset/headset_frontier_colonist/wide
-	name = "frontier radio headset (wide)"
+	name = "边疆无线电耳机（宽型）"
 	worn_icon_state = "radio_wide"
 
 /obj/item/radio/headset/headset_frontier_colonist/Initialize(mapload)
@@ -313,7 +313,7 @@
 
 // Gloves
 /obj/item/clothing/gloves/frontier_colonist/loadout
-	name = "light frontier gloves"
+	name = "轻型边疆手套"
 	siemens_coefficient = 0.50
 	clothing_traits = list()
 
