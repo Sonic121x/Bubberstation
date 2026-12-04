@@ -85,7 +85,7 @@
 /datum/loadout_item/uniform/jumpsuit/imperial_police_uniform
 	name = "帝国警察制服"
 	item_path = /obj/item/clothing/under/colonial/nri_police
-	restricted_roles = list(JOB_WARDEN, JOB_DETECTIVE, JOB_SECURITY_OFFICER, JOB_HEAD_OF_SECURITY, JOB_CORRECTIONS_OFFICER, JOB_SECURITY_MEDIC)
+	restricted_roles = list(ALL_JOBS_SEC, JOB_CUSTOMS_AGENT)
 
 /datum/loadout_item/uniform/jumpsuit/disco
 	name = "超级巨星警察制服"

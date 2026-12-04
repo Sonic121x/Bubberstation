@@ -177,6 +177,10 @@
 	name = "边疆帽"
 	item_path = /obj/item/clothing/head/soft/frontier_colonist
 
+/datum/loadout_item/head/soft/frontier_colonist_medical
+	name = "Frontier Medical Cap"
+	item_path = /obj/item/clothing/head/soft/frontier_colonist/medic
+
 /datum/loadout_item/head/skull
 	name = "骷髅头盔"
 	item_path = /obj/item/clothing/head/helmet/skull/fake

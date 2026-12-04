@@ -11,9 +11,9 @@ SUBSYSTEM_DEF(gamemode)
 	var/list/event_tracks = EVENT_TRACKS
 	/// Our storyteller. He progresses our trackboards and picks out events
 	var/datum/storyteller/storyteller
-	/// Result of the storyteller vote. Defaults to the guide.
-	var/voted_storyteller = /datum/storyteller/default
-	/// List of all the storytellers. Populated at init. Associative from type
+	/// Result of the storyteller vote. Defaults to extended
+	var/voted_storyteller = "extended"
+	/// List of all the storytellers. Populated at init. Associative from short name
 	var/list/storytellers = list()
 	/// Next process for our storyteller. The wait time is STORYTELLER_WAIT_TIME
 	var/next_storyteller_process = 0
@@ -49,23 +49,6 @@ SUBSYSTEM_DEF(gamemode)
 		EVENT_TRACK_MAJOR = MAJOR_MIN_POP,
 		EVENT_TRACK_CREWSET = CREWSET_MIN_POP,
 		EVENT_TRACK_GHOSTSET = GHOSTSET_MIN_POP
-		)
-
-	/// Configurable multipliers for point gain over time.
-	var/list/point_gain_multipliers = list(
-		EVENT_TRACK_MUNDANE = 1,
-		EVENT_TRACK_MODERATE = 1,
-		EVENT_TRACK_MAJOR = 1,
-		EVENT_TRACK_CREWSET = 1,
-		EVENT_TRACK_GHOSTSET = 1
-		)
-	/// Configurable multipliers for roundstart points.
-	var/list/roundstart_point_multipliers = list(
-		EVENT_TRACK_MUNDANE = 1,
-		EVENT_TRACK_MODERATE = 1,
-		EVENT_TRACK_MAJOR = 1,
-		EVENT_TRACK_CREWSET = 1,
-		EVENT_TRACK_GHOSTSET = 1
 		)
 
 	/// Associative list of control events by their track category. Compiled in Init
@@ -130,8 +113,8 @@ SUBSYSTEM_DEF(gamemode)
 		event_pools[track] = list()
 
 	// Populate storytellers
-	for(var/type in subtypesof(/datum/storyteller))
-		storytellers[type] = new type()
+	storytellers["extended"] = new /datum/storyteller/extended	// this one is kind of special. One of a kind, really.
+	load_config_storytellers()
 
 	for(var/type in typesof(/datum/round_event_control))
 		var/datum/round_event_control/event = new type()
@@ -221,7 +204,7 @@ SUBSYSTEM_DEF(gamemode)
 /datum/controller/subsystem/gamemode/proc/storyteller_desc(storyteller_name)
 	for(var/storyteller_type in storytellers)
 		var/datum/storyteller/storyboy = storytellers[storyteller_type]
-		if(storyboy.name != storyteller_name)
+		if(chinese_storyteller_display(storyboy.name) != storyteller_name)
 			continue
 		return storyboy.desc
 
@@ -356,7 +339,6 @@ SUBSYSTEM_DEF(gamemode)
 			if(EVENT_TRACK_GHOSTSET)
 				base_amt = ROUNDSTART_GHOSTSET_BASE
 		var/calc_value = base_amt
-		calc_value *= roundstart_point_multipliers[track]
 		calc_value *= storyteller.starting_point_multipliers[track]
 		calc_value *= (1 + (rand(-storyteller.roundstart_points_variance, storyteller.roundstart_points_variance) / 100))
 		event_track_points[track] = max(0, round(calc_value))
@@ -377,7 +359,7 @@ SUBSYSTEM_DEF(gamemode)
 	if(storyteller_halted)
 		message_admins("警告：由于故事讲述者已暂停，未进行回合开始事件（包括反派）的抽取。")
 		return
-	log_dynamic("正在初始化故事讲述者 [storyteller.name]，使用以下倍率！[english_list_assoc(storyteller.tag_multipliers)]")
+	log_dynamic("正在初始化故事讲述者 [chinese_storyteller_display(storyteller.name)]，使用以下倍率！[english_list_assoc(storyteller.tag_multipliers)]")
 	while(TRUE)
 		if(!storyteller.handle_tracks())
 			break
@@ -680,18 +662,6 @@ SUBSYSTEM_DEF(gamemode)
 
 /// Loads config values from game_options.txt
 /datum/controller/subsystem/gamemode/proc/load_config_vars()
-	point_gain_multipliers[EVENT_TRACK_MUNDANE] = CONFIG_GET(number/mundane_point_gain_multiplier)
-	point_gain_multipliers[EVENT_TRACK_MODERATE] = CONFIG_GET(number/moderate_point_gain_multiplier)
-	point_gain_multipliers[EVENT_TRACK_MAJOR] = CONFIG_GET(number/major_point_gain_multiplier)
-	point_gain_multipliers[EVENT_TRACK_CREWSET] = CONFIG_GET(number/crewset_point_gain_multiplier)
-	point_gain_multipliers[EVENT_TRACK_GHOSTSET] = CONFIG_GET(number/ghostset_point_gain_multiplier)
-
-	roundstart_point_multipliers[EVENT_TRACK_MUNDANE] = CONFIG_GET(number/mundane_roundstart_point_multiplier)
-	roundstart_point_multipliers[EVENT_TRACK_MODERATE] = CONFIG_GET(number/moderate_roundstart_point_multiplier)
-	roundstart_point_multipliers[EVENT_TRACK_MAJOR] = CONFIG_GET(number/major_roundstart_point_multiplier)
-	roundstart_point_multipliers[EVENT_TRACK_CREWSET] = CONFIG_GET(number/crewset_roundstart_point_multiplier)
-	roundstart_point_multipliers[EVENT_TRACK_GHOSTSET] = CONFIG_GET(number/ghostset_roundstart_point_multiplier)
-
 	min_pop_thresholds[EVENT_TRACK_MUNDANE] = CONFIG_GET(number/mundane_min_pop)
 	min_pop_thresholds[EVENT_TRACK_MODERATE] = CONFIG_GET(number/moderate_min_pop)
 	min_pop_thresholds[EVENT_TRACK_MAJOR] = CONFIG_GET(number/major_min_pop)
@@ -711,9 +681,9 @@ SUBSYSTEM_DEF(gamemode)
 			continue
 		if((storyboy.population_min && storyboy.population_min > client_amount) || (storyboy.population_max && storyboy.population_max < client_amount))
 			continue
-		choices += storyboy.name
+		choices += chinese_storyteller_display(storyboy.name)
 		///Because the vote subsystem is dumb and does not support any descriptions, we dump them into world.
-		vote_message += "<b>[storyboy.name]</b>"
+		vote_message += "<b>[chinese_storyteller_display(storyboy.name)]</b>"
 		vote_message += "[storyboy.desc]"
 		vote_message += ""
 	var/finalized_message = "[vote_message.Join("\n")]"
@@ -722,24 +692,24 @@ SUBSYSTEM_DEF(gamemode)
 
 /datum/controller/subsystem/gamemode/proc/storyteller_vote_result(winner_name)
 	/// Find the winner
-	voted_storyteller = winner_name
+	voted_storyteller = null // 自定义修改：仅保存可用于配置查找的键，投票无有效结果时走随机选择
 	if(storyteller)
 		return
 	for(var/storyteller_type in storytellers)
 		var/datum/storyteller/storyboy = storytellers[storyteller_type]
-		if(storyboy.name == winner_name)
+		if(chinese_storyteller_display(storyboy.name) == winner_name)
 			voted_storyteller = storyteller_type
 			break
 
 /datum/controller/subsystem/gamemode/proc/init_storyteller()
 	if(storyteller) // If this is true, then an admin bussed one, don't overwrite it
-		log_dynamic("回合开始的故事讲述者已由管理员设为 [storyteller.name]，投票结果未被采用。")
+		log_dynamic("回合开始的故事讲述者已由管理员设为 [chinese_storyteller_display(storyteller.name)]，投票结果未被采用。")
 		return
 	var/datum/storyteller/storyteller_pick
 	if(!voted_storyteller)
-		storyteller_pick = pick(storytellers)
-		log_dynamic("由于没有投票结果，回合开始随机选中了故事讲述者 [storyteller_pick.name]。")
-		voted_storyteller = storyteller_pick
+		voted_storyteller = pick(storytellers) // 自定义修改：随机选择配置键供回合初始化使用
+		storyteller_pick = storytellers[voted_storyteller] // 自定义修改：通过配置键取得实体以显示名称
+		log_dynamic("由于没有投票结果，回合开始随机选中了故事讲述者 [chinese_storyteller_display(storyteller_pick.name)]。")
 
 	set_storyteller(voted_storyteller)
 	if(vote_datum)
@@ -747,7 +717,7 @@ SUBSYSTEM_DEF(gamemode)
 		var/serialized_vote_results = "[vote_results.Join("\n")]"
 		var/list/vote_result_message = list("方式：排序投票\n\n淘汰顺序：\n[serialized_vote_results]")
 		to_chat(world, custom_boxed_message("purple_box", vote_font("[vote_result_message.Join("\n")]")))
-	to_chat(world, vote_font(fieldset_block("故事讲述者：[storyteller.name]", "[storyteller.welcome_text]", "boxed_message purple_box")))
+	to_chat(world, vote_font(fieldset_block("故事讲述者：[chinese_storyteller_display(storyteller.name)]", "[storyteller.welcome_text]", "boxed_message purple_box")))
 
 	if(vote_datum)
 		QDEL_NULL(vote_datum)
@@ -755,7 +725,7 @@ SUBSYSTEM_DEF(gamemode)
 	// Notify discord about the round's selected storyteller
 	for(var/channel_tag in CONFIG_GET(str_list/channel_announce_new_game))
 		send2chat(
-			new /datum/tgs_message_content("本回合选定的故事讲述者是 [storyteller.name]！"),
+			new /datum/tgs_message_content("本回合选定的故事讲述者是 [chinese_storyteller_display(storyteller.name)]！"),
 			channel_tag,
 		)
 
@@ -772,14 +742,13 @@ SUBSYSTEM_DEF(gamemode)
 		CRASH("Attempted to set an invalid storyteller type: [passed_type].")
 	storyteller = storytellers[passed_type]
 
-	var/datum/storyteller_data/tracks/track_data = storyteller.track_data
-	point_thresholds[EVENT_TRACK_MUNDANE] = track_data.threshold_mundane * CONFIG_GET(number/mundane_point_threshold)
-	point_thresholds[EVENT_TRACK_MODERATE] = track_data.threshold_moderate * CONFIG_GET(number/moderate_point_threshold)
-	point_thresholds[EVENT_TRACK_MAJOR] = track_data.threshold_major * CONFIG_GET(number/major_point_threshold)
-	point_thresholds[EVENT_TRACK_CREWSET] = track_data.threshold_crewset * CONFIG_GET(number/crewset_point_threshold)
-	point_thresholds[EVENT_TRACK_GHOSTSET] = track_data.threshold_ghostset * CONFIG_GET(number/ghostset_point_threshold)
+	point_thresholds[EVENT_TRACK_MUNDANE] = storyteller.track_data[EVENT_TRACK_MUNDANE]
+	point_thresholds[EVENT_TRACK_MODERATE] = storyteller.track_data[EVENT_TRACK_MODERATE]
+	point_thresholds[EVENT_TRACK_MAJOR] = storyteller.track_data[EVENT_TRACK_MAJOR]
+	point_thresholds[EVENT_TRACK_CREWSET] = storyteller.track_data[EVENT_TRACK_CREWSET]
+	point_thresholds[EVENT_TRACK_GHOSTSET] = storyteller.track_data[EVENT_TRACK_GHOSTSET]
 
-	log_admin_private("故事讲述者已切换为 [storyteller.name]。[forced ? "由管理员 ckey [force_ckey] 强制指定" : ""]")
+	log_admin_private("故事讲述者已切换为 [chinese_storyteller_display(storyteller.name)]。[forced ? "由管理员 ckey [force_ckey] 强制指定" : ""]")
 
 /**
  * halt_storyteller
@@ -806,8 +775,8 @@ SUBSYSTEM_DEF(gamemode)
 		return
 	event_track_points[track] = point_thresholds[track]
 	storyteller.handle_tracks()
-	message_admins("[key_name_admin(user)] 已为 [track] 轨道强制触发一个事件。")
-	log_admin_private("故事讲述者轨道 [track] 被 [user.ckey] 强制触发事件")
+	message_admins("[key_name_admin(user)] 已为 [chinese_storyteller_track_display(track)] 轨道强制触发一个事件。")
+	log_admin_private("故事讲述者轨道 [chinese_storyteller_track_display(track)] 被 [user.ckey] 强制触发事件")
 
 /**
  * get_scheduled_by_event_type
@@ -852,6 +821,51 @@ SUBSYSTEM_DEF(gamemode)
 	if(isnull(event_control))
 		event_control = pick_weight(SSgamemode.antag_rerolls)
 	SSgamemode.inject_event(event_control = event_control)
+
+/datum/controller/subsystem/gamemode/proc/load_config_storytellers()
+	var/json_file = file("[global.config.directory]/bubbers/storytellers.json")
+	if (!fexists(json_file))
+		return
+	var/list/storyteller_configs = json_decode(file2text(json_file))
+	for (var/storyteller in storyteller_configs)
+		var/datum/storyteller/new_storyteller = new
+		var/list/var_list = storyteller_configs[storyteller]
+		for (var/variable, value in var_list)
+			switch (variable)
+				if ("name")
+					new_storyteller.name = value
+				if ("desc")
+					new_storyteller.desc = value
+				if ("welcome_text")
+					new_storyteller.welcome_text = value
+				if ("event_repetition_multiplier")
+					new_storyteller.event_repetition_multiplier = value
+				if ("starting_point_multipliers")
+					new_storyteller.starting_point_multipliers = value[1]
+				if ("track_data")
+					new_storyteller.track_data = value[1]
+				if ("roundstart_points_variance")
+					new_storyteller.roundstart_points_variance = value
+				if ("tag_multipliers")
+					new_storyteller.tag_multipliers = value[1]
+				if ("cost_variance")
+					new_storyteller.cost_variance = value
+				if ("guarantees_roundstart_crewset")
+					new_storyteller.guarantees_roundstart_crewset = value
+				if ("disable_distribution")
+					new_storyteller.disable_distribution = value
+				if ("votable")
+					new_storyteller.votable = value
+				if ("population_min")
+					new_storyteller.population_min = value
+				if ("population_max")
+					new_storyteller.population_max = value
+				if ("antag_divisor")
+					new_storyteller.antag_divisor = value
+				if ("storyteller_type")
+					new_storyteller.storyteller_type = value
+
+		storytellers[storyteller] = new_storyteller
 
 ADMIN_VERB(create_antagonist, R_FUN, "生成反派", "给本回合增添一点刺激。", ADMIN_CATEGORY_EVENTS)
 	var/list/available_antags = list()

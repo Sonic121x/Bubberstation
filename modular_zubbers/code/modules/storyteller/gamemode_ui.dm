@@ -8,7 +8,7 @@
 
 /datum/controller/subsystem/gamemode/ui_data(mob/user)
 	var/list/data = list()
-	data["storyteller_name"] = storyteller ? storyteller.name : "无"
+	data["storyteller_name"] = storyteller ? chinese_storyteller_display(storyteller.name) : "无"
 	data["storyteller_halt"] = storyteller_halted
 	data["antag_count"] = GLOB.current_living_antags.len // Switch this up if the calculation for the cap changes (It probably will)
 	data["antag_cap"] = get_antag_cap()
@@ -38,7 +38,7 @@
 		var/next = last_points ? round((upper - lower) / last_points / STORYTELLER_WAIT_TIME * 40 / 6) / 10 : 0
 		var/datum/round_event_control/forced = forced_next_events[track]
 		track_data[track] = list(
-			"name" = "[track]",
+			"name" = chinese_storyteller_track_display(track),
 			"current" = lower,
 			"max" = upper,
 			"next" = next,
@@ -55,7 +55,7 @@
 	for(var/datum/scheduled_event/scheduled as anything in sorted_scheduled)
 		var/time = (scheduled.event.roundstart) ? null : ((scheduled.start_time - world.time) / (1 SECONDS))
 		scheduled_data[scheduled.event.name] = list(
-			"track" = scheduled.event.track,
+			"track" = chinese_storyteller_track_display(scheduled.event.track),
 			"time" = time,
 			"event_type" = scheduled.event.type,
 		)
@@ -68,7 +68,7 @@
 	static_data["events"] = list()
 	for(var/event_category in event_pools)
 		var/list/event_list = event_pools[event_category]
-		static_data["events"][event_category] = list("name" = event_category, "events" = list())
+		static_data["events"][event_category] = list("name" = chinese_storyteller_track_display(event_category), "events" = list())
 		for(var/datum/round_event_control/event as anything in event_list)
 			static_data["events"][event_category]["events"][event.type] = event.generate_ui_data()
 	// Uncategorized shit
@@ -88,7 +88,7 @@
 			var/list/name_list = list()
 			for(var/storyteller_type in storytellers)
 				var/datum/storyteller/storyboy = storytellers[storyteller_type]
-				name_list[storyboy.name] = storyboy.type
+				name_list[chinese_storyteller_display(storyboy.name)] = storyteller_type
 			var/new_storyteller_name = input(usr, "选择新的故事讲述者（将绕过投票结果）：", "故事讲述者")  as null|anything in name_list
 			if(!new_storyteller_name)
 				return
@@ -103,7 +103,7 @@
 					var/track_to_adjust = params["track"]
 					var/num = tgui_input_number(\
 					usr, \
-					"设置 [track_to_adjust] 的事件进度点数",
+					"设置 [chinese_storyteller_track_display(track_to_adjust)] 的事件进度点数",
 					title = "事件进度点数", \
 					default = event_track_points[track_to_adjust], \
 					max_value = point_thresholds[track_to_adjust]*5, \
@@ -151,8 +151,8 @@
 					log_admin_private("[key_name(usr)] 已触发事件 [event.name]。")
 					SSgamemode.TriggerEvent(event)
 				if("force_next")
-					message_admins("[key_name_admin(usr)] 已将 [track] 轨道的下一个事件强制设为 [event.name]。")
-					log_admin_private("[key_name(usr)] 已将 [track] 轨道的下一个事件强制设为 [event.name]。")
+					message_admins("[key_name_admin(usr)] 已将 [chinese_storyteller_track_display(track)] 轨道的下一个事件强制设为 [event.name]。")
+					log_admin_private("[key_name(usr)] 已将 [chinese_storyteller_track_display(track)] 轨道的下一个事件强制设为 [event.name]。")
 					SSgamemode.force_event(event)
 				if ("schedule")
 					message_admins("[key_name_admin(usr)] 已预定事件 [event.name]。")

@@ -131,8 +131,11 @@
 	var/obj/item/organ/ears/cybernetic/protean/ears = owner.get_organ_slot(ORGAN_SLOT_EARS)
 	var/obj/item/organ/liver/protean/liver = owner.get_organ_slot(ORGAN_SLOT_LIVER)
 
-	if(stomach.metal <= PROTEAN_STOMACH_FULL * 0.6 && istype(stomach))
-		to_chat(owner, span_warning("金属不足，无法修复身体！"))
+	if(owner.nutrition < NUTRITION_LEVEL_WELL_FED)
+		to_chat(owner, span_warning("营养不足，无法修复身体！"))
+		return
+	if(!istype(stomach))
+		to_chat(owner, span_warning("你需要重构厂才能修复身体！"))
 		return
 	if(!istype(owner.loc, /obj/item/mod/control))
 		to_chat(owner, span_warning("不能在外面操作。你必须待在自己的外骨骼里！"))
@@ -141,7 +144,7 @@
 	if(!do_after(owner, 30 SECONDS, species.species_modsuit, IGNORE_INCAPACITATED))
 		return
 
-	stomach.metal = clamp(stomach.metal - (PROTEAN_STOMACH_FULL * 0.6), 0, 10)
+	owner.nutrition -= 250 // Will make you VERY hungry
 	owner.fully_heal(HEAL_LIMBS)
 	if(isnull(eyes))
 		eyes = new /obj/item/organ/eyes/robotic/protean

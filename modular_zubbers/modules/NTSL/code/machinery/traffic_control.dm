@@ -85,6 +85,7 @@
 	data["access_log"] = access_log.Copy()
 	data["compiler_output"] = compiler_output.Copy()
 	data["emagged"] = ((obj_flags & EMAGGED) > 0)
+	data["issilicon"] = HAS_SILICON_ACCESS(user)
 
 	data["admin_view"] = FALSE
 	if(user.client.holder) // enables an admin-only button in case of severe grief
@@ -95,10 +96,6 @@
 /obj/machinery/computer/telecomms/traffic/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	var/mob/living/user = ui.user
-
-	if(issilicon(user) || isAI(user) || iscyborg(user) || ispAI(user))
-		to_chat(user, span_warning("防火墙似乎拦截了硅基生命的访问请求！"))
-		return
 
 	if(action == "admin_reset") // something to note, this will runtime when clicked on by an admin ghost. But still works.
 		if(!user.client.holder)
@@ -134,6 +131,9 @@
 			log_telecomms("[user] 在电信流量控制台保存了以下代码：\n [storedcode]")
 			return TRUE
 		if("compile_code")
+			if(HAS_SILICON_ACCESS(user))
+				to_chat(user, span_warning("防火墙拦截了你的编译请求！"))
+				return
 			if(!user_name)
 				message_admins("[key_name_admin(user)] 尝试在未登录时编译 NTSL 代码。") // tell admins that someone tried a javascript injection
 				return

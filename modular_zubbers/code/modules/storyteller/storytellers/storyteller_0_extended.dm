@@ -1,3 +1,4 @@
+// we still keep this one around because its kind of special
 /datum/storyteller/extended
 	name = "延长（不抽取事件/反派）"
 	desc = "延长模式意味着没有故事讲述者。它不会生成任何种类的事件，也不会运行任何反派。最适合人口低到连和平的故事讲述者都嫌太高的回合。"

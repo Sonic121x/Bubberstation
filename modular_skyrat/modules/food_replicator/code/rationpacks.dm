@@ -157,8 +157,8 @@
 
 /obj/item/storage/box/colonial_rations
 	name = "外国殖民口粮"
-	desc = "一份刚打印出来的民用单兵口粮，更准确地说是一份午餐食品包，供如今被称为 NRI 的最初殖民者在早期拓殖时期使用。 <br>\
-		包装上没有任何印制日期，再加上其来源是<i>食品复制机</i>，这应该足以提示你：它的保质期很短，但也算合理。"
+	desc = "一份刚打印出来的民用单兵口粮。准确地说，这是早期拓殖者吃的午餐包，他们的家园如今叫作泛斯拉夫联邦（PSC），前身是新俄罗斯帝国（NRI）。<br>\
+		包装上没印日期。考虑到它出自<i>食品复制机</i>，保质期短一点也算合理。"
 	icon = 'modular_skyrat/modules/food_replicator/icons/rationpack.dmi'
 	icon_state = "mre_package"
 	foldable_result = null

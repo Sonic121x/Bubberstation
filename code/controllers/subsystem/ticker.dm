@@ -138,7 +138,7 @@ SUBSYSTEM_DEF(ticker)
 		// BUBBERSTATION EDIT START
 			var/storyteller = CONFIG_GET(string/default_storyteller)
 			if(storyteller)
-				SSgamemode.set_storyteller(text2path(storyteller), TRUE)
+				SSgamemode.set_storyteller(storyteller, TRUE)
 			else
 				SSvote.initiate_vote(/datum/vote/storyteller, "故事讲述者投票", forced = TRUE)
 		// BUBBERSTATION EDIT END
