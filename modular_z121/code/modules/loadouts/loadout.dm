@@ -1294,3 +1294,12 @@
 	item_path = /obj/item/clothing/neck/padded/duketabard
 	donator_only = TRUE
 	ckeywhitelist = list("DeleteWarri05")
+
+//玩家申请想要的Loadout
+/datum/loadout_item/head/chicken
+	name = "小鸡套装头"
+	item_path = /obj/item/clothing/head/costume/chicken
+
+/datum/loadout_item/uniform/purple_bartender
+	name = "紫色调酒师制服"
+	item_path = /obj/item/clothing/under/rank/civilian/purple_bartender
