@@ -436,3 +436,14 @@
 
 /obj/item/clothing/suit/armor/durability/barrelmelon
 	worn_icon_digi = 'modular_zubbers/icons/mob/clothing/suits/armor_digi.dmi'
+
+/obj/item/clothing/suit/armor/vest/soviet
+	name = "翻新苏联装甲大衣"
+	desc = "一件过时的大衣，外附装甲背心，最初由义务兵使用，既能抵御严寒，也能抵挡武器；如今已被 Nanotrasen 剩余装备部门重新整备至可穿戴标准！"
+	icon = 'icons/obj/clothing/suits/costume.dmi'
+	worn_icon = 'icons/mob/clothing/suits/costume.dmi'
+	icon_state = "soviet_suit"
+	body_parts_covered = CHEST|GROIN|ARMS
+	cold_protection = CHEST|GROIN|ARMS
+	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
+	armor_type = /datum/armor/wintercoat_security

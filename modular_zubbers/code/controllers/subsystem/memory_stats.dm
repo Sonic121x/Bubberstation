@@ -128,6 +128,12 @@ SUBSYSTEM_DEF(memory_stats)
 	if(CONFIG_GET(flag/enable_memory_stats))
 		. += "内存：[SSmemory_stats.get_status_line()]"
 
+/datum/world_topic/status/Run(list/input)
+	. = ..()
+	if(CONFIG_GET(flag/enable_memory_stats) && SSmemory_stats.last_rss_mb)
+		.["memory_rss_mb"] = SSmemory_stats.last_rss_mb
+		.["memory_budget_mb"] = MEMORY_STATS_BUDGET_MB
+
 ADMIN_VERB(dump_memory_stats, R_DEBUG, "导出内存统计", "立即将一次内存统计采样写入 memory_stats.log。", ADMIN_CATEGORY_DEBUG)
 	SSmemory_stats.log_memory_stats()
 	to_chat(user, span_notice("内存统计已导出至 memory_stats.log（常驻内存：[SSmemory_stats.last_rss_mb] MB / [num2text(SSmemory_stats.last_rss_bytes, 12)] 字节）。"))
