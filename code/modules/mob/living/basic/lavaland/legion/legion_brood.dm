@@ -81,7 +81,11 @@
 
 /// Turn the targeted mob into one of us
 /mob/living/basic/mining/legion_brood/proc/infest(mob/living/carbon/human/target)
-	visible_message(span_warning("[name] 钻进了 [target] 的血肉之中！"))
+	// BUBBER EDIT START - makes it so proteans cannot be turned into legions because that interaction is fucked
+	if (isprotean(target))
+		return
+	// BUBBER EDIT END
+	visible_message(span_warning("[name]钻进了[target]的血肉之中！"))
 	var/spawn_type = get_legion_type(target)
 	var/mob/living/basic/mining/legion/new_legion = new spawn_type(loc)
 	new_legion.consume(target)

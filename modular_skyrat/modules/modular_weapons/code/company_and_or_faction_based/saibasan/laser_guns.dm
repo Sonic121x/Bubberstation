@@ -2,6 +2,8 @@
 #define LONG_MOD_LASER_SPEECH "saibasan/long_modular_laser.json"
 /// File location for the short gun's speech
 #define SHORT_MOD_LASER_SPEECH "saibasan/short_modular_laser.json"
+/// File location for the NON CHARGING short gun's speech
+#define SHORT_MOD_LASER_NOCHARGE_SPEECH "saibasan/short_modular_laser_nocharge.json"
 /// How long the gun should wait between speaking to lessen spam
 #define MOD_LASER_SPEECH_COOLDOWN 2 SECONDS
 /// What color is the default kill mode for these guns, used to make sure the chat colors are right at roundstart
@@ -69,6 +71,8 @@
 	var/personality_mode = TRUE
 	/// Keeps track of our soulcatcher component
 	var/datum/component/carrier/soulcatcher/tracked_soulcatcher
+	/// Holds the var keeping track of if current mob has entered crit. This can probably be done better...
+	var/user_hascrit = FALSE
 	/// What is this gun's extended examine, we only have to do this because the carbine is a subtype
 	var/expanded_examine_text = "彗星步枪是赛博太阳工业推出的首代单兵便携式火星武器平台。\
 		与后来的姊妹型号星辰卡宾枪一样，赛博太阳利用地球政府提供的资金援助，\
@@ -205,16 +209,20 @@
 	if(slot & (ITEM_SLOT_BELT|ITEM_SLOT_BACK|ITEM_SLOT_SUITSTORE))
 		speak_up("worn")
 	else if(slot & ITEM_SLOT_HANDS)
-		RegisterSignal(user, COMSIG_MOB_CI_TOGGLED, PROC_REF(user_ci_toggled))
+		RegisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED, PROC_REF(user_ci_toggled)) //CI REMOVAL EDIT
+		RegisterSignal(user, COMSIG_MOB_STATCHANGE, PROC_REF(user_status_changed))
 		speak_up("pickup")
 		return
-	UnregisterSignal(user, COMSIG_MOB_CI_TOGGLED)
+	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
+	UnregisterSignal(user, COMSIG_MOB_STATCHANGE)
 
 /obj/item/gun/energy/modular_laser_rifle/dropped(mob/user, silent)
 	. = ..()
+	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
+	UnregisterSignal(user, COMSIG_MOB_STATCHANGE)
+	user_hascrit = FALSE
 	if(src in user.contents)
 		return // If they're still holding us or have us on them, dw about it
-	UnregisterSignal(user, COMSIG_MOB_CI_TOGGLED)
 	speak_up("putdown")
 
 /obj/item/gun/energy/modular_laser_rifle/process(seconds_per_tick)
@@ -228,15 +236,25 @@
 
 /// Triggers when a mob user toggles CI
 /obj/item/gun/energy/modular_laser_rifle/proc/user_ci_toggled(mob/living/source)
-	if(source.combat_indicator)
+	if(source.combat_mode) //CI REMOVAL EDIT
 		speak_up("combatmode")
+	else if(!source.combat_mode) //Just for fun
+		speak_up("combatoff")
+
+/// Triggers when a mob user enters crit
+/obj/item/gun/energy/modular_laser_rifle/proc/user_status_changed(mob/living/source)
+	if(source.stat >= SOFT_CRIT && !user_hascrit)
+		speak_up("crit", TRUE)
+		user_hascrit = TRUE
+	if(source.stat < SOFT_CRIT && user_hascrit)
+		user_hascrit = FALSE
 
 /obj/item/gun/energy/modular_laser_rifle/ui_action_click(mob/user, actiontype)
 	if(!istype(actiontype, /datum/action/item_action/toggle_personality))
 		return ..()
 	playsound(src, 'sound/machines/beep/beep.ogg', 30, TRUE)
 	personality_mode = !personality_mode
-	speak_up("[personality_mode ? "pickup" : "putdown"]", ignores_personality_toggle = TRUE)
+	speak_up("[personality_mode ? "pickup" : "shutdown"]", ignores_personality_toggle = TRUE)
 	return ..()
 
 // Power cell for the big rifle
@@ -275,33 +293,41 @@
 		/datum/laser_weapon_mode/shotgun_small,
 		/datum/laser_weapon_mode/trickshot_disabler,
 	)
-	selfcharge = FALSE
+	// NEEDS THIS TRUE FOR THE LOW CHARGE LINES TO PLAY (for some reason)
+	selfcharge = TRUE
+	// This prevents it from actually recharging though (hopefully)
+	self_charge_amount = 0
 	default_selected_mode = "kill"
-	speech_json_file = SHORT_MOD_LASER_SPEECH
+	speech_json_file = SHORT_MOD_LASER_NOCHARGE_SPEECH
 	expanded_examine_text = "星辰卡宾枪是赛博太阳工业推出的最新一代单兵便携式火星武器平台。\
-		与较早的姊妹型号彗星步枪一样，赛博太阳利用地球政府提供的资金援助，\
-		研制了这款采用彗星同款模块化系统的便携武器，可惜缺少了等离子发电机。\
-		星辰轻巧灵活，擅长近距离战斗、技巧射击和范围爆破，\
-		但远程作战效果不佳。枪载机器智能最初用于辅助操作者\
-		并管理内部反应堆，出厂时个性更为活泼——此后，由于用户在转售或运输前\
-		“疏忽”了清除智能体记忆的步骤，其个性也逐渐受到了影响。"
+		和研制其姊妹型号彗星步枪时一样，赛博太阳在地球政府的资助下，\
+		成功研制出一款由专有发电机供能的便携武器，据传其燃料为超稳定等离子体。\
+		不过，出于预算考虑，这个型号拆除了发电机，\
+		改为预留高级能量枪零件套件的安装位。\
+		星辰轻巧灵活，擅长近距离战斗和技巧射击，用途广泛，\
+		但性能略逊于同类武器。枪载机器智能最初用于辅助操作者并管理内部反应堆，\
+		出厂时个性更为活泼。后来，用户在转售或运输武器前常常\
+		“忘了”清除智能体的记忆，她的个性也随之发生了变化。"
 
-/obj/item/gun/energy/modular_laser_rifle/carbine/emp_act(severity)
+/obj/item/gun/energy/modular_laser_rifle/emp_act(severity)
 	. = ..()
 	speak_up("emp", TRUE) // She gets very upset if you emp her
 
 /obj/item/gun/energy/modular_laser_rifle/carbine/recharging
 	selfcharge = 1
+	self_charge_amount = 500
+	speech_json_file = SHORT_MOD_LASER_SPEECH
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 6, /datum/material/uranium = SHEET_MATERIAL_AMOUNT * 1.5, /datum/material/glass = SHEET_MATERIAL_AMOUNT, /datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT)
 	expanded_examine_text = "星辰卡宾枪是赛博太阳工业推出的最新一代单兵便携式火星武器平台。\
-		与较早的姊妹型号彗星步枪一样，赛博太阳利用地球政府提供的资金援助，\
-		研制了这款采用彗星同款模块化系统的便携武器。虽然缺少等离子发电机，但代之以\
-		先进能量枪中体现其“先进”的部件。星辰轻巧灵活，擅长近距离战斗、技巧射击和范围爆破，\
-		但远程作战效果不佳。枪载机器智能最初用于辅助操作者\
-		并管理内部反应堆，出厂时个性更为活泼——此后，由于用户在转售或运输前\
-		“疏忽”了清除智能体记忆的步骤，其个性也逐渐受到了影响。"
+		和研制其姊妹型号彗星步枪时一样，赛博太阳在地球政府的资助下，\
+		研制出一款由专有发电机供能的便携武器，据传其燃料为超稳定等离子体。这一把已经加装了高级零件。\
+		星辰轻巧灵活，擅长近距离战斗和技巧射击，用途广泛，\
+		但性能略逊于同类武器。枪载机器智能最初用于辅助操作者并管理内部反应堆，\
+		出厂时个性更为活泼。后来，用户在转售或运输武器前常常\
+		“忘了”清除智能体的记忆，她的个性也随之发生了变化。"
 
 #undef LONG_MOD_LASER_SPEECH
 #undef SHORT_MOD_LASER_SPEECH
+#undef SHORT_MOD_LASER_NOCHARGE_SPEECH
 #undef MOD_LASER_SPEECH_COOLDOWN
 #undef DEFAULT_RUNECHAT_GUN_COLOR

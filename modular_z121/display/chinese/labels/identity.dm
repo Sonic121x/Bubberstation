@@ -152,6 +152,10 @@
 		display_names = list("he" = "他", "she" = "她", "it" = "它", "they" = "对方")
 	return display_names[value] || value
 
+/proc/chinese_possessive_pronoun_display(value)
+	var/static/list/display_names = list("his" = "他的", "her" = "她的", "its" = "它的", "their" = "其")
+	return display_names[value] || value
+
 /proc/chinese_material_display(value)
 	var/static/list/display_names
 	if(isnull(display_names))

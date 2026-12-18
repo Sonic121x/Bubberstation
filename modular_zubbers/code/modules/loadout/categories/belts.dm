@@ -113,3 +113,13 @@
 /datum/loadout_item/belts/webbing_pilot_low
 	name = "织带·索具（低垂）"
 	item_path = /obj/item/storage/belt/webbing_pilot/low
+
+//belt equippable plushies that work as a fanny pack
+
+/datum/loadout_item/belts/stuffable_hyu_plush
+	name = "月光蛾毛绒玩偶（腰包）"
+	item_path = /obj/item/storage/belt/mothpack/hyutopi_plush
+
+/datum/loadout_item/belts/stuffable_astra_plush
+	name = "星尘蛾毛绒玩偶（腰包）"
+	item_path = /obj/item/storage/belt/mothpack/astra_plush

@@ -4,6 +4,7 @@
 	if(!names)
 		names = list(
 			"other antagonists" = "其他敌对角色", "abductees" = "被绑架者", "abductors" = "绑架者",
+			"Wire Corrupted" = "线缆侵蚀者", "Wireweed Corrupted" = "线缆蔓侵蚀者",
 			"battlecruiser syndicate operatives" = "战列巡洋舰辛迪加特工", "blood worms" = "血虫", "blobs" = "变形菌",
 			"evil clones" = "邪恶克隆体", "Fugitive" = "逃犯", "Heretics" = "异端",
 			"hypnotized victims" = "被催眠的受害者", "syndicate operatives" = "辛迪加特工",
@@ -21,6 +22,7 @@
 	if(isnull(names))
 		names = list(
 			"Antagonist Prompt" = "敌对角色招募", "Academy Wizard Defender" = "学院巫师守卫", "Cortical Borer" = "皮层钻虫",
+			"Wire Corrupted" = "线缆侵蚀者", "Wireweed Corrupted" = "线缆蔓侵蚀者",
 			"Xenomorph larva" = "异形幼体", "Ash Spirit" = "灰烬之灵", "Ashwalker eggs" = "灰行者卵", "Blob spores" = "变形菌孢子",
 			"Bots" = "机器人", "Cargorilla" = "货运大猩猩", "Construct" = "构造体", "Contractor Support Unit" = "承包商支援单位",
 			"Drone shells" = "无人机躯壳", "Fire Shark" = "火焰鲨", "Fugitive Hunter" = "逃犯猎人", "Glitch" = "故障体", "Golems" = "魔像",

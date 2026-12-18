@@ -613,7 +613,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		var/datum/quirk/quirk_prototype = SSquirks.quirk_prototypes[quirk_path]
 		if(!quirk_prototype.is_species_appropriate(species_type))
 			all_quirks -= quirk_name
-			LAZYADD(quirks_removed, quirk_name)
+			LAZYADD(quirks_removed, chinese_quirk_display(quirk_name))
 	var/list/feedback
 	if(LAZYLEN(quirks_removed))
 		LAZYADD(feedback, "以下特质与你的种族不兼容：")

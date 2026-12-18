@@ -22,15 +22,15 @@
 		var/quirk_path = SSquirks.quirks[quirk_name]
 		var/datum/quirk/quirk_prototype = SSquirks.quirk_prototypes[quirk_path]
 		if(!quirk_prototype.is_species_appropriate(selected_species_type))
-			LAZYADD(incompatible_quirks, quirk_name)
+			LAZYADD(incompatible_quirks, chinese_quirk_display(quirk_name))
 	if(!LAZYLEN(incompatible_quirks))
 		return
-	var/list/message = list("以下特质与你选择的物种不兼容，将被移除：[incompatible_quirks.Join(", ")]。")
+	var/list/message = list("以下特质与你选择的物种不兼容，将被移除：[incompatible_quirks.Join("、")]。")
 	if(!SSquirks.points_enabled)
 		message += "是否继续？"
 	else
 		message += "如果你的点数不足以支付被移除的特质，你的特质将被重置。是否继续？"
-	var/response = tgui_alert(user, message.Join(" "), "特质不兼容", list("Yes", "No"))
+	var/response = chinese_quirk_conflict_confirm(user, message.Join(" "), "特质不兼容")
 	if(response != "Yes")
 		return TRUE
 

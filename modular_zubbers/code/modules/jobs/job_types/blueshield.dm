@@ -74,7 +74,7 @@
 	head = /obj/item/clothing/head/beret/blueshield
 	box = /obj/item/storage/box/survival/security
 	belt = /obj/item/modular_computer/pda/crew/blueshield
-	suit_store = /obj/item/gun/energy/e_gun/blueshield
+	backpack_contents = list(/obj/item/choice_beacon/blueshield)
 	accessory = /obj/item/clothing/accessory/bubber/acc_medal/neckpin/centcom
 
 	id_trim = /datum/id_trim/job/blueshield
@@ -97,3 +97,29 @@
 		/datum/computer_file/program/radar/lifeline,
 		/datum/computer_file/program/faxbond,
 	)
+
+// SAYA ARMBLADES BEGIN
+/obj/item/storage/box/shield_blades
+	name = "S.A.Y.A. 臂部防御系统植入套装"
+	desc = "装有一套 S.A.Y.A. 臂部防御系统的必备组件。盾刃专为防护设计，挥动起来较费力，也较难对目标造成创伤。"
+	icon_state = "cyber_implants"
+
+/obj/item/storage/box/shield_blades/PopulateContents()
+	new /obj/item/autosurgeon/saya_armblade/r(src)
+	new /obj/item/autosurgeon/saya_armblade/l(src)
+
+/obj/item/choice_beacon/blueshield
+	name = "蓝盾装备信标"
+	desc = "可召来一套自选装备的一次性信标。请仅在自己的办公室内使用。"
+	company_source = "太阳安保方案公司"
+	company_message = span_bold("补给舱即将抵达，请稍候。")
+
+/obj/item/choice_beacon/blueshield/generate_display_names()
+	var/static/list/selectable_gun_types = list(
+		"X-02 energy Revolver" = /obj/item/gun/energy/e_gun/blueshield,
+		"S.A.Y.A. shield armblades" = /obj/item/storage/box/shield_blades
+	)
+
+	return selectable_gun_types
+
+// SAYA ARMBLADES END

@@ -147,6 +147,14 @@
 	name = "特辣飞蛾毛绒玩偶"
 	item_path = /obj/item/toy/plush/myrthel_plush
 
+/datum/loadout_item/toys/plush/hyutopi_plush
+	name = "月光蛾毛绒玩偶"
+	item_path = /obj/item/toy/plush/hyutopi_plush
+
+/datum/loadout_item/toys/plush/astra_plush
+	name = "星尘蛾毛绒玩偶"
+	item_path = /obj/item/toy/plush/astra_plush
+
 /datum/loadout_item/toys/plush/expie
 	name = "实验体毛绒玩偶"
 	item_path = /obj/item/toy/plush/expie

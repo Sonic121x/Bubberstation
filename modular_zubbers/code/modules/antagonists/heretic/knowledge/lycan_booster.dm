@@ -15,14 +15,14 @@
 		return FALSE
 
 	var/mob/living/carbon/human/found_human = locate() in range(loc, 1)
-	if (!iscursekin(found_human))
+	if (!found_human?.get_quirk(/datum/quirk/cursekin)) // 自定义修改：仪式范围内无人时避免读取空目标的怪癖
 		loc.balloon_alert(user, "目标必须是咒裔！")
 		return FALSE
 	return TRUE
 
 /datum/heretic_knowledge/lycan_booster/on_finished_recipe(mob/living/user, list/selected_atoms, turf/loc)
 	var/mob/living/carbon/human/found_human = locate() in range(loc, 1)
-	if (!iscursekin(found_human))
+	if (!found_human?.get_quirk(/datum/quirk/cursekin)) // 自定义修改：仪式完成前目标离开时安全中止
 		loc.balloon_alert(user, "目标必须是咒裔！")
 		return FALSE
 

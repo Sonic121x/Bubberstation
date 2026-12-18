@@ -129,7 +129,7 @@
 
 	owner.balloon_alert(owner, "正在吸食[feed_target]的血液……")
 	owner.face_atom(feed_target)
-	if(!do_after(owner, get_feed_start_time(), feed_target, show_progress = FALSE))
+	if(!do_after(owner, get_feed_start_time(), feed_target, cog_icon = null))
 		owner.balloon_alert(owner, "吸血已停止")
 		target_ref = null
 		return FALSE
@@ -229,11 +229,11 @@
 
 	if(!IS_BLOODSUCKER(feed_target))
 		if(feed_target.blood_volume <= BLOOD_VOLUME_BAD && warning_target_bloodvol > BLOOD_VOLUME_BAD)
-			owner.balloon_alert(owner, "受害者血量已降至致命水平！")
+			owner.balloon_alert(owner, "目标失血致命！")
 		else if(feed_target.blood_volume <= BLOOD_VOLUME_OKAY && warning_target_bloodvol > BLOOD_VOLUME_OKAY)
-			owner.balloon_alert(owner, "受害者血量低得危险")
+			owner.balloon_alert(owner, "目标血量告急！")
 		else if(feed_target.blood_volume <= BLOOD_VOLUME_SAFE && warning_target_bloodvol > BLOOD_VOLUME_SAFE)
-			owner.balloon_alert(owner, "受害者血量已低于安全水平")
+			owner.balloon_alert(owner, "目标血量低于安全值")
 		else if(feed_target.blood_volume <= BLOOD_VOLUME_SAFE && owner.pulling != feed_target)
 			owner.balloon_alert(owner, "需要抓得更紧才能继续吸血！")
 			DeactivatePower()
@@ -328,7 +328,7 @@
 	if(safe_set_target(owner.pulledby))
 		return TRUE
 	if(bloodsuckerdatum_power?.is_frenzied())
-		owner.balloon_alert(owner, "野兽已觉醒！必须抓住目标才能吸血！")
+		owner.balloon_alert(owner, "必须抓住目标才能吸血！")
 		return FALSE
 	var/mob/living/carbon/carbon = owner
 	if(iscarbon(carbon) && carbon.handcuffed)
@@ -438,7 +438,7 @@
 	if (!COOLDOWN_FINISHED(src, feed_movement_notify_cooldown))
 		return
 	COOLDOWN_START(src, feed_movement_notify_cooldown, 3 SECONDS)
-	owner.balloon_alert(owner, "吸血时不能移动！点击能力停止")
+	owner.balloon_alert(owner, "吸血时无法移动，点击能力可停止吸血")
 
 /datum/action/cooldown/bloodsucker/feed/proc/modify_blood_drunk(amount = 0)
 	for(var/datum/weakref/weakref as anything in targets_and_blood)

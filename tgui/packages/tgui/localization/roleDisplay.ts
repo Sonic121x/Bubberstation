@@ -217,6 +217,8 @@ const roleNames: Readonly<Record<string, string>> = {
   Ghoul: '食尸鬼',
   'Changeling Zombie': '变形怪僵尸',
   'Wire Priest': '线缆祭司',
+  'Wire Corrupted': '线缆侵蚀者',
+  'Wireweed Corrupted': '线缆蔓侵蚀者',
   'Hacked Synthetic': '被入侵的合成人',
   'Space Changeling': '太空变形怪',
   'Clown Ass-ailant': '小丑袭击者',

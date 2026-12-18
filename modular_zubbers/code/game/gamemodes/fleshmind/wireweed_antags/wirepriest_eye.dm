@@ -35,14 +35,14 @@
 		if(!wireweed_is_valid_turf(spawn_turf)) // If we got one passed in, we force
 			src.balloon_alert(src, "无法在此生成")
 			return
-	var/obj/structure/fleshmind/structure/core/new_core = new(spawn_turf)
-	if(isnull(mind))
+	var/datum/antagonist/wire_corrupted/wire_priest/priest_datum = IS_WIREPRIEST(src) // 自定义修改：先验证祭司身份，失去身份后禁止生成核心
+	if(!priest_datum) // 自定义修改：同时处理心智或反派身份已被移除的情况
 		return
+	var/obj/structure/fleshmind/structure/core/new_core = new(spawn_turf) // 自定义修改：身份验证通过后再创建核心
 	var/mob/living/carbon/human/priest = new(spawn_turf)
-	var/datum/antagonist/wire_priest/priest_datum = mind.has_antag_datum(/datum/antagonist/wire_priest)
 	priest_datum.brain_jack = new_core.our_controller
 	mind.transfer_to(priest)
-	priest_datum.on_gain_physical_state()
+	// 自定义修改：心智转移会自动应用反派能力，避免重复发放祭司装备和重复记录通行标志
 	message_admins("[ADMIN_LOOKUPFLW(priest)]已化为实体线缆祭司。")
 	qdel(src)
 
@@ -55,8 +55,8 @@
 
 /mob/eye/wire_priest/mind_initialize()
 	. = ..()
-	if(!mind.has_antag_datum(/datum/antagonist/wire_priest))
-		mind.add_antag_datum(/datum/antagonist/wire_priest)
+	if(!mind.has_antag_datum(/datum/antagonist/wire_corrupted/wire_priest))
+		mind.add_antag_datum(/datum/antagonist/wire_corrupted/wire_priest)
 
 /datum/hud/wire_eye/initialize_screen_objects()
 	. = ..()

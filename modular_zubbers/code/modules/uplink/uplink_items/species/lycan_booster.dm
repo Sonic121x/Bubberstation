@@ -1,16 +1,17 @@
-/datum/uplink_item/species_restricted/lycan_booster
+/datum/uplink_item/lycan_booster
 	name = "狼人化增幅剂"
-	desc = "一种由纳米机器人与一般意义上的“坏情绪”调配而成的高级混合物，能大幅提升你的 \
-	狼人形态的战斗能力，赋予可观的抗伤害、抗警棍能力与再生能力，并进一步磨利你的爪子。此外还能让你精通体能。"
+	desc = "这种由纳米机器人和某种“邪气”调配而成的先进混合物，能大幅提升咒裔在 \
+	狼人形态下的战斗力，增强伤害抗性、警棍抗性和再生能力，让利爪更加锋利，还能让你精通体能。"
 	cost = 20
 	item = /obj/item/lycan_booster
-	restricted_species = list(SPECIES_CURSEKIN)
 	surplus = 0
+	category = /datum/uplink_category/dangerous
+	refundable = TRUE
 
 /obj/item/lycan_booster
 	name = "狼人化增幅剂"
-	desc = "一种由纳米机器人与一般意义上的“坏情绪”调配而成的高级混合物，能大幅提升你的 \
-	狼人形态的战斗能力，赋予可观的抗伤害、抗警棍能力与再生能力，进一步磨利你的爪子，还有其他种种提升。 \
+	desc = "这种由纳米机器人和某种“邪气”调配而成的先进混合物，能大幅提升咒裔在 \
+	狼人形态下的战斗力，增强伤害抗性、警棍抗性和再生能力，让利爪更加锋利，并带来其他多种提升。 \
 	此外还能让你精通体能。"
 	icon = 'icons/obj/medical/syringe.dmi'
 	icon_state = "dnainjector"
@@ -30,8 +31,8 @@
 
 	var/mob/living/carbon/human/human_user = user
 
-	if (!istype(human_user.dna?.species, /datum/species/human/cursekin))
-		to_chat(human_user, span_warning("你感觉你目前的生理结构撑不住这种增幅剂。"))
+	if (!human_user.get_quirk(/datum/quirk/cursekin))
+		to_chat(human_user, span_warning("你感觉自己目前的身体承受不了这种增幅剂。"))
 		return
 
 	to_chat(human_user, span_bolddanger("血清注入体内，你开始感到自己与身上的狼人诅咒从未如此契合。你的爪子变得锋利，牙齿也变长了……"))

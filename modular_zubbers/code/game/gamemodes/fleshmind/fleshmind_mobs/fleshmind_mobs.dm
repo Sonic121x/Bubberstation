@@ -1426,7 +1426,6 @@
 /mob/living/basic/fleshmind/mechiver/proc/release_mob()
 	if(!contained_mob)
 		return
-
 	hatch_open = TRUE
 	update_appearance()
 	flick("[base_icon_state]-opening", src)
@@ -1440,9 +1439,14 @@
 	ai_controller.clear_blackboard_key(BB_MECHIVER_CONTAINED_MOB)
 	log_combat(mob_to_convert, src, "converted", "Merchiver Convert", "[mob_to_convert]已被转化为血肉心智的一员。")
 	if(ishuman(mob_to_convert))
-		mob_to_convert.AddComponent(/datum/component/human_corruption, incoming_controller = our_controller)
-		mob_to_convert.fully_heal(HEAL_ORGANS|HEAL_REFRESH_ORGANS|HEAL_BLOOD|HEAL_TRAUMAS|HEAL_WOUNDS)
-		mob_to_convert.heal_and_revive(0, span_danger("机器将[mob_to_convert]从死亡边缘拉回，身体随之无规律地抽搐！"))
+		mob_to_convert.fully_heal(HEAL_DAMAGE|HEAL_BODY)
+		mob_to_convert.heal_and_revive(0, span_danger("机器将[mob_to_convert]从死亡边缘拉了回来，后者的身体一阵抽搐！"))
+		if(mob_to_convert.mind)
+			var/datum/antagonist/wire_corrupted/corrupted_datum = new()
+			corrupted_datum.brain_jack = our_controller
+			mob_to_convert.mind.add_antag_datum(corrupted_datum)
+		else
+			mob_to_convert.AddComponent(/datum/component/human_corruption, incoming_controller = our_controller)
 		contained_mob.forceMove(get_turf(src))
 		return
 

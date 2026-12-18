@@ -490,11 +490,13 @@ BUBBERSTATION REMOVAL END */
 	name = "Space-Ruin calebs krazy clothing outlet"
 	description = "一间建在小行星内的破旧服装店。似乎早已废弃，年久失修。"
 
+/* BUBBER EDIT REMOVAL BEGIN - We have our own modified copy of this
 /datum/map_template/ruin/space/infested_frigate
 	id = "infested_frigate"
 	suffix = "infested_frigate.dmm"
 	name = "Space-Ruin SYN-C Brutus"
-	description = "这不是一场疫情，而是一场被击退的袭击。"
+	description = "This wasn't an outbreak, this was a repelled attack."
+*/// BUBBER EDIT REMOVAL END
 
 /datum/map_template/ruin/space/garbagetruck1
 	id = "garbagetruck1"

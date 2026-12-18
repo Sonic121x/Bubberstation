@@ -38,7 +38,7 @@
 	var/list/display_names = generate_display_names()
 	if(!length(display_names))
 		return
-	var/choice = tgui_input_list(user, "你想订购哪件物品？", "选择物品", display_names)
+	var/choice = istype(src, /obj/item/choice_beacon/blueshield) ? chinese_skyrat_item_choice(user, "你想订购哪件物品？", "选择物品", display_names) : tgui_input_list(user, "你想订购哪件物品？", "选择物品", display_names)
 	if(isnull(choice) || isnull(display_names[choice]))
 		return
 	if(!can_use_beacon(user))

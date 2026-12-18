@@ -1,4 +1,7 @@
-// modular_z121：仅加载 DMEtextfile.txt 清单功能；定义在先，display 汉化在后。
+// 承接 DME 最后一项，先加载原有地板定义与本地扩展，再加载模组和显示映射。
+#include "../modular_zubbers/modules/wood_walls/code/new_floors.dm"
+#include "../modular_zubbers/code/modules/erp_disabled/policy.dm"
+#include "../modular_zubbers/modules/i18n/code/fonts.dm"
 #include "__DEFINES/projectiles.dm"
 #include "code/modules/ammo/ammo.dm"
 #include "code/modules/ammo/ammobox.dm"

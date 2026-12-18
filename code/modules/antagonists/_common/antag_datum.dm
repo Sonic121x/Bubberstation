@@ -353,7 +353,7 @@ GLOBAL_LIST_EMPTY(antagonists)
  */
 /datum/antagonist/proc/greet()
 	if(!silent)
-		to_chat(owner.current, span_big("你是[src]。"))
+		to_chat(owner.current, span_big("你是[chinese_skyrat_items_antag_display("[src]")]。"))
 		to_chat(owner.current, span_infoplain(span_doyourjobidiot("请记住，身为敌对角色并不意味着你不受服务器关于角色扮演规范的规则约束。"))) //SKYRAT EDIT - RP REMINDER
 		play_stinger()
 
@@ -370,7 +370,7 @@ GLOBAL_LIST_EMPTY(antagonists)
  */
 /datum/antagonist/proc/farewell()
 	if(!silent && owner.current)
-		to_chat(owner.current, span_userdanger("你不再是[src]了！"))
+		to_chat(owner.current, span_userdanger("你不再是[chinese_skyrat_items_antag_display("[src]")]了！"))
 
 /**
  * Proc that assigns this antagonist's ascribed moodlet to the player.

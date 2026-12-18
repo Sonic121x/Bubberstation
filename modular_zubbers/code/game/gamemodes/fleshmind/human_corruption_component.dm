@@ -47,7 +47,7 @@
 	RegisterSignal(infected_human, COMSIG_LIVING_DEATH, PROC_REF(host_death))
 
 	if(our_controller)
-		if(infected_human.client)
+		if(infected_human.client || infected_human.mind?.active) // 自定义修改：心智已转入而客户端尚未切换时也登记祭司
 			LAZYADD(our_controller.infected_crew, infected_human)
 		for(var/obj/structure/fleshmind/structure/core/iterating_core in our_controller.cores)
 			RegisterSignal(iterating_core, COMSIG_QDELETING, PROC_REF(core_death))
@@ -89,11 +89,10 @@
 		REMOVE_TRAIT(parent_mob, trait, "fleshmind")
 	parent_mob.remove_filter("corruption_glow")
 	parent_mob.update_appearance()
-	log_combat(parent_mob, null, "deconverted", "deconverted message", "[parent_mob]已解除血肉心智转化状态")
-	if(our_controller && parent_mob.client)
+	log_combat(parent_mob, parent_mob, "deconverted", "deconverted message", "[parent_mob]已脱离血肉心智的控制。")
+	if(our_controller) // 自定义修改：离线宿主解除转化时也清理感染名单
 		LAZYREMOVE(our_controller.infected_crew, parent_mob)
-	for(var/datum/antagonist/wire_priest/priest in parent_mob.mind.antag_datums)
-		qdel(priest)
+	parent_mob.mind?.remove_antag_datum(/datum/antagonist/wire_corrupted) // 自定义修改：无心智的宿主解除转化时跳过反派身份清理
 
 	parent_mob.lighting_cutoff_blue -= 40
 	parent_mob.lighting_cutoff_green -= 30

@@ -14,72 +14,70 @@
 	if (!istype(human_owner))
 		return FALSE
 
-	var/obj/item/organ/brain/lycan/lycan_brain = human_owner.get_organ_by_type(/obj/item/organ/brain/lycan)
-	if (!istype(lycan_brain))
+	var/datum/quirk/cursekin/cursekin_quirk = human_owner.get_quirk(/datum/quirk/cursekin)
+	if (!istype(cursekin_quirk))
 		return FALSE
 
 	initial_species = human_owner.dna.species
 
-	var/datum/species/human/cursekin/current_wolf = human_owner.dna.species
-	if(!istype(current_wolf))
-		return FALSE
-
-	human_owner.visible_message(span_warning("[human_owner] 仰头向天嚎叫，身躯急速膨胀，变成一头可怖的野兽！"))
+	var/msg = parse_lycan_text(human_owner, cursekin_quirk.to_text)
+	human_owner.visible_message(span_warning("[msg]！"))
 
 	var/client/target_client = human_owner.client
 	if (!isnull(target_client))
 		var/name = human_owner.real_name
 		var/slot = target_client.prefs.read_preference(/datum/preference/numeric/cursekin_char_slot)
 		var/transfer = TRUE
-		if (isnull(lycan_brain.last_slot))
-			lycan_brain.last_slot = target_client.prefs.savefile.get_entry("default_slot")
+		if (isnull(cursekin_quirk.last_slot))
+			cursekin_quirk.last_slot = target_client.prefs.default_slot // 自定义修改：与怪癖使用相同的当前角色槽位，避免读到空存档键
 		target_client.prefs.load_character(slot)
-		if (!ispath(target_client.prefs.read_preference(/datum.preference/choiced/species), current_wolf.lycanthropy_species))
-			to_chat(human_owner, span_warning("你选择的角色栏位不是狼人！将改为直接变更你的种族……"))
-			target_client.prefs.load_character(lycan_brain.last_slot)
-			human_owner.set_species(current_wolf.lycanthropy_species, TRUE, TRUE, FALSE)
-			lycan_brain.last_slot = null // allows for easier switching in later procs
+		if (!ispath(target_client.prefs.read_preference(/datum/preference/choiced/species), /datum/species/lycan)) // 自定义修改：直接使用物种偏好的绝对类型路径
+			to_chat(human_owner, span_warning("所选槽位里的角色不是狼人！这次将只切换种族……"))
+			target_client.prefs.load_character(cursekin_quirk.last_slot)
+			human_owner.set_species(/datum/species/lycan, TRUE, TRUE, FALSE)
+			cursekin_quirk.last_slot = null // allows for easier switching in later procs
 			transfer = FALSE
 
 		if (transfer)
 			target_client.prefs.safe_transfer_prefs_to_with_damage(human_owner)
 			human_owner.real_name = name
 			human_owner.name = name
-			SSquirks.OverrideQuirks(human_owner, target_client, spawn_items = FALSE)
+			SSquirks.OverrideQuirks(human_owner, target_client, ignored_quirks = list("Cursekin"), spawn_items = FALSE)
 			human_owner.dna.update_dna_identity()
 
-			target_client.prefs.load_character(lycan_brain.last_slot)
+			target_client.prefs.load_character(cursekin_quirk.last_slot)
 
 	ADD_TRAIT(human_owner, TRAIT_BEAST_FORM, SPECIES_TRAIT)
-	playsound(human_owner, lycan_brain.to_lycan_sfx, 50)
+	playsound(human_owner, cursekin_quirk.to_lycan_sfx, 50)
 
 /datum/status_effect/beast_form/on_remove()
 	. = ..()
 
 	var/mob/living/carbon/human_owner = owner
-	if (!istype(human_owner))
+	if (!istype(human_owner) || QDELETED(human_owner)) // 自定义修改：持有者已删除时跳过物种还原
 		return
 
-	var/obj/item/organ/brain/lycan/lycan_brain = human_owner.get_organ_by_type(/obj/item/organ/brain/lycan)
-	if (!istype(lycan_brain))
+	var/datum/quirk/cursekin/cursekin_quirk = human_owner.get_quirk(/datum/quirk/cursekin)
+	if (!istype(cursekin_quirk))
 		return
 
-	human_owner.visible_message(span_warning("[human_owner] 身形缩小，皮毛渐渐褪去！"))
+	var/msg = parse_lycan_text(human_owner, cursekin_quirk.from_text)
+	human_owner.visible_message(span_warning("[msg]！"))
 
-	if (lycan_brain.last_slot)
+	if (cursekin_quirk.last_slot)
 		var/client/target_client = human_owner.client
 		if (isnull(target_client))
 			human_owner.set_species(initial_species, TRUE, TRUE, FALSE)
 		else
-			target_client.prefs.load_character(lycan_brain.last_slot)
+			target_client.prefs.load_character(cursekin_quirk.last_slot)
 			target_client.prefs.safe_transfer_prefs_to_with_damage(human_owner)
-			SSquirks.OverrideQuirks(human_owner, target_client, spawn_items = FALSE)
+			SSquirks.OverrideQuirks(human_owner, target_client, ignored_quirks = list("Cursekin"), spawn_items = FALSE)
 			human_owner.dna.update_dna_identity()
 	else
 		human_owner.set_species(initial_species, TRUE, TRUE, FALSE)
 
 	REMOVE_TRAIT(human_owner, TRAIT_BEAST_FORM, SPECIES_TRAIT)
-	playsound(human_owner, lycan_brain.to_human_sfx, 50)
+	playsound(human_owner, cursekin_quirk.to_human_sfx, 50)
 
 /datum/status_effect/beast_form/tick(seconds_between_ticks)
 	. = ..()
@@ -105,9 +103,9 @@
 /datum/status_effect/beast_form/proc/print_exposition(mob/user)
 	var/list/render_list = list()
 
-	render_list += "关于狼化症与兽形变形者的传说一直存在，但直到一个世纪前，咒裔这一种族 \
-	才被猎户臂的大多数政体正式承认。他们所受诅咒的来源可能因咒裔而异——有的源自神明，有的源自基因——但每一个 \
-	都有能力变成可怖的野兽，长出剃刀般的利爪。"
+	render_list += "关于狼人症和化身为兽的传说由来已久，但直到一个世纪前，咒裔这个群体 \
+	才得到猎户臂大多数政体的正式承认。诅咒的起源因人而异，有的源自神明，有的源自基因。无论来源如何， \
+	每个咒裔都能化身为可怖的野兽，长出剃刀般锋利的爪子。"
 	render_list += "<hr>"
 	render_list += span_notice("狼人及相关存在形态各异，但它们运作的方式有相似之处。")
 	render_list += span_notice("\n狼人拥有[EXAMINE_HINT("格外强壮的利爪")]，强度大约相当于[EXAMINE_HINT("圆锯")]，但没有穿甲能力。")
@@ -132,5 +130,11 @@
 	var/output = jointext(render_list, "")
 
 	to_chat(user, custom_boxed_message("blue_box", output), trailing_newline = FALSE, type = MESSAGE_TYPE_INFO)
+
+/datum/status_effect/beast_form/proc/parse_lycan_text(mob/living/source, text)
+	text = replacetext(text, "%PRONOUN", chinese_possessive_pronoun_display(source.p_their()))
+	text = replacetext(text, "%OWNER", "[source]")
+
+	return text
 
 #undef BEAST_FORM_EXPOSITION_LINK

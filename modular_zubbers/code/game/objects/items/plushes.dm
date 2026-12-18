@@ -537,6 +537,59 @@
 	update_light()
 	return ..()
 
+//Plushie for thebonezone66 by EmiAne of "Hyutopi Accrea"
+/obj/item/toy/plush/hyutopi_plush
+	name = "月光蛾毛绒玩偶"
+	desc = "这只带着焦糊味的玩偶，活像某位嗜吃浆果口袋饼、总也睡不够、时不时还抽动一下的蛾人小伙。\
+	和本尊一样，无论你多么疼爱它，它大概都不太懂得怎么回应。"
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
+	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
+	icon_state = "hyutopi-plush"
+	inhand_icon_state = "hyuplush"
+	slot_flags = ITEM_SLOT_BELT
+	worn_icon = 'modular_zubbers/icons/mob/clothing/belts/belts.dmi'
+	worn_icon_state = "hyuplushworn"
+	attack_verb_continuous = list("扑倒", "挠痒", "绊倒", "铐住", "戳刺", "冲撞", "抽打", "掌掴", "亲吻", "拥抱", "喘着气扑向")
+	attack_verb_simple = list("扑倒", "挠痒", "绊倒", "铐住", "戳刺", "冲撞", "抽打", "掌掴", "亲吻", "拥抱", "喘着气扑向")
+	gender = MALE
+	squeak_override = list(
+		'sound/mobs/humanoids/moth/moth_chitter.ogg' = 3,
+		'sound/mobs/humanoids/moth/moth_flutter.ogg' = 3,
+		'sound/mobs/humanoids/moth/moth_squeak.ogg' = 3,
+		'sound/mobs/humanoids/moth/scream_moth.ogg' = 2,
+		'sound/effects/spray.ogg' = 2,
+		'sound/items/weapons/egloves.ogg' = 1,
+		)
+
+////Plushie by and for EmiAne, "Astra"
+/obj/item/toy/plush/astra_plush
+	name = "星尘蛾毛绒玩偶"
+	desc = "这只玩偶酷似某位蛾人姑娘。每当你想找人倾诉，她总愿意竖起触角听你说话。\
+	它身上似乎撒满了亮粉，轻轻一蹭就掉得到处都是。"
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
+	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
+	icon_state = "astra-plush"
+	inhand_icon_state = "astraplush"
+	slot_flags = ITEM_SLOT_BELT
+	worn_icon = 'modular_zubbers/icons/mob/clothing/belts/belts.dmi'
+	worn_icon_state = "astraplushworn"
+	attack_verb_continuous = list("晃花", "拍摄", "轻拍", "拥抱", "拍打", "猛击", "审视")
+	attack_verb_simple = list("晃花", "拍摄", "轻拍", "拥抱", "拍打", "猛击", "审视")
+	gender = FEMALE
+	squeak_override = list(
+		'sound/mobs/humanoids/moth/moth_chitter.ogg' = 3,
+		'sound/mobs/humanoids/moth/moth_flutter.ogg' = 3,
+		'sound/mobs/humanoids/moth/moth_squeak.ogg' = 3,
+		'sound/mobs/humanoids/moth/scream_moth.ogg' = 2,
+		'sound/items/handling/drinkglass_drop.ogg' = 2,
+		'sound/items/polaroid/polaroid2.ogg' = 1,
+		SFX_LIQUID_POUR = 1,
+		SFX_DEFAULT_LIQUID_SLOSH = 1,
+		)
+
+
 // Plushie coded and sprited by Mathilde.
 // Props to Seijan-Etroix for helping with the design!
 /obj/item/toy/plush/tian_plush

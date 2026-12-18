@@ -119,6 +119,16 @@
 			return "右侧"
 	return value
 
+/proc/chinese_quirk_conflict_confirm(mob/user, message, title)
+	var/yes_label = chinese_character_preference_display("Yes")
+	var/no_label = chinese_character_preference_display("No")
+	var/response = tgui_alert(user, message, title, list(yes_label, no_label))
+	if(response == yes_label)
+		return "Yes"
+	if(response == no_label)
+		return "No"
+	return response
+
 /proc/chinese_role_list_display(list/roles)
 	var/list/display_roles = list()
 	for(var/role in roles)
