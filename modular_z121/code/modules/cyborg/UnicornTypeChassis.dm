@@ -112,7 +112,7 @@
 		//obj/item/assembly/signaler/cyborg,
 		/obj/item/blueprints/cyborg,
 		/obj/item/electroadaptive_pseudocircuit,
-		/obj/item/borg/apparatus/circuit,
+		/obj/item/borg/apparatus/circuit_sci,
 		//obj/item/weapon/gripper,
 		//obj/item/storage/bag/construction,
 		//obj/item/storage/bag/sheetsnatcher/borg,
