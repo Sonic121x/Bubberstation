@@ -1,6 +1,6 @@
 import { type Dispatch, useEffect, useState } from 'react';
 import { Button, Section, Stack, Table } from 'tgui-core/components';
-
+import { displaySubsystem } from '../../localization/zhSubsystemDisplay';
 import { useBackend } from '../../backend';
 import { SORTING_TYPES } from './contants';
 import type { FilterState } from './filters';
@@ -25,9 +25,9 @@ export function SubsystemViews(props: Props) {
   const sorted = subsystems
     .filter((subsystem) => {
       // Matches search
-      const nameMatchesQuery = subsystem.name
-        .toLowerCase()
-        .includes(query?.toLowerCase());
+      const nameMatchesQuery = [subsystem.name, displaySubsystem(subsystem.name)].some(
+        (name) => name.toLowerCase().includes(query?.toLowerCase()),
+      );
 
       // Filters out based on inactive
       if (inactive && (!!subsystem.doesnt_fire || !subsystem.can_fire)) {

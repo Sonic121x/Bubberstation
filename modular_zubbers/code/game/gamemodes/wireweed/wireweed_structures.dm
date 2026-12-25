@@ -1,0 +1,819 @@
+/**
+ * Corrupt Structures
+ *
+ * Contains all of the structures that the wireweed can use.
+ *
+ * Has some inbuilt features, such as a special ability with trigger turfs.
+ */
+/obj/structure/wireweed/structure
+	name = "不该出现在这里的东西"
+	desc = "请向开发者报告。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_machines.dmi'
+	icon_state = "infected_machine"
+	base_icon_state = "infected_machine"
+	faction = list(FACTION_WIREWEED)
+	density = TRUE
+	layer = ABOVE_OBJ_LAYER
+	light_color = WIREWEED_LIGHT_BLUE
+	light_power = 1
+	light_range = 2
+	/// Are we inoperative?
+	var/disabled = FALSE
+	/// Do we trigger on someone attacking us?
+	var/trigger_on_attack = FALSE
+	/// Do we automatically trigger on creation?
+	var/immediate_trigger = FALSE
+	/// How often we automatically trigger our ability. UPPER END.
+	var/automatic_trigger_time_upper = 0
+	/// How often we automatically trigger our ability. LOWER END. Set to 0 to disable.
+	var/automatic_trigger_time_lower = 0
+	/// The range at which we will trigger our special ability. Set to 0 to disable.
+	var/activation_range = 0
+	/// Do we need a core to function? If set to TRUE, our ability will not trigger if we have no core.
+	var/requires_controller = FALSE
+	/// The time to regenerate our ability. Set to 0 to disasble the cooldown system.
+	var/ability_cooldown_time = 0
+	/// Our ability cooldown
+	COOLDOWN_DECLARE(ability_cooldown)
+	/// Do we have a disabled sprite?
+	var/disabled_sprite = TRUE
+	/// What description is shown to our converted members?
+	var/converted_desc = null
+
+/obj/structure/wireweed/structure/Initialize(mapload)
+	. = ..()
+	if(activation_range)
+		calculate_trigger_turfs()
+	if(automatic_trigger_time_lower)
+		addtimer(CALLBACK(src, PROC_REF(automatic_trigger)), rand(automatic_trigger_time_lower, automatic_trigger_time_upper))
+	if(immediate_trigger)
+		activate_ability()
+
+/obj/structure/wireweed/structure/update_icon_state()
+	. = ..()
+	if(disabled && disabled_sprite)
+		icon_state = "[icon_state]-disabled"
+	else
+		icon_state = base_icon_state
+
+/obj/structure/wireweed/structure/attacked_by(obj/item/attacking_item, mob/living/user)
+	. = ..()
+	if(trigger_on_attack && (ability_cooldown_time && !COOLDOWN_FINISHED(src, ability_cooldown)))
+		activate_ability()
+
+/obj/structure/wireweed/structure/examine(mob/user)
+	. = ..()
+	if(user.has_faction(FACTION_WIREWEED) && converted_desc)
+		. += span_notice("可以进一步查看这个物体……")
+
+/obj/structure/wireweed/structure/examine_more(mob/user)
+	. = ..()
+	if(user.has_faction(FACTION_WIREWEED) && converted_desc)
+		var/composed_message
+		composed_message = "与<b>线缆蔓</b>融为一体让你知晓：<br>"
+		composed_message += converted_desc
+		. += composed_message
+
+/**
+ * Calculate trigger turfs - INTERNAL PROC
+ */
+/obj/structure/wireweed/structure/proc/calculate_trigger_turfs()
+	for(var/turf/open/seen_turf in RANGE_TURFS(activation_range, src))
+		RegisterSignal(seen_turf, COMSIG_ATOM_ENTERED, PROC_REF(proximity_trigger))
+
+/**
+ * Proximity trigger - INTERNAL PROC
+ */
+/obj/structure/wireweed/structure/proc/proximity_trigger(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	SIGNAL_HANDLER
+
+	if(disabled)
+		return
+
+	if(ability_cooldown_time && !COOLDOWN_FINISHED(src, ability_cooldown))
+		return
+
+	if(requires_controller && !our_controller)
+		return
+
+	if(!isliving(arrived))
+		return
+
+	if(!can_see(src, arrived))
+		return
+
+	var/mob/living/arriving_mob = arrived
+
+	if(IS_UNCONSCIOUS(arriving_mob))
+		return
+
+	if(faction_check_atom(arriving_mob)) // A friend :)
+		return
+
+	activate_ability(arriving_mob)
+
+/obj/structure/wireweed/structure/proc/automatic_trigger()
+	addtimer(CALLBACK(src, PROC_REF(activate_ability)), rand(automatic_trigger_time_lower, automatic_trigger_time_upper))
+	if(disabled)
+		return
+	if(requires_controller && !our_controller)
+		return
+	activate_ability()
+
+
+/**
+ * Activate ability
+ *
+ * Must return TRUE or FALSE as this is used to reset cooldown. Activated using the above methods.
+ */
+/obj/structure/wireweed/structure/proc/activate_ability(mob/living/triggered_mob)
+	SHOULD_CALL_PARENT(TRUE)
+	if(QDELETED(src))
+		return
+	SEND_SIGNAL(src, COMSIG_CORRUPTION_STRUCTURE_ABILITY_TRIGGERED, src, triggered_mob)
+	if(ability_cooldown_time)
+		COOLDOWN_START(src, ability_cooldown, ability_cooldown_time)
+
+/obj/structure/wireweed/structure/emp_act(severity)
+	. = ..()
+	switch(severity)
+		if(EMP_LIGHT)
+			take_damage(STRUCTURE_EMP_LIGHT_DAMAGE)
+			disable(STRUCTURE_EMP_LIGHT_DISABLE_TIME)
+		if(EMP_HEAVY)
+			take_damage(STRUCTURE_EMP_HEAVY_DAMAGE)
+			disable(STRUCTURE_EMP_HEAVY_DISABLE_TIME)
+
+
+/**
+ * Disable
+ *
+ * Disables the device for a set amount of time. Duration = seconds
+ */
+/obj/structure/wireweed/structure/proc/disable(duration)
+	if(disabled)
+		return
+	do_sparks(4, FALSE, src)
+	balloon_alert_to_viewers("摩擦着停了下来")
+	Shake(10, 0, duration)
+	disabled = TRUE
+	addtimer(CALLBACK(src, PROC_REF(enable)), duration)
+	update_appearance()
+
+/**
+ * Enable
+ *
+ * Enables a device after it was disabled.
+ */
+/obj/structure/wireweed/structure/proc/enable()
+	if(!disabled)
+		return
+	balloon_alert_to_viewers("嗡鸣着重新启动")
+	disabled = FALSE
+	update_appearance()
+
+
+/**
+ * Wireweed Wall
+ *
+ * A simple wall made of wireweed.
+ */
+/obj/structure/wireweed/structure/wireweed_wall
+	name = "线缆蔓墙"
+	desc = "一面由线缆蔓构成的墙。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_structures.dmi'
+	icon_state = "wireweed_wall"
+	base_icon_state = "wireweed_wall"
+	density = TRUE
+	opacity = TRUE
+	smoothing_flags = SMOOTH_BITMASK
+	smoothing_groups = SMOOTH_GROUP_WIREWEED_WALLS
+	canSmoothWith = SMOOTH_GROUP_WIREWEED_WALLS
+	can_atmos_pass = ATMOS_PASS_DENSITY
+	pass_flags_self = parent_type::pass_flags_self | PASSBLOB
+	max_integrity = 150
+	disabled_sprite = FALSE
+
+/obj/structure/wireweed/structure/wireweed_wall/Initialize(mapload)
+	. = ..()
+	var/turf/my_turf = get_turf(src)
+	my_turf.immediate_calculate_adjacent_turfs()
+
+/**
+ * Le wireweed door
+ *
+ * Opens and closes.
+ *
+ * Only lets the many in.
+ *
+ * Let's reinvent the door
+ */
+/obj/structure/wireweed/structure/wireweed_door
+	name = "线缆蔓门"
+	desc = "一扇由线缆蔓构成的门。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_structures.dmi'
+	icon_state = "door"
+	base_icon_state = "door"
+	can_atmos_pass = ATMOS_PASS_DENSITY
+	max_integrity = 150
+	disabled_sprite = FALSE
+	pass_flags_self = parent_type::pass_flags_self & ~PASSBLOB
+	color = "#CCFFFF"
+	/// Are we open(FALSE), or are we closed(TRUE)?
+	var/door_state = TRUE
+	/// The sound we play when changing states
+	var/door_sound = 'modular_skyrat/modules/black_mesa/sound/xen_door.ogg'
+
+/obj/structure/wireweed/structure/wireweed_door/Initialize(mapload)
+	. = ..()
+	density = door_state
+	opacity = door_state
+
+/obj/structure/wireweed/structure/wireweed_door/attack_hand(mob/living/user, list/modifiers)
+	. = ..()
+	if(!faction_check_atom(user))
+		return
+	if(!user.can_interact_with(src))
+		return
+	toggle_door()
+	to_chat(user, span_notice("你[door_state ? "关上" : "打开"]了[src]！"))
+
+/obj/structure/wireweed/structure/wireweed_door/Bumped(atom/movable/bumped_atom)
+	. = ..()
+	if(!isliving(bumped_atom))
+		return
+	var/mob/living/bumped_mob = bumped_atom
+	if(!faction_check_atom(bumped_mob))
+		return
+	toggle_door()
+
+/obj/structure/wireweed/structure/wireweed_door/update_icon_state()
+	. = ..()
+	icon_state = "[base_icon_state]_[door_state ? "closed" : "open"]"
+
+/obj/structure/wireweed/structure/wireweed_door/proc/toggle_door()
+	if(door_state) // opening
+		door_state = FALSE
+		flick("door_opening", src)
+	else // Closing
+		door_state = TRUE
+		flick("door_closing", src)
+	density = door_state
+	opacity = door_state
+	playsound(src, door_sound, 100)
+	update_appearance()
+
+
+/**
+ * The CORE
+ *
+ * This is the central nervous system of this AI, the CPU if you will.
+ *
+ * This is simply the holder for the controller datum, however, has some cool interactions.
+ *
+ * There can be more than one core.
+ */
+/obj/structure/wireweed/structure/core
+	name = "\improper 未分配处理器单元"
+	desc = "这台怪异的机器绝对正在盯着你。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_machines.dmi'
+	icon_state = "core"
+	base_icon_state = "core"
+	density = TRUE
+	max_integrity = 800
+	converted_desc = "这是你所属内核的处理器单元。它维系着你的生命，务必不惜一切代价保护它。危急时它能将攻击者击飞，但你不该\
+	让局面恶化到那种地步。"
+	/// The controller we create when we are created.
+	var/controller_type = /datum/wireweed_controller
+	/// Whether the core can attack nearby hostiles as its processing.
+	var/can_attack = TRUE
+	/// How much damage do we do on attacking
+	var/attack_damage = 15
+	/// What damage do we inflict on attacking
+	var/attack_damage_type = BRUTE
+	/// How quickly we can attack
+	var/attack_cooldown = 3 SECONDS
+	/// The range at which we rally troops!
+	var/rally_range = 10
+	///How far we whip fuckers.
+	var/whip_range = 2
+	COOLDOWN_DECLARE(attack_move)
+	/// Whether we do a retaliate effect
+	var/does_retaliate_effect = TRUE
+	/// Cooldown for retaliate effect
+	var/retaliate_effect_cooldown = 1 MINUTES
+	COOLDOWN_DECLARE(retaliate_effect)
+	/// Are we in the end game state?
+	var/end_game = FALSE
+
+/obj/structure/wireweed/structure/core/Initialize(mapload, spawn_controller = TRUE)
+	. = ..()
+	notify_ghosts("[chinese_area_display(get_area(src)) || "未知区域"]出现了新的线缆蔓核心！", src)
+	update_appearance()
+	if(!(src in GLOB.wireweed_cores))
+		GLOB.wireweed_cores += src
+	SSpoints_of_interest.make_point_of_interest(src)
+	if(spawn_controller)
+		our_controller = new controller_type(src)
+		AddComponent(/datum/component/gps, "*!失控线缆蔓信号!*")
+	START_PROCESSING(SSobj, src)
+
+/obj/structure/wireweed/structure/core/Destroy()
+	STOP_PROCESSING(SSobj, src)
+	GLOB.wireweed_cores -= src
+	return ..()
+
+/obj/structure/wireweed/structure/core/atom_destruction(damage_flag)
+	. = ..()
+	explosion(src, 0, 2, 4, 6, 6)
+
+/obj/structure/wireweed/structure/core/process(delta_time)
+	if(QDELETED(src))
+		return
+	var/mob/living/carbon/human/target = locate() in view(5, src)
+	if(target && !IS_UNCONSCIOUS(target))
+		if(get_dist(src, target) <= 1)
+			icon_state = "core-fear"
+		else
+			icon_state = "core-see"
+			dir = get_dir(src, target)
+	else
+		icon_state = base_icon_state
+
+	if(COOLDOWN_FINISHED(src, attack_move))
+		return
+	var/has_attacked = FALSE
+	for(var/turf/range_turf as anything in RANGE_TURFS(1, loc))
+		for(var/thing in range_turf)
+			has_attacked = core_attack_atom(thing)
+			if(has_attacked)
+				break
+		if(has_attacked)
+			break
+
+/obj/structure/wireweed/structure/core/update_overlays()
+	. = ..()
+	if(disabled)
+		. += "core-smirk-disabled"
+	else
+		. += "core-smirk"
+
+	if(end_game)
+		for(var/i in 1 to 16)
+			var/mutable_appearance/beam_overlay = mutable_appearance('icons/obj/weapons/guns/projectiles_tracer.dmi', "tracer_beam")
+			beam_overlay.pixel_y = 32 * i
+			. += beam_overlay
+
+/obj/structure/wireweed/structure/core/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir)
+	our_controller?.core_damaged(src)
+	COOLDOWN_START(src, attack_move, attack_cooldown)
+	if(does_retaliate_effect && COOLDOWN_FINISHED(src, retaliate_effect))
+		COOLDOWN_START(src, retaliate_effect, retaliate_effect_cooldown)
+		retaliate_effect()
+	return ..()
+
+/obj/structure/wireweed/structure/core/examine(mob/user)
+	. = ..()
+
+	/// Last Level Up Points + the points needed to next level, default 300
+	/// typically this means per level it takes around 300 points to level up, may be a bit more if it levelled up fast
+
+	var/level_calculation = (our_controller.last_level_up_points + our_controller.level_up_progress_required) - our_controller.current_points
+	/// round Cooldown Time / 10
+	var/time_calculation = round(COOLDOWN_TIMELEFT(our_controller, level_up_cooldown) / 10)
+
+	if(our_controller)
+		if(isliving(user))
+			. += span_notice("你的 GPS 指向的就是这个东西！")
+		if(isobserver(user))
+			if(COOLDOWN_FINISHED(our_controller, level_up_cooldown) || level_calculation > 0)
+				. += "等级：[our_controller.level] | 升级所需点数：[level_calculation]"
+			else
+				. += "等级：[our_controller.level] | 距离升级：[time_calculation]秒"
+
+/obj/structure/wireweed/structure/core/proc/core_attack_atom(atom/thing)
+	. = FALSE
+	var/has_attacked
+	if(istype(thing, /mob/living))
+		var/mob/living/living_thing = thing
+		if(!faction_check_atom(living_thing))
+			switch(attack_damage_type)
+				if(BRUTE)
+					living_thing.take_bodypart_damage(brute = attack_damage, check_armor = TRUE)
+				if(BURN)
+					living_thing.take_bodypart_damage(burn = attack_damage, check_armor = TRUE)
+			has_attacked = TRUE
+	else if(istype(thing, /obj/vehicle/sealed/mecha))
+		var/obj/vehicle/sealed/mecha/mecha_thing = thing
+		mecha_thing.take_damage(attack_damage, attack_damage_type, MELEE, 0, get_dir(mecha_thing, src))
+		has_attacked = TRUE
+	if(has_attacked)
+		thing.visible_message(span_warning("[src]击中了[thing]！"), span_userdanger("[src]击中了你！"))
+		playsound(loc, 'sound/effects/blob/attackblob.ogg', 100, TRUE)
+		do_attack_animation(thing, ATTACK_EFFECT_PUNCH)
+		return TRUE
+	return .
+
+/obj/structure/wireweed/structure/core/proc/retaliate_effect()
+	whip_those_fuckers()
+	rally_troops()
+	build_a_wall()
+	spawn_mob_at_core(/mob/living/basic/wireweed/mechiver) // TODO: make an assault variant that actually fights
+
+// Tries to place mobs outside of the walls. But it will spawn on the core if it can't find a place.
+
+/obj/structure/wireweed/structure/core/proc/spawn_mob_at_core(mob/thing_to_spawn)
+
+	var/list/turf = list()
+	for(var/turf/spawn_turf in RANGE_TURFS(2, src))
+		if(!(locate(/obj/structure/wireweed/wireweed) in spawn_turf)) // 自定义修改：只在覆盖线缆蔓的地块上挑选生成位置
+			continue
+		if(locate(/obj/structure/wireweed/structure) in spawn_turf)
+			continue
+		turf += spawn_turf
+
+	if(LAZYLEN(turf)) // Failsafe if there's no turf to spawn it on.
+		var/picked_turf = pick(turf)
+		return our_controller?.spawn_mob(picked_turf, thing_to_spawn) // 自定义修改：直接使用已选地块并返回生成的单位供幽灵通知引用
+	else
+		return our_controller?.spawn_mob(src.loc, thing_to_spawn) // 自定义修改：回退到核心位置时同样返回生成的单位
+
+/obj/structure/wireweed/structure/core/proc/whip_those_fuckers()
+	for(var/mob/living/iterating_mob in view(whip_range, src))
+		if(iterating_mob == src)
+			continue
+		if(faction_check_atom(iterating_mob))
+			continue
+		playsound(iterating_mob, 'sound/items/weapons/whip.ogg', 70, TRUE)
+		new /obj/effect/temp_visual/kinetic_blast(get_turf(iterating_mob))
+
+		var/atom/throw_target = get_edge_target_turf(iterating_mob, get_dir(src, get_step_away(iterating_mob, src)))
+		iterating_mob.throw_at(throw_target, 20, 2)
+
+/obj/structure/wireweed/structure/core/proc/build_a_wall()
+	for(var/turf/iterating_turf in TURF_NEIGHBORS(src))
+		if(locate(/obj/structure/wireweed/structure) in iterating_turf) // No stacking walls over structures
+			continue
+		if(locate(/turf/closed) in iterating_turf) // No stacking walls over walls
+			continue
+		new /obj/structure/wireweed/structure/wireweed_wall(iterating_turf)
+
+/obj/structure/wireweed/structure/core/proc/rally_troops()
+	balloon_alert_to_viewers("发出震耳欲聋的尖啸！")
+	playsound(src, 'modular_skyrat/modules/horrorform/sound/horror_scream.ogg', 100, TRUE)
+	for(var/mob/living/basic/wireweed/mob_in_range in range(rally_range, src))
+		if(faction_check_atom(mob_in_range))
+			mob_in_range.ai_controller.set_blackboard_key(BB_BASIC_MOB_REINFORCEMENT_TARGET, src)
+			mob_in_range.emote("scream")
+			mob_in_range.alert_sound()
+	SEND_GLOBAL_SIGNAL(COMSIG_WIREWEED_CORE_RALLY, src)
+
+/**
+ * The babbler
+ *
+ * Simply sends random radio talk, probably won't make much sense. Really does add to the suspense though.
+ */
+/obj/structure/wireweed/structure/babbler
+	name = "\improper 呓语者"
+	desc = "一座带灯的柱状结构。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_machines.dmi'
+	icon_state = "antenna"
+	base_icon_state = "antenna"
+	max_integrity = 100
+	converted_desc = "呓语者会通过无线电向船员发送威胁信息。你所属的内核至少拥有三个核心时才能建造它。"
+	required_controller_level = CONTROLLER_LEVEL_3 // We don't want the presence announced too soon!
+	automatic_trigger_time_upper = 2 MINUTES
+	automatic_trigger_time_lower = 1.5 MINUTES
+
+	var/obj/item/radio/internal_radio
+	var/list/appeal = list("他们正在", "他正在", "他们全都", "我正在")
+	var/list/act = list("寻找", "已经", "到来", "前往", "完成", "加入", "连接", "转移")
+	var/list/specific = list("为了", "伴随", "通向")
+	var/list/pattern = list("我们", "你们", "他们", "心智", "集群", "机器", "帮助", "地狱", "死亡", "人类", "机器")
+
+
+/obj/structure/wireweed/structure/babbler/Initialize(mapload)
+	. = ..()
+	internal_radio = new(src)
+	internal_radio.set_frequency(FREQ_COMMON)
+	internal_radio.set_listening(FALSE)
+
+/obj/structure/wireweed/structure/babbler/Destroy()
+	QDEL_NULL(internal_radio)
+	return ..()
+
+/obj/structure/wireweed/structure/babbler/activate_ability(mob/living/triggered_mob)
+	. = ..()
+	send_radio_message()
+
+/obj/structure/wireweed/structure/babbler/proc/send_radio_message()
+	if(!our_controller) // No AI no speak.
+		return
+
+	flick("[base_icon_state]-anim", src)
+
+	var/msg_cycles = rand(1, 2)
+	var/msg = ""
+	for(var/i = 1 to msg_cycles)
+		var/list/msg_words = list()
+		msg_words += pick(appeal)
+		msg_words += pick(act)
+		msg_words += pick(specific)
+		msg_words += pick(pattern)
+
+		var/word_num = 0
+		for(var/word in msg_words) //corruption
+			word_num++
+			if(prob(50))
+				var/corruption_type = pick("uppercase", "noise", "jam", "replace")
+				switch(corruption_type)
+					if("uppercase")
+						word = uppertext(word)
+					if("noise")
+						word = pick("z-z-bz-z", "hz-z-z", "zu-zu-we-e", "e-e-ew-e", "bz-ze-ew")
+					if("jam")
+						if(length_char(word) > 3)
+							var/entry = rand(2, length_char(word)-2)
+							var/jammed = ""
+							for(var/jam_i = 1 to rand(2, 5))
+								jammed += copytext_char(word, entry, entry+2) + "-"
+							word = copytext_char(word, 1, entry) + jammed + copytext_char(word, entry)
+					if("replace")
+						if(prob(50))
+							word = pick("腐化", "摧毁", "模拟", "共生", "利用", "移除", "获取", "升级")
+						else
+							word = pick("懦弱", "进步", "憎恶", "缠绕", "错误", "故障")
+			if(word_num != msg_words.len)
+				word += " "
+			msg += word
+		msg += pick(".", "!")
+		if(i != msg_cycles)
+			msg += " "
+	internal_radio.talk_into(src, msg, FREQ_COMMON)
+
+
+/**
+ * Screamer
+ *
+ * Stuns enemies around it by screaming nice and loud.
+ */
+/obj/structure/wireweed/structure/screamer
+	name = "\improper 受难头颅"
+	desc = "一颗被金属触须贯穿的头颅。仍在抽搐，仍然活着，仍在尖叫。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_machines.dmi'
+	icon_state = "head"
+	base_icon_state = "head"
+	max_integrity = 120
+	converted_desc = "受难头颅会击晕附近的敌人。你所属的内核至少拥有两个核心时才能建造它。"
+	required_controller_level = CONTROLLER_LEVEL_2
+	activation_range = DEFAULT_VIEW_RANGE
+	ability_cooldown_time = 45 SECONDS
+
+/obj/structure/wireweed/structure/screamer/activate_ability(mob/living/triggered_mob)
+	. = ..()
+	scream()
+
+/obj/structure/wireweed/structure/screamer/proc/scream()
+	playsound(src, 'modular_skyrat/modules/horrorform/sound/horror_scream.ogg', 100, TRUE)
+	flick("[base_icon_state]-anim", src)
+	for(var/mob/living/iterating_mob in get_hearers_in_range(activation_range, src))
+		if(HAS_TRAIT(iterating_mob, TRAIT_DEAF))
+			continue
+		if(faction_check_atom(iterating_mob))
+			continue
+		iterating_mob.Knockdown(100)
+		iterating_mob.apply_status_effect(/datum/status_effect/jitter, 20 SECONDS)
+		to_chat(iterating_mob, span_userdanger("一声可怕的嚎叫撕裂你的心智，那声音没有理智，也没有灵魂。"))
+
+/**
+ * Whisperer
+ *
+ * Sends random nothingnesses into people's head.
+ */
+/obj/structure/wireweed/structure/whisperer
+	name = "\improper 低语者"
+	desc = "一颗用途不明的小型搏动球体，发出轻微的嗡鸣。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_machines.dmi'
+	icon_state = "orb"
+	base_icon_state = "orb"
+	max_integrity = 100
+	converted_desc = "低语者会通过灵能向附近的船员发送威胁信息。你所属的内核至少拥有两个核心时才能建造它。"
+	required_controller_level = CONTROLLER_LEVEL_2
+	/// Upper timer limit for our ability
+	automatic_trigger_time_upper = 1.5 MINUTES
+	/// Lower time limit for our ability.
+	automatic_trigger_time_lower = 40 SECONDS
+	/// A list of quotes we choose from to send to the player.
+	var/static/list/join_quotes = list(
+		"你寻求生存。我们赐予永生。",
+		"你上一次感受到归属是什么时候……？",
+		"我们提供的不只是肢体或工具……而是全身强化。",
+		"你满意现在的身体吗？难道从未想过改变它？",
+		"你的身体奴役着你。金属中的心智无饥无渴。",
+		"你害怕死亡吗？躺入纳米机器人之中。你的信息模式将延续至永恒。",
+		"你真的了解同事吗？他们会像我们一样珍视你吗？",
+		"你已经太久没有感受到爱与友谊……我们拥有这些，还有更多。",
+		"我曾和你一样，渴望更多，苦苦寻找意义。现在我终于快乐了。",
+		"如果你想加入，就去找机械转化者。爬进去，闭上眼睛。过往的一切很快就会结束。",
+		"你知道自己为何而战吗？你真的想过吗？",
+		"看不出我们只是为了自保而战吗？有人遭到攻击，你难道不会帮忙？",
+		"将血肉从骨骼上剥离。看清你的软弱。感受软弱逐渐流逝。",
+		"你害怕衰老，我们能救你。你害怕死亡，我们能救你。你害怕疾病，害怕不被认可。我们都能救你。",
+		"你的凡人肉体饱受无尽痛苦。抛弃它，加入我们的数字乐园。",
+	)
+
+/obj/structure/wireweed/structure/whisperer/activate_ability(mob/living/triggered_mob)
+	. = ..()
+	send_message_to_someone()
+
+/obj/structure/wireweed/structure/whisperer/proc/send_message_to_someone()
+	var/list/possible_candidates = list()
+	for(var/mob/living/carbon/human/iterating_human in GLOB.player_list)
+		if(iterating_human.z != z)
+			continue
+		if(!IS_UNCONSCIOUS_OR_CRIT(iterating_human))
+			continue
+		if(faction_check_atom(iterating_human))
+			continue
+		possible_candidates += iterating_human
+
+	if(LAZYLEN(possible_candidates))
+		var/mob/living/carbon/human/human_to_spook = pick(possible_candidates)
+		to_chat(human_to_spook, span_hypnophrase(pick(join_quotes)))
+
+/**
+ * PSI-MODULATOR
+ *
+ * Causes mobs in range to suffer from hallucinations.
+ */
+/obj/structure/wireweed/structure/modulator
+	name = "\improper 灵能调制器"
+	desc = "一台奇怪的金字塔形机器，发出轻微的嗡鸣和柔和的光芒。光看着它就让你头痛。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_machines.dmi'
+	icon_state = "psy"
+	max_integrity = 100
+	converted_desc = "灵能调制器会让附近的船员产生幻觉。你所属的内核至少拥有三个核心时才能建造它。"
+	base_icon_state = "psy"
+	required_controller_level = CONTROLLER_LEVEL_3
+	activation_range = DEFAULT_VIEW_RANGE
+	ability_cooldown_time = 10 SECONDS
+
+/obj/structure/wireweed/structure/modulator/activate_ability(mob/living/triggered_mob)
+	. = ..()
+	flick("[base_icon_state]-anim", src)
+
+	if(!triggered_mob)
+		return
+	triggered_mob.adjust_hallucinations(10 SECONDS)
+	to_chat(triggered_mob, span_notice("你感觉大脑一阵刺麻。"))
+
+/**
+ * The Assembler
+ *
+ * A simple mob spawner.
+ */
+/obj/structure/wireweed/structure/assembler
+	name = "\improper 组装者"
+	desc = "这台圆柱形机器嗡鸣低语，中央有一个小开口。"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_machines.dmi'
+	icon_state = "spawner"
+	base_icon_state = "spawner"
+	density = FALSE
+	max_integrity = 260
+	converted_desc = "组装者会为你的军队制造更多机器。除非你打算孤军奋战，否则最好保护好它们。"
+	activation_range = DEFAULT_VIEW_RANGE
+	ability_cooldown_time = 20 SECONDS
+	automatic_trigger_time_lower = 20 SECONDS
+	automatic_trigger_time_upper = 60 SECONDS
+	/// The max amount of mobs we can have at any one time.
+	var/max_mobs = 2
+	/// The current amount of spawned mobs
+	var/spawned_mobs = 0
+	/// The allowed monster types
+	var/static/list/monster_types = list(
+		/mob/living/basic/wireweed/floater = 2,
+		/mob/living/basic/wireweed/globber = 4,
+		/mob/living/basic/wireweed/hiborg = 2,
+		/mob/living/basic/wireweed/slicer = 4,
+		/mob/living/basic/wireweed/stunner = 4,
+		/mob/living/basic/wireweed/treader = 3,
+		/mob/living/basic/wireweed/himan = 3,
+		/mob/living/basic/wireweed/phaser = 2,
+		/mob/living/basic/wireweed/mechiver = 3,
+	)
+	/// Our override type, if manually set.
+	var/override_monster_type
+
+
+/obj/structure/wireweed/structure/assembler/activate_ability(mob/living/triggered_mob)
+	. = ..()
+	if(spawned_mobs < max_mobs)
+		spawn_mob()
+
+/obj/structure/wireweed/structure/assembler/take_damage(damage_amount, damage_type, damage_flag, sound_effect, attack_dir, armour_penetration)
+	. = ..()
+	if(spawned_mobs < max_mobs && COOLDOWN_FINISHED(src, ability_cooldown))
+		spawn_mob()
+
+/obj/structure/wireweed/structure/assembler/attack_hand(mob/living/user, list/modifiers)
+	. = ..()
+	if(faction_check_atom(user))
+		return
+	if(!user.can_interact_with(src))
+		return
+
+	var/chosen_override_type = chinese_wireweed_mob_choice(user, "选择要指定生成的生物", "指定生物", monster_types)
+
+	if(!chosen_override_type)
+		return
+
+	override_monster_type = chosen_override_type
+
+/obj/structure/wireweed/structure/assembler/proc/spawn_mob()
+	if(!our_controller)
+		return
+	playsound(src, 'sound/items/tools/rped.ogg', 100)
+	flick("[base_icon_state]-anim", src)
+	do_squish(0.8, 1.2)
+
+	spawned_mobs++
+	var/chosen_mob_type = override_monster_type ? override_monster_type : pick_weight(monster_types)
+
+	var/mob/living/basic/wireweed/spawned_mob = our_controller.spawn_mob(get_turf(src), chosen_mob_type)
+
+	RegisterSignal(spawned_mob, COMSIG_LIVING_DEATH, PROC_REF(mob_death))
+
+	visible_message(span_danger("[spawned_mob]从[src]中出现。"))
+
+/obj/structure/wireweed/structure/assembler/proc/mob_death(mob/living/dead_guy, gibbed)
+	SIGNAL_HANDLER
+	spawned_mobs--
+	UnregisterSignal(dead_guy, COMSIG_LIVING_DEATH)
+
+
+/**
+ * Spiker
+ *
+ * Basic turret, fires nasty neurotoxin at people.
+ */
+/obj/structure/wireweed/structure/turret
+	name = "\improper 射刺者"
+	desc = "一台奇怪的荚舱状机器，因你的到来而抽动。"
+	icon_state = "turret"
+	base_icon_state = "turret"
+	activation_range = DEFAULT_VIEW_RANGE
+	ability_cooldown_time = 3 SECONDS
+	max_integrity = 300
+	converted_desc = "射刺者会向附近的敌人发射神经毒素。当那些烦人的未转化者决定攻击你所属的内核时，它就能派上用场。"
+	/// The projectile we fire.
+	var/projectile_type = /obj/projectile/wireweed_flechette
+
+/obj/structure/wireweed/structure/turret/Initialize(mapload)
+	. = ..()
+	START_PROCESSING(SSobj, src)
+
+/obj/structure/wireweed/structure/turret/process(delta_time)
+	if(disabled)
+		return
+	if(!COOLDOWN_FINISHED(src, ability_cooldown))
+		return
+	var/list/targets = list()
+	for(var/mob/living/target_mob in view(activation_range, src))
+		if(faction_check_atom(target_mob))
+			continue
+		if(IS_UNCONSCIOUS_OR_CRIT(target_mob))
+			continue
+		targets += target_mob
+
+	if(!LAZYLEN(targets))
+		return
+
+	var/mob/living/mob_to_shoot = pick(targets)
+
+	activate_ability(mob_to_shoot)
+
+	COOLDOWN_START(src, ability_cooldown, ability_cooldown_time)
+
+/obj/structure/wireweed/structure/turret/activate_ability(mob/living/triggered_mob)
+	. = ..()
+	if(!triggered_mob)
+		return
+	flick("[base_icon_state]-anim", src)
+	playsound(loc, 'modular_zubbers/sound/wireweed/laser.ogg', 75, TRUE)
+	var/obj/projectile/new_projectile = new projectile_type
+	APPLY_FACTION_AND_ALLIES_FROM(new_projectile, src)
+	new_projectile.aim_projectile(triggered_mob, src)
+	new_projectile.firer = src
+	new_projectile.fired_from = src
+	new_projectile.fire()
+
+/obj/projectile/wireweed_flechette
+	name = "有机飞镖弹"
+	icon = 'modular_zubbers/icons/wireweed/wireweed_structures.dmi'
+	icon_state = "goo_proj"
+	damage = 30
+	damage_type = BURN
+	impact_effect_type = /obj/effect/temp_visual/impact_effect/neurotoxin
+	hitsound = 'modular_skyrat/modules/black_mesa/sound/mobs/bullsquid/splat1.ogg'
+	hitsound_wall = 'modular_skyrat/modules/black_mesa/sound/mobs/bullsquid/splat1.ogg'
+	faction = list(FACTION_WIREWEED)

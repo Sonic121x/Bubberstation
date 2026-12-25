@@ -3,6 +3,7 @@
 	var/static/list/names
 	if(isnull(names))
 		names = list(
+			"Fennec (Big)" = "耳廓狐耳（大型）", "Fennec (Bigger)" = "耳廓狐耳（特大型）",
 			"Body Gloss" = "身体光泽", "Synth Joints" = "合成人关节",
 			"Face Disc" = "面盘", "Facemask" = "面罩纹", "Vertical Stripe" = "竖条纹", "Lips" = "嘴唇", "Fangs" = "獠牙", "Deer Snout (Marking)" = "鹿吻（纹样）",
 			"Anime Eyes (Inner)" = "动漫眼睛（内侧）", "Anime Eyes (Outer)" = "动漫眼睛（外侧）", "Clown Cross" = "小丑十字纹", "Clown Lips" = "小丑唇纹", "Cyclops Sclera" = "独眼巩膜",

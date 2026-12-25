@@ -303,3 +303,7 @@
 	name = "舰长冬季外套"
 	item_path = /obj/item/clothing/suit/hooded/wintercoat/captain
 	restricted_roles = list(JOB_CAPTAIN)
+
+/datum/loadout_item/suit/sussy_winter_coat
+	name = "可疑的冬季外套"
+	item_path = /obj/item/clothing/suit/hooded/wintercoat/skyrat/syndicate/loadoutfriendly

@@ -1,8 +1,8 @@
 // TODO: Fix these, waterpig
 /mob/living/basic/carp/advanced/pipe_carp
 	name = "大气鲤鱼技师"
-	desc = "凶猛且极具攻击性的鱼，在粗劣工程的深处繁衍。它们被密封不良的管道、规格不符的接头和草草修补的大气系统所吸引，以惊人的效率吞噬着结构上的无能。"
-	icon = 'modular_zubbers/icons/mob/simple/pipe_carp.dmi'
+	desc = "凶猛好斗的鱼，专在劣质工程里繁衍。密封不良的管道、规格不符的接头和草草修补的大气系统都会引来它们。它们会以惊人的速度把这些豆腐渣工程啃个精光。"
+	icon = 'modular_zubbers/icons/mob/simple/carp.dmi'
 	greyscale_config = null
 	ai_controller = /datum/ai_controller/basic_controller/carp/pipe_carp
 	var/static/list/pipes_list = typecacheof(list(/obj/machinery/atmospherics/pipe/heat_exchanging/simple))

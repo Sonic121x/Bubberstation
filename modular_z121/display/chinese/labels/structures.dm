@@ -11,9 +11,9 @@
 	var/selection = tgui_input_list(user, message, title, display_choices)
 	return isnull(selection) ? null : display_choices[selection]
 
-/proc/chinese_fleshmind_mob_choice(mob/user, message, title, list/choices)
+/proc/chinese_wireweed_mob_choice(mob/user, message, title, list/choices)
 	var/list/display_choices = list()
-	for(var/mob/living/basic/fleshmind/choice as anything in choices)
+	for(var/mob/living/basic/wireweed/choice as anything in choices)
 		var/label = initial(choice.name) || "[choice]"
 		if(label in display_choices)
 			label = "[label] ([choice])"

@@ -215,3 +215,23 @@
 	energy = 40
 	bomb = 25
 	acid = 45
+
+/obj/item/clothing/suit/hooded/wintercoat/skyrat/syndicate/loadoutfriendly
+	name = "可疑的冬季外套"
+	armor_type = /datum/armor/wintercoat_syndicate/loadoutfriendly
+	hoodtype = /obj/item/clothing/head/hooded/winterhood/skyrat/syndicate/loadoutfriendly
+	desc = "一件可疑的黑红色外套，似乎比应有的厚度薄了些。"
+
+/datum/armor/wintercoat_syndicate/loadoutfriendly
+	melee = 0
+	bullet = 0
+	laser = 0
+	energy = 0
+	bomb = 0
+	acid = 0
+	bio = 10
+
+/obj/item/clothing/head/hooded/winterhood/skyrat/syndicate/loadoutfriendly
+	name = "可疑的冬季兜帽"
+	armor_type = /datum/armor/wintercoat_syndicate/loadoutfriendly
+	desc = "一顶可疑的黑色兜帽，似乎比应有的厚度薄了些。"

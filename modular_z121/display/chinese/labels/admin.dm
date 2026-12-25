@@ -1,3 +1,6 @@
+/proc/chinese_subsystem_display(value)
+	return value == "Wireweed Subsystem" ? "线缆蔓" : value
+
 /datum/vote/proc/choice_display(value)
 	return value
 

@@ -7,7 +7,7 @@ import {
   Table,
   Tooltip,
 } from 'tgui-core/components';
-
+import { displaySubsystem } from '../../localization/zhSubsystemDisplay';
 import { useBackend } from '../../backend';
 import { SORTING_TYPES } from './contants';
 import { SortType, type SubsystemData } from './types';
@@ -80,12 +80,12 @@ export function SubsystemRow(props: Props) {
             ranges={rangeDisplay}
             mb={0.5}
           >
-            {name} {valueDisplay}
+            {displaySubsystem(name)} {valueDisplay}
           </ProgressBar>
         ) : (
           <Button fluid mb={0.5}>
             <Stack fill justify="space-between">
-              <Stack.Item>{name}</Stack.Item>
+              <Stack.Item>{displaySubsystem(name)}</Stack.Item>
               <Stack.Item>
                 {sortType !== SortType.Name && valueDisplay}
               </Stack.Item>

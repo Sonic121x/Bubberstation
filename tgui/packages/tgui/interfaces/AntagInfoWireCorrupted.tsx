@@ -23,11 +23,11 @@ export const AntagInfoWireCorrupted = (props) => {
                 </Stack.Item>
                 <Stack.Item>
                   <BlockQuote>
-                    你已融入血肉心智。所有隶属于血肉心智的
+                    你已融入线缆蔓。所有隶属于线缆蔓的
                     实体、建筑和生物都是你的盟友，
                     不得攻击它们。扮演这个角色时，
-                    请时刻牢记你是血肉心智的一员。
-                    你的首要目标是转化其他宿主，让血肉不断蔓延。
+                    请时刻牢记你是线缆蔓的一员。
+                    你的首要目标是转化其他宿主，让侵蚀不断蔓延。
                   </BlockQuote>
                 </Stack.Item>
                 <Stack.Divider />

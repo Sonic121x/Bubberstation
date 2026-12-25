@@ -299,10 +299,10 @@ ADMIN_VERB(cmd_controller_view_ui, R_SERVER|R_DEBUG, "控制器概览", "查看�
 		LAZYINITLIST(BadBoy.failure_strikes)
 		switch(++BadBoy.failure_strikes[BadBoy.type])
 			if(2)
-				msg = "[BadBoy.name] 子系统已连续两次成为控制器重启前最后运行的子系统。现在将尝试恢复它，若再次发生则会将其禁用。"
+				msg = "[chinese_subsystem_display(BadBoy.name)] 子系统已连续两次成为控制器重启前最后运行的子系统。现在将尝试恢复它，若再次发生则会将其禁用。"
 				FireHim = TRUE
 			if(3)
-				msg = "[BadBoy.name] 子系统似乎导致主控制器不稳定，将被停用。"
+				msg = "[chinese_subsystem_display(BadBoy.name)] 子系统似乎导致主控制器不稳定，将被停用。"
 				BadBoy.ss_flags |= SS_NO_FIRE
 		if(msg)
 			to_chat(GLOB.admins, span_boldannounce("[msg]"))
@@ -393,7 +393,7 @@ ADMIN_VERB(cmd_controller_view_ui, R_SERVER|R_DEBUG, "控制器概览", "查看�
 		var/list/debug_msg = list()
 		var/list/usr_msg = list()
 		for(var/datum/controller/subsystem/subsystem as anything in circular_dependency)
-			usr_msg += subsystem.name
+			usr_msg += chinese_subsystem_display(subsystem.name)
 
 		var/list/datum/controller/subsystem/nodes = list(circular_dependency[1])
 		var/list/loop = list()
@@ -535,16 +535,16 @@ ADMIN_VERB(cmd_controller_view_ui, R_SERVER|R_DEBUG, "控制器概览", "查看�
 
 	switch(result)
 		if(SS_INIT_FAILURE)
-			message_prefix = "[subsystem.name] 子系统初始化失败，耗时"
+			message_prefix = "[chinese_subsystem_display(subsystem.name)] 子系统初始化失败，耗时"
 			chat_warning = TRUE
 		if(SS_INIT_SUCCESS, SS_INIT_NO_MESSAGE)
-			message_prefix = "[subsystem.name] 子系统初始化完成，耗时"
+			message_prefix = "[chinese_subsystem_display(subsystem.name)] 子系统初始化完成，耗时"
 		if(SS_INIT_NO_NEED)
 			// This SS is disabled or is otherwise shy.
 			return
 		else
 			// SS_INIT_NONE or an invalid value.
-			message_prefix = "[subsystem.name] 子系统初始化完成但存在错误，耗时"
+			message_prefix = "[chinese_subsystem_display(subsystem.name)] 子系统初始化完成但存在错误，耗时"
 			chat_warning = TRUE
 
 	var/message = "[message_prefix] [seconds] 秒！"

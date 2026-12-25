@@ -5,6 +5,8 @@ import { directoryDisplay as commonDisplay } from './directoryDisplay';
 
 // Only used for catalog labels, never free text, saved values or icon states.
 const names: Record<string, string> = {
+  'fennec (big)': '耳廓狐耳（大型）',
+  'fennec (bigger)': '耳廓狐耳（特大型）',
   'vox primalis': '原始沃克斯', shortquills: '短羽刺', albino: '白化',
   darkteal: '深青色', punk: '朋克', bayonet: '刺刀', rome: '罗马', whip: '鞭状',
   leader: '领袖', drone: '工蜂', reaver: '掠夺者', raider: '袭击者',

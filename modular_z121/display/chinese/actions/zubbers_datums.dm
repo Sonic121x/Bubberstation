@@ -27,15 +27,15 @@
 		return "Toggle Psionic Holding"
 	if(value == "注入毒液" && ispath(action_type, /datum/action/cooldown/mob_cooldown/venomous_bite))
 		return "Inject Venom"
-	if(value == "制造科技结构" && ispath(action_type, /datum/action/cooldown/fleshmind_create_structure))
+	if(value == "制造科技结构" && ispath(action_type, /datum/action/cooldown/wireweed_create_structure))
 		return "Create Tech Structure"
-	if(value == "制造基础结构" && ispath(action_type, /datum/action/cooldown/fleshmind_create_structure/basic))
+	if(value == "制造基础结构" && ispath(action_type, /datum/action/cooldown/wireweed_create_structure/basic))
 		return "Create Basic Structure"
-	if(value == "呼叫血肉援军" && ispath(action_type, /datum/action/cooldown/fleshmind_flesh_call))
-		return "Call Flesh Reinforcements"
-	if(value == "血肉交流" && ispath(action_type, /datum/action/innate/fleshmind_flesh_chat))
-		return "Flesh Chat"
-	if(value == "种植线缆蔓" && ispath(action_type, /datum/action/cooldown/fleshmind_plant_weeds))
+	if(value == "呼叫援军" && ispath(action_type, /datum/action/cooldown/wireweed_wire_call))
+		return "Call Reinforcements"
+	if(value == "线缆交流" && ispath(action_type, /datum/action/innate/wireweed_wire_chat))
+		return "Wire Chat"
+	if(value == "种植线缆蔓" && ispath(action_type, /datum/action/cooldown/wireweed_plant_weeds))
 		return "Create Wireweed"
 	if(value == "自爆" && ispath(action_type, /datum/action/cooldown/mob_cooldown/floater_explode))
 		return "explode"

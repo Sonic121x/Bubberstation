@@ -193,7 +193,7 @@ SUBSYSTEM_DEF(statpanels)
 		mc_data.Insert(2, list(list("", "byond-tracy:", "未找到[tracy_dll]")))
 #endif
 	for(var/datum/controller/subsystem/sub_system as anything in Master.subsystems)
-		mc_data[++mc_data.len] = list("\[[sub_system.state_letter()]]", sub_system.name, sub_system.stat_entry(), text_ref(sub_system))
+		mc_data[++mc_data.len] = list("\[[sub_system.state_letter()]]", chinese_subsystem_display(sub_system.name), sub_system.stat_entry(), text_ref(sub_system))
 
 ///immediately update the active statpanel tab of the target client
 /datum/controller/subsystem/statpanels/proc/immediate_send_stat_data(client/target)

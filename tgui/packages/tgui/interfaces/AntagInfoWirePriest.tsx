@@ -21,36 +21,36 @@ export const AntagInfoWirePriest = (props) => {
                 <Stack.Item fontSize="25px">你是线缆祭司</Stack.Item>
                 <Stack.Item>
                   <BlockQuote>
-                    你是血肉心智的一部分，这意味着所有血肉心智
-                    实体、结构和生物都是你的盟友。你不得
-                    攻击它们。你必须扮演血肉心智的一员。
+                    你已融入线缆蔓。所有线缆蔓实体、
+                    结构和生物都是你的盟友，
+                    禁止攻击它们。你必须扮演线缆蔓的一员。
                     你的首要目标是转化其他宿主，
-                    并传播血肉。
+                    让侵蚀不断蔓延。
                   </BlockQuote>
                 </Stack.Item>
                 <Stack.Divider />
                 <Stack.Item textColor="label">
-                  <span style={tipstyle}>创造：&ensp;</span>
-                  创建科技结构、基础结构和线缆蔓，
-                  帮助保卫并传播血肉心智。这些结构的可用性
-                  取决于核心当前的等级。
+                  <span style={tipstyle}>建造&ensp;</span>
+                  制造科技结构和基础结构，种植线缆蔓，
+                  巩固防线并扩大领地。
+                  核心当前的等级决定你能制造哪些结构。
                   <br />
                   <br />
-                  <span style={tipstyle}>保卫：&ensp;</span>
-                  呼叫血肉增援，使用你的刀保护
-                  核心。记住，如果你死去，就不再忠于
-                  你珍视的血肉心智。用生命保护它。
+                  <span style={tipstyle}>防守&ensp;</span>
+                  呼叫援军，挥动法杖守卫核心。
+                  记住，一旦死亡，你将不再效忠心爱的线缆蔓。
+                  务必拼死保护它。
                   <br />
                   <br />
-                  <span style={tipstyle}>转化：&ensp;</span>
-                  使用机械转化者转化空间站居民，并通过
-                  呼叫血肉增援能力集结他们。你独自一人或许弱小，
-                  但人数众多时就能轻易压倒船员。
+                  <span style={tipstyle}>转化&ensp;</span>
+                  利用机械转化者转化站内人员，
+                  用“呼叫援军”召集同伴。你单独作战时很脆弱，
+                  但凭借数量优势就能轻易压倒船员。
                   <br />
                   <br />
-                  <span style={tipstyle}>交流：&ensp;</span>
-                  使用血肉通讯能力，与同样受启迪的
-                  同伴交流。毕竟，沟通至关重要。
+                  <span style={tipstyle}>交流&ensp;</span>
+                  用“线缆交流”和其他觉醒者交谈。
+                  与同伴保持联系至关重要。
                 </Stack.Item>
               </Stack>
             </Section>

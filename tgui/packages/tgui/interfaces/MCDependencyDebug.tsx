@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Box, InfinitePlane, Stack } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
-
+import { displaySubsystem } from '../localization/zhSubsystemDisplay';
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -103,7 +103,7 @@ function GraphNode(props: GraphNodeProps) {
             <span ref={inputRef} className="ObjectComponent__PortPos" />
           </Box>
         </Stack.Item>
-        <Stack.Item grow>{name}</Stack.Item>
+        <Stack.Item grow>{displaySubsystem(name)}</Stack.Item>
         <Stack.Item>
           <Box
             className={classes(['ObjectComponent__Port'])}

@@ -128,9 +128,9 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 /obj/machinery/computer/cryopod/proc/announce(message_type, mob/living/user, rank)
 	switch(message_type)
 		if("CRYO_JOIN")
-			radio.talk_into(src, "[user][rank ? ", [rank]" : ""] 已从低温休眠中苏醒。", announcement_channel) //Leave as user here, if not it passes the variable incorrectly and causes a runtime
+			radio.talk_into(src, "[user][rank ? "（[chinese_job_display(rank)]）" : ""]已从低温休眠中苏醒。", announcement_channel) //Leave as user here, if not it passes the variable incorrectly and causes a runtime
 		if("CRYO_LEAVE")
-			radio.talk_into(src, "[user.real_name][rank ? ", [rank]" : ""] 已被移入低温休眠。", announcement_channel)
+			radio.talk_into(src, "[user.real_name][rank ? "（[chinese_job_display(rank)]）" : ""]已被移入低温休眠。", announcement_channel)
 			var/is_command = user?.mind?.assigned_role.departments_bitflags & DEPARTMENT_BITFLAG_COMMAND
 			var/last_of_command = length(SSjob.get_all_heads())
 			if(is_command && last_of_command <= 1)
@@ -147,6 +147,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 	density = TRUE
 	anchored = TRUE
 	state_open = TRUE
+	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 
 	var/open_icon_state = "cryopod-open"
 	/// Whether the cryopod respects the minimum time someone has to be disconnected before they can be put into cryo by another player
@@ -206,8 +207,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 	// Don't send messages unless we *need* the computer, and less than five minutes have passed since last time we messaged
 	if(!control_computer_weakref && urgent && COOLDOWN_FINISHED(src, last_no_computer_message))
 		COOLDOWN_START(src, last_no_computer_message, 5 MINUTES)
-		log_admin("位于 [get_area(src)] 的低温休眠舱无法找到控制计算机！")
-		message_admins("位于 [get_area(src)] 的低温休眠舱无法找到控制计算机！")
+		log_admin("位于[chinese_area_display(get_area(src)) || "未知区域"]的低温休眠舱无法找到控制计算机！")
+		message_admins("位于[chinese_area_display(get_area(src)) || "未知区域"]的低温休眠舱无法找到控制计算机！")
 		last_no_computer_message = world.time
 
 	return control_computer_weakref != null
@@ -465,7 +466,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 
 // Allows admins to enable players to override SSD Time check.
 	if(allow_timer_override)
-		if(tgui_alert(user, "你要把 [target] 放进 [src] 吗？", "放入低温休眠舱？", list("Yes", "No")) != "No")
+		if(chinese_tgui_alert_display(user, "你要把 [target] 放进 [src] 吗？", "放入低温休眠舱？", list("Yes", "No")) != "No")
 			to_chat(user, span_danger("你把 [target] 放进了 [src]，对方已在低温休眠舱中。"))
 			log_admin("[key_name(user)] 将 [key_name(target)] 放入了跳过计时检查的休眠舱。")
 			message_admins("[key_name(user)] 将 [key_name(target)] 放入了跳过计时检查的休眠舱。[ADMIN_JMP(src)]")
@@ -484,7 +485,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 					log_admin("[key_name(user)] 试图将 [key_name(target)] 放入休眠舱，但对方只断线了 [round(((world.time - target.lastclienttime) / (1 MINUTES)), 1)] 分钟。")
 					message_admins("[key_name(user)] 试图将 [key_name(target)] 放入休眠舱。[ADMIN_JMP(src)]")
 					return
-				else if(tgui_alert(user, "你要把 [target] 放进 [src] 吗？", "放入低温休眠舱？", list("Yes", "No")) == "Yes")
+				else if(chinese_tgui_alert_display(user, "你要把 [target] 放进 [src] 吗？", "放入低温休眠舱？", list("Yes", "No")) == "Yes")
 					// if(target.mind.assigned_role.req_admin_notify)
 					// tgui_alert(user, "They are an important role! [AHELP_FIRST_MESSAGE]")
 					to_chat(user, span_danger("你把 [target] 放进了 [src]，对方已在低温休眠舱中。"))
@@ -502,7 +503,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 			to_chat(user, span_danger("你不能把 [target] 放进 [src]，对方仍有意识。"))
 		return
 
-	if(target == user && (tgui_alert(target, "你要进入低温休眠吗？", "进入低温休眠舱？", list("Yes", "No")) != "Yes"))
+	if(target == user && (chinese_tgui_alert_display(target, "你要进入低温休眠吗？", "进入低温休眠舱？", list("Yes", "No")) != "Yes"))
 		return
 
 	if(target == user)

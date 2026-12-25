@@ -6,7 +6,7 @@ import {
   Modal,
   Stack,
 } from 'tgui-core/components';
-
+import { displaySubsystem } from '../../localization/zhSubsystemDisplay';
 import type { SubsystemData } from './types';
 
 type Props = {
@@ -32,7 +32,7 @@ export function SubsystemDialog(props: Props) {
     <Modal width="85%" ml={7}>
       <Stack fill>
         <Stack.Item grow fontSize="22px">
-          {name}
+          {displaySubsystem(name)}
         </Stack.Item>
         <Stack.Item>
           <Button color="bad" icon="times" onClick={onClose} />
