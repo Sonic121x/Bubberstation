@@ -157,7 +157,7 @@
 
 /obj/item/construction/plumbing/admin
 	name = "中央指挥部管路建造器"
-	//icon = 'modular_nova/modules/aesthetics/tools/icons/tools.dmi'
+	icon = 'modular_skyrat/modules/aesthetics/tools/tools.dmi'
 	icon_state = "plumberer_engi"
 	max_matter = INFINITY
 	matter = INFINITY
