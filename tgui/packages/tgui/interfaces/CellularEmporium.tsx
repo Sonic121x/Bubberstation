@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { matchesPinyin } from 'tgui/pinyin'; // 自定义修改：能力商店引入名称拼音匹配（BUBBER EDIT）
 import {
   Box,
   Button,
@@ -75,7 +76,7 @@ export const CellularEmporium = (props) => {
           [item.name, item.desc, item.helptext]
             .join(' ')
             .toLowerCase()
-            .includes(searchText.toLowerCase()),
+            .includes(searchText.toLowerCase()) || matchesPinyin(item.name, searchText), // 自定义修改：保留说明和帮助的原文搜索，只对能力名补充拼音（BUBBER EDIT）
         )
       : abilities.filter((item) => item.category === selectedCategory)
   ).sort((a, b) => a.name.localeCompare(b.name));

@@ -9,7 +9,8 @@ import {
   Table,
   Tooltip,
 } from 'tgui-core/components';
-import { createSearch, decodeHtmlEntities } from 'tgui-core/string';
+import { decodeHtmlEntities } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：复选列表按选项名称匹配拼音（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

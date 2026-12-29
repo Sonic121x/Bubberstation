@@ -15,7 +15,8 @@ import {
   Tooltip,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch, toTitleCase } from 'tgui-core/string';
+import { toTitleCase } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：化学分配器按反应名称匹配拼音（BUBBER EDIT）
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
 import { type Beaker, BeakerDisplay } from './common/BeakerDisplay';

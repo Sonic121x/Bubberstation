@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react'; // 自定义修改：回车确认与列表共用生成筛选逻辑（BUBBER EDIT）
+import { matchesSpawnPinyin, preparePinyin } from 'tgui/pinyin'; // 自定义修改：为管理员生成列表接入离线名称索引 BUBBER EDIT
 import {
   Autofocus,
   Box,
@@ -72,7 +73,13 @@ export function SpawnSearch() {
   const [query, setQuery] = useState(initValue || '');
   const [searchBarVisible, setSearchBarVisible] = useState(true);
 
-  const { invalidInput, spawnAmount } = useMemo(() => {
+  useEffect(() => {
+    if (searchNames && !regexSearch && atomData.types.length) {
+      return preparePinyin(atomData.types.map((entry) => entry.name));
+    }
+  }, [atomData, searchNames, regexSearch]); // 自定义修改：仅在普通名称模式分批预建拼音索引 BUBBER EDIT
+
+  function parseInput(query: string) { // 自定义修改：按当前实际输入解析数量和正则状态（BUBBER EDIT）
     let invalidInput = false;
     let spawnAmount = 1;
 
@@ -96,9 +103,11 @@ export function SpawnSearch() {
     }
 
     return { invalidInput, spawnAmount };
-  }, [query, regexSearch]);
+  }
 
-  const filteredItems = useMemo(() => {
+  const { invalidInput, spawnAmount } = parseInput(query); // 自定义修改：使用界面当前关键词对应的数量（BUBBER EDIT）
+
+  const filterItems = useCallback((query: string) => { // 自定义修改：共用类型路径、特殊语法与拼音检索（BUBBER EDIT）
     let filterQuery = query;
 
     // Extract amount suffix (e.g., ":5" from "query:5")
@@ -143,13 +152,18 @@ export function SpawnSearch() {
         !x.slice(x.toLowerCase().lastIndexOf(filterQuery)).includes('/');
     }
 
+    const matchesLabel = (name: string) =>
+      searchLambda(name) ||
+      matchesSpawnPinyin(name, filterQuery, finalizer); // 自定义修改：拼音同样遵守末段和末尾匹配限制 BUBBER EDIT
+
     return atomData.types.filter(
       (type: AtomTypeData) =>
         (searchLambda(type.typepath) ||
-          (searchNames && searchLambda(type.name))) &&
+          (searchNames && matchesLabel(type.name))) && // 自定义修改：仅对已开启的名称查询追加拼音匹配 BUBBER EDIT
         (includeAbstracts || !atomData.abstractTypes[type.typepath]),
     );
-  }, [query, atomData, regexSearch, includeAbstracts, searchNames]);
+  }, [atomData, regexSearch, includeAbstracts, searchNames]);
+  const filteredItems = useMemo(() => filterItems(query), [query, filterItems]); // 自定义修改：同一查询的列表结果只计算一次（BUBBER EDIT）
 
   useEffect(() => {
     fetchRetry(resolveAsset('spawn_menu_atom_data.json'))
@@ -224,10 +238,10 @@ export function SpawnSearch() {
     }
   }
 
-  function handleSelect(selection?: AtomTypeData): void {
+  function handleSelect(selection?: AtomTypeData, amount = spawnAmount): void { // 自定义修改：允许快速回车直接传递刚输入的数量（BUBBER EDIT）
     if (!selection) return;
 
-    act('spawn', { type: selection.typepath, amount: spawnAmount });
+    act('spawn', { type: selection.typepath, amount }); // 自定义修改：提交与实际匹配结果对应的数量（BUBBER EDIT）
   }
 
   function handleSearch(newQuery: string): void {
@@ -341,7 +355,15 @@ export function SpawnSearch() {
                     autoSelect
                     expensive
                     fluid
-                    onEnter={() => handleSelect(filteredItems[selected])}
+                    onEnter={(value, event) => {
+                      event?.stopPropagation();
+                      if (value !== query) {
+                        handleSearch(value);
+                        handleSelect(filterItems(value)[0], parseInput(value).spawnAmount);
+                        return;
+                      }
+                      handleSelect(filteredItems[selected]);
+                    }} // 自定义修改：快速回车也按最新关键词和数量确认一次，避免提交旧对象（BUBBER EDIT）
                     onChange={handleSearch}
                     placeholder="搜索……"
                     value={query}

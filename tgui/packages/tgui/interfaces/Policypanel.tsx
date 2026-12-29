@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { matchesPinyin } from 'tgui/pinyin'; // 自定义修改：引入规则名称拼音搜索（BUBBER EDIT）
 import {
   BlockQuote,
   Dropdown,
@@ -16,9 +17,11 @@ type Data = {
 };
 
 function searchForPolicy(policy: Record<string, string>, token: string) {
-  return Object.keys(policy).filter((key) =>
+  const names = Object.keys(policy);
+  const literal = names.filter((key) =>
     key.toLowerCase().includes(token.toLowerCase()),
   );
+  return literal.length ? literal : names.filter((name) => matchesPinyin(name, token)); // 自定义修改：优先定位原文命中的规则名称，未命中再用拼音查找（BUBBER EDIT）
 }
 
 export const Policypanel = () => {

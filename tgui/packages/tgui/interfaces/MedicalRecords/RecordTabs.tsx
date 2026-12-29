@@ -15,7 +15,6 @@ import {
 
 import { isRecordMatch } from '../SecurityRecords/helpers';
 import type { MedicalRecord, MedicalRecordData } from './types';
-import { recordDisplay } from '../../localization/batchThreeDisplay';
 /** Displays all found records. */
 export const MedicalRecordTabs = (props) => {
   const { act, data } = useBackend<MedicalRecordData>();
@@ -27,7 +26,7 @@ export const MedicalRecordTabs = (props) => {
   const [search, setSearch] = useState('');
 
   const sorted: MedicalRecord[] = sortBy(
-    filter(records, (record) => isRecordMatch(record, search) || recordDisplay(record.rank, data).includes(search)),
+    filter(records, (record) => isRecordMatch(record, search, data)), // 自定义修改：医疗档案按姓名及职务显示名匹配拼音（BUBBER EDIT）
     [(record) => record.name?.toLowerCase()],
   );
 

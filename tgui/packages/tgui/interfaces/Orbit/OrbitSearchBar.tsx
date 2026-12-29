@@ -25,7 +25,7 @@ export function OrbitSearchBar(props) {
   const { act, data } = useBackend<OrbitData>();
 
   /** Gets a list of Observables, then filters the most relevant to orbit */
-  function orbitMostRelevant() {
+  function orbitMostRelevant(keyword: string) { // 自定义修改：读取回车瞬间的关键词，避免延迟输入仍指向旧目标 BUBBER EDIT
     const mostRelevant = [
       data.alive,
       data.antagonists,
@@ -37,7 +37,9 @@ export function OrbitSearchBar(props) {
       data.npcs,
     ]
       .flat()
-      .filter((observable) => isJobCkeyOrNameMatch(observable, searchQuery))
+      .filter((observable) =>
+        isJobCkeyOrNameMatch(observable, keyword, realNameDisplay),
+      ) // 自定义修改：按回车跟随时使用与可见列表相同的拼音条件 BUBBER EDIT
       .sort(sortByOrbiters)[0];
 
     if (mostRelevant !== undefined) {

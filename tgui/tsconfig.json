@@ -12,6 +12,9 @@
 		"moduleResolution": "Bundler",
 		"noEmit": true,
 		"paths": {
+			"tgui/pinyin": ["../modular_z121/pinyin"], // 自定义修改：从 MOD 目录解析拼音匹配器（BUBBER EDIT）
+			"tgui/pinyin/*": ["../modular_z121/pinyin/*"], // 自定义修改：从 MOD 目录解析拼音检索组件（BUBBER EDIT）
+			"tgui-core/*": ["./node_modules/tgui-core/dist/common/*", "./node_modules/tgui-core/dist/*"], // 自定义修改：让 MOD 组件与 TGUI 使用同一套核心库类型（BUBBER EDIT）
 			"tgui": ["./packages/tgui"],
 			"tgui/*": ["./packages/tgui/*"],
 			"tgui-panel": ["./packages/tgui-panel"],
@@ -27,6 +30,7 @@
 		"skipLibCheck": true,
 		"strict": false,
 		"strictNullChecks": true,
+		"typeRoots": ["./node_modules/@types"], // 自定义修改：让 MOD 目录中的组件复用 TGUI 的 React 类型（BUBBER EDIT）
 		"target": "ESNext"
 	},
 	"include": ["./*.d.ts", "./packages", "happydom.ts"]

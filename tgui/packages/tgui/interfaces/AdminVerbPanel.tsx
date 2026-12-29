@@ -13,6 +13,7 @@ import {
   isEntityArg,
 } from 'common/verb-constants';
 import { useCallback, useEffect, useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入管理员指令及目标名称拼音搜索（BUBBER EDIT）
 import {
   Box,
   Button,
@@ -158,13 +159,13 @@ export function AdminVerbPanel() {
 
   const filteredVerbs = searchText
     ? verbs.filter((verb) =>
-        verb.name.toLowerCase().includes(searchText.toLowerCase()),
+        matchesName(verb.name, searchText), // 自定义修改：按指令显示名匹配拼音（BUBBER EDIT）
       )
     : verbs;
 
   const filteredTargets = targets.filter((t) =>
     targetSearch
-      ? t.name.toLowerCase().includes(targetSearch.toLowerCase()) ||
+      ? matchesName(t.name, targetSearch) || // 自定义修改：按目标姓名匹配拼音，账号保留原文筛选（BUBBER EDIT）
         (t.ckey?.toLowerCase().includes(targetSearch.toLowerCase()) ?? false)
       : true,
   );

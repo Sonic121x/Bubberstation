@@ -13,7 +13,7 @@ import {
   TextArea,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入联系人名称拼音搜索（BUBBER EDIT）
 
 import { useBackend } from '../../backend';
 import { NtosWindow } from '../../layouts';
@@ -143,13 +143,15 @@ const ContactsScreen = (props: any) => {
   const sortByUnreads = (array: NtChat[]) =>
     sortBy(array, [(chat) => chat.unread_messages]);
 
-  const searchChatByName = createSearch(
+  const searchChatByName = createNameSearch( // 自定义修改：会话列表支持姓名和职业拼音搜索（BUBBER EDIT）
     searchUser,
     (chat: NtChat) => chat.recipient.name + chat.recipient.job + zh(chat.recipient.job),
+    ({ recipient }) => [recipient.name, recipient.job, zh(recipient.job)], // 自定义修改：分别匹配会话对象姓名、职业原名和译名（BUBBER EDIT）
   );
-  const searchMessengerByName = createSearch(
+  const searchMessengerByName = createNameSearch( // 自定义修改：通讯录支持姓名和职业拼音搜索（BUBBER EDIT）
     searchUser,
     (messenger: NtMessenger) => messenger.name + messenger.job + zh(messenger.job),
+    ({ name, job }) => [name, job, zh(job)], // 自定义修改：分别匹配联系人姓名、职业原名和译名（BUBBER EDIT）
   );
 
   const chatToButton = (chat: NtChat) => {

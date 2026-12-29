@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入上行链路商品名称搜索（BUBBER EDIT）
 import {
   Box,
   Button,
@@ -37,7 +38,7 @@ export const GenericUplink = (props: GenericUplinkProps) => {
     if (searchText.length === 0) {
       return value.category === selectedCategory;
     }
-    return value.name.toLowerCase().includes(searchText.toLowerCase());
+      return matchesName(value.name, searchText); // 自定义修改：按商品显示名匹配全拼和首字母（BUBBER EDIT）
   });
 
   return (

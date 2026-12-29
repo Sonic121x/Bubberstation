@@ -237,6 +237,8 @@ export const DmTarget = new Juke.Target({
     'interface/**',
     'modular_skyrat/**', ///SKYRAT EDIT ADDITION - Making the CBT work
     'modular_zubbers/**', ///BUBBER EDIT ADDITION - Making the CBT work
+    'modular_z121/include.dm', // 自定义修改：MOD 加载清单变更后重新编译 DM（BUBBER EDIT）
+    'modular_z121/pinyin/*.+(dm|json)', // 自定义修改：服务端拼音逻辑和词库变更后重新编译 DM（BUBBER EDIT）
     'sound/**',
     'tgui/public/tgui.html',
     `${DME_NAME}.dme`,
@@ -384,6 +386,7 @@ export const TguiTarget = new Juke.Target({
     'tgui/rspack.config.ts',
     'tgui/**/package.json',
     'tgui/packages/**/*.+(js|cjs|ts|tsx|jsx|scss)',
+    'modular_z121/pinyin/*.+(ts|tsx|json)', // 自定义修改：MOD 拼音组件与词库变更后重新打包 TGUI（BUBBER EDIT）
   ],
   outputs: [
     'tgui/public/tgui.bundle.css',
@@ -409,7 +412,7 @@ export const TguiTestTarget = new Juke.Target({
 
 export const BiomeCheckTarget = new Juke.Target({
   dependsOn: [BunTarget, BiomeInstallTarget],
-  executes: () => bun('.', 'tgui:lint'),
+  executes: () => bun('.', 'tgui:lint', 'modular_z121/pinyin'), // 自定义修改：让 TGUI 静态检查同时覆盖 MOD 拼音模块（BUBBER EDIT）
 });
 
 export const TguiLintTarget = new Juke.Target({

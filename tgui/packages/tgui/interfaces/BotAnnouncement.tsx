@@ -10,6 +10,7 @@ import {
   Tabs,
 } from 'tgui-core/components';
 import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：为公告快捷按钮引入拼音匹配（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { RADIO_CHANNELS } from '../constants';
@@ -69,7 +70,7 @@ export const BotAnnouncement = (props) => {
       );
       filteredLines = filteredLines.filter(lineSearch);
     } else {
-      const buttonSearch = createSearch(
+      const buttonSearch = createNameSearch( // 自定义修改：只按按钮名称匹配拼音，公告正文保持原文搜索（BUBBER EDIT）
         search,
         (item: ButtonDataWithId) => item.button.name,
       );

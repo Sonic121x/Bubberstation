@@ -63,8 +63,7 @@ export const SurgeryProceduresView = (props: SurgeryProceduresViewProps) => {
     'catalog_filter',
     false,
   );
-  const rawSurgeryList =
-    searchedSurgeries.length > 0 ? searchedSurgeries : surgeries;
+  const rawSurgeryList = searchText.trim() ? searchedSurgeries : surgeries; // 自定义修改：拼音无命中时显示空结果，清空查询后恢复目录 BUBBER EDIT
 
   const surgeryList = rawSurgeryList
     .filter((surgery) => surgery.show_in_list)

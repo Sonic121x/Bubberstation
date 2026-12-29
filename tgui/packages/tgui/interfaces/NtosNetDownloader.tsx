@@ -15,7 +15,7 @@ import {
 } from 'tgui-core/components';
 import { scale, toFixed } from 'tgui-core/math';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：软件下载列表按程序显示名匹配拼音（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';

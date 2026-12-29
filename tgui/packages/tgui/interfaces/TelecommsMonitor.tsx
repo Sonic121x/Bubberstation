@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { matchesPinyin } from 'tgui/pinyin'; // 自定义修改：电信监控按预设机器的中文标签匹配拼音（BUBBER EDIT）
 import {
   Box,
   Button,
@@ -154,10 +155,14 @@ const MachineList = (props: MachineListProps) => {
 
   const sortedMachines = useMemo(
     () =>
-      machines.filter((machine) =>
-        `${machine.id} ${telecommsDisplay(machine.id)}`.toLowerCase().includes(search.toLowerCase()),
-      ),
-    [search, machines.length],
+      machines.filter((machine) => {
+        const label = telecommsDisplay(machine.id);
+        return (
+          `${machine.id} ${label}`.toLowerCase().includes(search.toLowerCase()) ||
+          (label !== machine.id && matchesPinyin(label, search))
+        );
+      }),
+    [search, machines], // 自定义修改：设备变化时更新筛选，原始 ID 仍按原文搜索（BUBBER EDIT）
   );
 
   return (
@@ -178,7 +183,7 @@ const MachineList = (props: MachineListProps) => {
         </>
       }
     >
-      {sortedMachines.length > 0 ? (
+      {sortedMachines.length > 0 || searching ? ( // 自定义修改：拼音尚未输入完整时保留搜索框（BUBBER EDIT）
         <Stack fill vertical>
           <Stack.Item grow>
             <Stack fill vertical>

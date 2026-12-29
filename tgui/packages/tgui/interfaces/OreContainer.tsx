@@ -8,7 +8,8 @@ import {
   Section,
   Stack,
 } from 'tgui-core/components';
-import { createSearch, toTitleCase } from 'tgui-core/string';
+import { toTitleCase } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：矿石容器按矿石名称匹配拼音（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

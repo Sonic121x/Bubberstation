@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button, Input, Section } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：按表情提示名称匹配拼音，保留原表情代码（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';

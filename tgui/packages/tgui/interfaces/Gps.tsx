@@ -12,7 +12,7 @@ import {
 import { flow } from 'tgui-core/fp';
 import { clamp } from 'tgui-core/math';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：按 GPS 信号标签匹配拼音（BUBBER EDIT）
 import { vecLength, vecSubtract } from 'tgui-core/vector';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

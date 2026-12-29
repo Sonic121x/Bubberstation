@@ -1,5 +1,7 @@
 import { storage } from 'common/storage';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react'; // 自定义修改：复用生成面板的目录键列表 BUBBER EDIT
+import { preparePinyin } from 'tgui/pinyin'; // 自定义修改：为大目录分批准备名称索引 BUBBER EDIT
+import { useFuzzyNameSearch } from 'tgui/pinyin/useFuzzyNameSearch'; // 自定义修改：保留生成面板模糊匹配并补充名称拼音 BUBBER EDIT
 import {
   Button,
   DmIcon,
@@ -9,7 +11,6 @@ import {
   Stack,
   VirtualList,
 } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 
 import { useBackend } from '../../backend';
 import { CreateObjectSettings } from './CreateObjectSettings';
@@ -64,11 +65,22 @@ export function CreateObject(props: CreateObjectProps) {
     [searchBy, allObjects],
   );
 
-  const { query, setQuery, results } = useFuzzySearch({
-    searchArray: Object.keys(allObjects),
+  const objectKeys = useMemo(() => Object.keys(allObjects), [allObjects]);
+  const getName = useCallback(
+    (key: string) => allObjects[key].name,
+    [allObjects],
+  );
+  useEffect(() => {
+    if (!searchBy) return preparePinyin(objectKeys.map(getName));
+  }, [objectKeys, getName, searchBy]); // 自定义修改：仅在名称模式预建索引，切换目录或关闭面板时停止 BUBBER EDIT
+
+  const { query, setQuery, results } = useFuzzyNameSearch({
+    searchArray: objectKeys,
     matchStrategy: 'smart',
     getSearchString,
-  });
+    getNames: getName,
+    namesEnabled: !searchBy,
+  }); // 自定义修改：仅名称模式从原路径取显示名匹配拼音，类型搜索仍仅查路径 BUBBER EDIT
 
   const filteredResults = results.filter((obj) => {
     const item = allObjects[obj];

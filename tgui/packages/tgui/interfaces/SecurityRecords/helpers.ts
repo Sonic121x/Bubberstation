@@ -1,4 +1,6 @@
 import { useBackend, useLocalState } from 'tgui/backend';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入档案姓名和职务拼音搜索（BUBBER EDIT）
+import { type BatchDisplayData, recordDisplay } from '../../localization/batchThreeDisplay'; // 自定义修改：统一读取医疗与安保档案中的职务显示名（BUBBER EDIT）
 
 import {
   PRINTOUT,
@@ -32,13 +34,18 @@ type GenericRecord = {
 };
 
 /** Matches search by fingerprint, dna, job, or name */
-export const isRecordMatch = (record: GenericRecord, search: string) => {
+export const isRecordMatch = (
+  record: GenericRecord,
+  search: string,
+  data: BatchDisplayData,
+) => { // 自定义修改：接收档案显示映射，供两个档案界面共用（BUBBER EDIT）
   if (!search) return true;
   const { name, rank, fingerprint, dna } = record;
 
   switch (true) {
-    case name?.toLowerCase().includes(search?.toLowerCase()):
-    case rank?.toLowerCase().includes(search?.toLowerCase()):
+    case matchesName(name, search):
+    case matchesName(rank, search):
+    case matchesName(recordDisplay(rank, data), search): // 自定义修改：分别匹配姓名及职务原名、显示名，指纹和 DNA 仍仅按原文筛选（BUBBER EDIT）
     case fingerprint?.toLowerCase().includes(search?.toLowerCase()):
     case dna?.toLowerCase().includes(search?.toLowerCase()):
       return true;

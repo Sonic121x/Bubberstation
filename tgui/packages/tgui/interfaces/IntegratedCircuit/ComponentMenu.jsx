@@ -8,6 +8,7 @@ import {
   Stack,
 } from 'tgui-core/components';
 import { fetchRetry } from 'tgui-core/http';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入电路元件名称搜索（BUBBER EDIT）
 import { shallowDiffers } from 'tgui-core/react';
 
 import { resolveAsset } from '../../assets';
@@ -80,10 +81,7 @@ export class ComponentMenu extends Component {
           tabs.push(val.category);
         }
         if (currentSearch !== '') {
-          const result = val.name
-            .toLowerCase()
-            .includes(currentSearch.toLowerCase());
-          return result !== false;
+          return matchesName(val.name, currentSearch); // 自定义修改：在可用元件中按拼音检索（BUBBER EDIT）
         }
         return selectedTab === 'All' || selectedTab === val.category;
       }

@@ -15,7 +15,7 @@ import {
 } from 'tgui-core/components';
 import { exhaustiveCheck } from 'tgui-core/exhaustive'; // BUBBER EDIT ADDITION
 import { classes } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入外观选项拼音搜索（BUBBER EDIT）
 import { chineseDisplay } from '../../../localization/zhPreferencesDisplay';
 import { SideDropdown } from '../../../bubber_components/SideDropdown'; // BUBBER EDIT ADDITION
 import { CharacterPreview } from '../../common/CharacterPreview';
@@ -180,7 +180,7 @@ function ChoicedSelection(props: ChoicedSelectionProps) {
         <Stack.Item grow>
           <Section fill scrollable noTopPadding>
             <Stack wrap>
-              {searchInCatalog(searchText, catalog.icons).map(
+              {searchInCatalog(searchText, catalog.icons, catalog.display_names).map( // 自定义修改：搜索使用与外观提示相同的显示名（BUBBER EDIT）
                 ([name, image], index) => {
                   return (
                     <Button
@@ -219,12 +219,20 @@ function ChoicedSelection(props: ChoicedSelectionProps) {
   );
 }
 
-function searchInCatalog(searchText = '', catalog: Record<string, string>) {
+function searchInCatalog(
+  searchText = '',
+  catalog: Record<string, string>,
+  displayNames?: Record<string, string>,
+) { // 自定义修改：接收服务器提供的外观显示名，选中时仍使用原名（BUBBER EDIT）
   let items = Object.entries(catalog);
   if (searchText) {
     items = filter(
       items,
-      createSearch(searchText, ([name, _icon]) => `${name} ${chineseDisplay(name)}`),
+      createNameSearch<[string, string]>(
+        searchText,
+        ([name]) => `${name} ${chineseDisplay(name)}`,
+        ([name]) => [name, chineseDisplay(displayNames?.[name] ?? name)],
+      ), // 自定义修改：外观原名和实际提示名分别匹配拼音（BUBBER EDIT）
     );
   }
   return items;

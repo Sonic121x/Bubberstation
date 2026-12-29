@@ -8,7 +8,7 @@ import {
   Tooltip,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入初始装备名称拼音搜索（BUBBER EDIT）
 
 import type { LoadoutCategory, LoadoutItem, LoadoutManagerData } from './base';
 
@@ -237,7 +237,7 @@ type SearchProps = {
 export function SearchDisplay(props: SearchProps) {
   const { loadout_tabs, currentSearch, searchingTooltips } = props; // BUBBER EDIT CHANGE: Search in tooltips: ORIGINAL: const { loadout_tabs, currentSearch } = props;
 
-  const search = createSearch(
+  const search = createNameSearch( // 自定义修改：保留初始装备提示内容的可选原文搜索（BUBBER EDIT）
     currentSearch,
     (loadout_item: LoadoutItem) =>
       loadout_item.name +
@@ -245,6 +245,7 @@ export function SearchDisplay(props: SearchProps) {
       (searchingTooltips &&
         loadout_item.information.map((entry) => entry.tooltip)),
     // BUBBER EDIT ADDITION END: Search in tooltips
+    (item) => item.name, // 自定义修改：只对初始装备名称匹配拼音（BUBBER EDIT）
   );
 
   const validLoadoutItems = loadout_tabs

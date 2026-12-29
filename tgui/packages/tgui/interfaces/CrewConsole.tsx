@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Box, Button, Icon, Input, Section, Table } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：船员监控按姓名匹配拼音（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { COLORS } from '../constants';
@@ -170,7 +170,11 @@ const CrewTable = () => {
     setIndexOfSortingOption((indexOfSortingOption + 1) % SORT_OPTIONS.length);
   };
 
-  const nameSearch = createSearch(searchQuery, (crew: CrewSensor) => crew.name);
+  const nameSearch = createSearch(
+    searchQuery,
+    (crew: CrewSensor) => crew.name,
+    (crew) => (crew.name === 'Unknown' ? '未知' : crew.name),
+  ); // 自定义修改：无身份信息时也可按显示的“未知”及其拼音查找，保留原名搜索（BUBBER EDIT）
 
   const sorted = sensors.filter(nameSearch).sort((a, b) =>
     sortAsc

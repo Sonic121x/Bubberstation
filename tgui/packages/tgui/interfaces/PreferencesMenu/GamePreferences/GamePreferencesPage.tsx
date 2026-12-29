@@ -2,6 +2,7 @@ import { binaryInsertWith } from 'common/collections';
 import { sortBy } from 'es-toolkit';
 import { type ReactNode, useState } from 'react';
 import { useBackend } from 'tgui/backend';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入游戏设置名称拼音搜索（BUBBER EDIT）
 import { Box, Flex, Tooltip } from 'tgui-core/components';
 
 import { features } from '../preferences/features';
@@ -109,7 +110,7 @@ export function GamePreferencesPage(props) {
           return (
             !searchText ||
             searchText.length < 2 ||
-            entry.name.toLowerCase().includes(searchText.toLowerCase())
+            matchesName(entry.name, searchText) // 自定义修改：按设置显示名匹配拼音，保留两字符搜索门槛（BUBBER EDIT）
           );
         })
         .map((entry) => entry.children),

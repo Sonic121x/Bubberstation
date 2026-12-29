@@ -130,7 +130,9 @@ export default defineConfig({
   ],
   resolve: {
     extensions: ['.tsx', '.ts', '.js', '.jsx'],
+    modules: ['node_modules', path.resolve(dirname, 'node_modules')], // 自定义修改：允许 MOD 组件复用 TGUI 的依赖（BUBBER EDIT）
     alias: {
+      'tgui/pinyin': path.resolve(dirname, '../modular_z121/pinyin'), // 自定义修改：从 MOD 目录打包拼音检索和组件（BUBBER EDIT）
       tgui: path.resolve(dirname, './packages/tgui'),
       'tgui-panel': path.resolve(dirname, './packages/tgui-panel'),
       'tgui-say': path.resolve(dirname, './packages/tgui-say'),

@@ -10,7 +10,7 @@ import {
   Stack,
   Tooltip,
 } from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入特质名称拼音搜索（BUBBER EDIT）
 
 import {
   type PreferencesMenuData,
@@ -329,7 +329,11 @@ function QuirkPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const server_data = useServerPrefs();
   if (!server_data) return;
-  const quirkSearch = createSearch(searchQuery, (quirk: Quirk) => `${quirk.display_name || ''} ${quirk.name}`);
+  const quirkSearch = createNameSearch(
+    searchQuery,
+    (quirk: Quirk) => `${quirk.display_name || ''} ${quirk.name}`,
+    (quirk) => [quirk.display_name, quirk.name],
+  ); // 自定义修改：分别按特质显示名和原名匹配拼音（BUBBER EDIT）
   const {
     max_positive_quirks: maxPositiveQuirks,
     quirk_blacklist: quirkBlacklist,

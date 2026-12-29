@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入定位目标名称搜索（BUBBER EDIT）
 import { Icon, Input } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -35,7 +36,7 @@ export const BluespaceLocator = (props) => {
   const [currentRotation, setCurrentRotation] = useState(0);
 
   const filteredImplants = trackimplants.filter((implant) =>
-    implant.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    matchesName(implant.name, searchQuery), // 自定义修改：允许用拼音查找定位目标（BUBBER EDIT）
   );
 
   useEffect(() => {

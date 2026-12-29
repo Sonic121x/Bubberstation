@@ -13,7 +13,7 @@ import {
   Tabs,
   VirtualList,
 } from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入个人制作名称拼音搜索（BUBBER EDIT）
 import { chineseDisplay } from 'tgui/localization/zhDisplay';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -100,7 +100,7 @@ export function PersonalCrafting(props: any) {
   );
   const [tabMode, setTabMode] = useState(TABS.category);
 
-  const searchName = createSearch(searchText, (item: Recipe) => item.name);
+  const searchName = createNameSearch(searchText, (item: Recipe) => item.name); // 自定义修改：按配方名称匹配拼音（BUBBER EDIT）
 
   const getMaterialName = (atomId: string): string => {
     const idNum = Number(atomId);
@@ -108,9 +108,11 @@ export function PersonalCrafting(props: any) {
     return atom?.name || atomId;
   };
 
-  const searchMaterial = createSearch(searchText, (material: Material) => {
-    return getMaterialName(material.atom_id);
-  });
+  const searchMaterial = createNameSearch(
+    searchText,
+    (material: Material) => getMaterialName(material.atom_id),
+    (material) => atom_data[Number(material.atom_id) - 1]?.name,
+  ); // 自定义修改：按材料显示名匹配拼音，缺失名称时保留原编号搜索（BUBBER EDIT）
 
   const filteredMaterials =
     searchText.length > 0 && tabMode === TABS.material

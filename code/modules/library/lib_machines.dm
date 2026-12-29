@@ -167,7 +167,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		return default
 	return hidden_number
 
-/obj/machinery/computer/libraryconsole/proc/update_db_info()
+/obj/machinery/computer/libraryconsole/proc/update_plain_db_info() // 自定义修改：由拼音查询入口分流，普通检索继续使用原数据库分页（BUBBER EDIT - CHANGE - PINYIN）
 	if(!has_anything_changed()) //You're not allowed to make the same search twice, waste of resources
 		return
 	if (!SSdbcore.Connect())

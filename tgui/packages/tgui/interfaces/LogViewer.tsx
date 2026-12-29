@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { matchesPinyin } from 'tgui/pinyin'; // 自定义修改：引入日志分类名称拼音搜索（BUBBER EDIT）
 import {
   Button,
   Collapsible,
@@ -119,9 +120,14 @@ const CategoryBar = (props: CategoryBarProps) => {
           全部
         </Button>
         {sorted
-          .filter((cat) =>
-            `${zh(cat)} ${cat}`.toLowerCase().includes(categorySearch.toLowerCase()),
-          )
+          .filter((cat) => {
+            const label = zh(cat);
+            return (
+              `${label} ${cat}`.toLowerCase().includes(categorySearch.toLowerCase()) ||
+              matchesPinyin(label, categorySearch) ||
+              matchesPinyin(cat, categorySearch)
+            );
+          }) // 自定义修改：只对类别原名和译名匹配拼音，保留日志正文和正则搜索（BUBBER EDIT）
           .map((category) => (
             <Button
               key={category}

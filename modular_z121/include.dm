@@ -3,6 +3,8 @@
 #include "../modular_zubbers/code/modules/erp_disabled/policy.dm"
 #include "../modular_zubbers/modules/i18n/code/fonts.dm"
 #include "__DEFINES/projectiles.dm"
+#include "pinyin/search.dm"
+#include "pinyin/library.dm"
 #include "code/modules/ammo/ammo.dm"
 #include "code/modules/ammo/ammobox.dm"
 #include "code/modules/cargo/cargo.dm"

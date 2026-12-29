@@ -1,5 +1,6 @@
 import { atom, useAtom } from 'jotai';
 import { type ReactNode, useState } from 'react';
+import { useHandbookSearch } from 'tgui/pinyin/useFuzzyNameSearch'; // 自定义修改：气体和反应名称共用拼音筛选与详情定位 BUBBER EDIT
 import {
   Button,
   Flex,
@@ -10,7 +11,6 @@ import {
   Tabs,
   Tooltip,
 } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 import { useBackend } from '../../backend';
 
 /**
@@ -148,11 +148,7 @@ function GasHandbook(props: GasHandbookProps) {
   const [gasActiveInput, setGasActiveInput] = useState(false);
   const relevantGas = gasInfo.find((gas) => gas.id === activeGasId);
 
-  const { query, setQuery, results } = useFuzzySearch({
-    searchArray: gasInfo,
-    matchStrategy: 'smart',
-    getSearchString: (item) => item.name,
-  });
+  const { query, setQuery, visible, findEntry } = useHandbookSearch(gasInfo); // 自定义修改：气体列表支持拼音筛选 BUBBER EDIT
 
   return (
     <Section
@@ -163,9 +159,7 @@ function GasHandbook(props: GasHandbookProps) {
           inputText={query}
           onChange={(keyword) => setQuery(keyword)}
           onEnter={(keyword) => {
-            const foundGas = gasInfo.find((gas) =>
-              gas.name.toLowerCase().startsWith(keyword.toLowerCase()),
-            );
+            const foundGas = findEntry(keyword); // 自定义修改：从气体拼音结果定位详情 BUBBER EDIT
             if (foundGas) {
               setActiveGasId(foundGas.id);
             }
@@ -281,15 +275,14 @@ function GasHandbook(props: GasHandbookProps) {
         <Stack.Item grow ml="0.2em">
           <Section scrollable fill>
             <Stack vertical>
-              {(query ? results : gasInfo)
-                .sort((a, b) => (a.name > b.name ? 1 : -1))
-                .map((gas) => (
-                  <Stack.Item key={gas.id}>
-                    <Button fluid onClick={() => setActiveGasId(gas.id)}>
-                      {gas.name}
-                    </Button>
-                  </Stack.Item>
-                ))}
+              {visible.map((gas) => (
+                <Stack.Item key={gas.id}>
+                  <Button fluid onClick={() => setActiveGasId(gas.id)}>
+                    {gas.name}
+                  </Button>
+                </Stack.Item>
+              ))}
+              {/* 自定义修改：使用已按名称排序的气体结果 BUBBER EDIT */}
             </Stack>
           </Section>
         </Stack.Item>
@@ -313,11 +306,7 @@ function ReactionHandbook(props: ReactionHandbookProps) {
     (reaction) => reaction.id === activeReactionId,
   );
 
-  const { query, setQuery, results } = useFuzzySearch({
-    searchArray: reactionInfo,
-    matchStrategy: 'smart',
-    getSearchString: (item) => item.name,
-  });
+  const { query, setQuery, visible, findEntry } = useHandbookSearch(reactionInfo); // 自定义修改：反应列表支持拼音筛选 BUBBER EDIT
 
   return (
     <Section
@@ -327,9 +316,7 @@ function ReactionHandbook(props: ReactionHandbookProps) {
           title="反应查询"
           onChange={(keyword) => setQuery(keyword)}
           onEnter={(keyword) => {
-            const foundReaction = reactionInfo.find((reaction) =>
-              reaction.name.toLowerCase().startsWith(keyword.toLowerCase()),
-            );
+            const foundReaction = findEntry(keyword); // 自定义修改：从反应拼音结果定位详情 BUBBER EDIT
             if (foundReaction) {
               setActiveReactionId(foundReaction.id);
             }
@@ -408,19 +395,18 @@ function ReactionHandbook(props: ReactionHandbookProps) {
         <Stack.Item grow ml="0.2em">
           <Section scrollable fill>
             <Stack vertical>
-              {(query ? results : reactionInfo)
-                .sort((a, b) => (a.name > b.name ? 1 : -1))
-                .map((reaction) => (
-                  <Stack.Item key={reaction.id}>
-                    <Button
-                      fluid
-                      ellipsis
-                      onClick={() => setActiveReactionId(reaction.id)}
-                    >
-                      {reaction.name}
-                    </Button>
-                  </Stack.Item>
-                ))}
+              {visible.map((reaction) => (
+                <Stack.Item key={reaction.id}>
+                  <Button
+                    fluid
+                    ellipsis
+                    onClick={() => setActiveReactionId(reaction.id)}
+                  >
+                    {reaction.name}
+                  </Button>
+                </Stack.Item>
+              ))}
+              {/* 自定义修改：使用已按名称排序的反应结果 BUBBER EDIT */}
             </Stack>
           </Section>
         </Stack.Item>

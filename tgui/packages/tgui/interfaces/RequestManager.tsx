@@ -13,7 +13,8 @@ import {
   Table,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch, decodeHtmlEntities } from 'tgui-core/string';
+import { decodeHtmlEntities } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入请求人姓名拼音搜索（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -64,10 +65,11 @@ export const RequestManager = (props) => {
   let displayedRequests = requests.filter(
     (request) => filteredTypes[request.req_type],
   );
-  const search = createSearch(
+  const search = createNameSearch( // 自定义修改：保留请求人姓名及消息正文的原文搜索（BUBBER EDIT）
     searchText,
     (requests: Request) =>
       requests.owner_name + decodeHtmlEntities(requests.message),
+    (request) => request.owner_name, // 自定义修改：只有请求人姓名可用拼音搜索（BUBBER EDIT）
   );
   if (searchText.length > 0) {
     displayedRequests = displayedRequests.filter((request) => search(request));

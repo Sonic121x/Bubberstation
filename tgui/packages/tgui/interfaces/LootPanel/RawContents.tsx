@@ -1,5 +1,5 @@
 import { Box } from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：逐项拾取列表按物品名称匹配拼音（BUBBER EDIT）
 
 import { LootBox } from './LootBox';
 import type { SearchItem } from './types';

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { matchesName, startsWithName } from 'tgui/pinyin'; // 自定义修改：复用中文选项拼音搜索与首字母定位 BUBBER EDIT
 import { Autofocus, Button, Input, Section, Stack } from 'tgui-core/components';
 import {
   KEY_A,
@@ -72,7 +73,7 @@ export const ListInputModal = (props: ListInputModalProps) => {
   const onLetterSearch = (key: number) => {
     const keyChar = String.fromCharCode(key);
     const foundItem = items.find((item) => {
-      return item?.toLowerCase().startsWith(keyChar?.toLowerCase());
+      return startsWithName(item, keyChar); // 自定义修改：隐藏搜索框时只按选项开头的拼音首字母跳转 BUBBER EDIT
     });
     if (foundItem) {
       const foundIndex = items.indexOf(foundItem);
@@ -96,9 +97,11 @@ export const ListInputModal = (props: ListInputModalProps) => {
     setSearchBarVisible(!searchBarVisible);
     setSearchQuery('');
   };
-  const filteredItems = items.filter((item) =>
-    item?.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const filteredItems = items.filter((item) => matchesName(item, searchQuery)); // 自定义修改：按显示名拼音筛选并保留原始选项 BUBBER EDIT
+  const submitSelection = () => {
+    const value = filteredItems[selected];
+    if (value !== undefined) on_selected(value);
+  }; // 自定义修改：拼音检索无结果时不提交空选项 BUBBER EDIT
   // Grabs the cursor when no search bar is visible.
   if (!searchBarVisible) {
     setTimeout(() => document!.getElementById(selected.toString())?.focus(), 1);
@@ -114,7 +117,7 @@ export const ListInputModal = (props: ListInputModalProps) => {
         }
         if (keyCode === KEY_ENTER) {
           event.preventDefault();
-          on_selected(filteredItems[selected]);
+          submitSelection(); // 自定义修改：回车只提交有效的筛选结果 BUBBER EDIT
         }
         if (!searchBarVisible && keyCode >= KEY_A && keyCode <= KEY_Z) {
           event.preventDefault();
@@ -159,7 +162,10 @@ export const ListInputModal = (props: ListInputModalProps) => {
             autoFocus
             autoSelect
             fluid
-            onEnter={() => on_selected(filteredItems[selected])}
+            onEnter={(_, event) => {
+              event?.stopPropagation();
+              submitSelection();
+            }} // 自定义修改：回车只提交一次有效的选项，避免冒泡后重复提交 BUBBER EDIT
             onChange={onSearch}
             placeholder="搜索……"
             value={searchQuery}
@@ -168,7 +174,8 @@ export const ListInputModal = (props: ListInputModalProps) => {
         <Stack.Item>
           <InputButtons
             input={filteredItems[selected]}
-            on_submit={() => on_selected(filteredItems[selected])}
+            disabled={filteredItems[selected] === undefined} // 自定义修改：没有有效选项时禁用提交按钮 BUBBER EDIT
+            on_submit={submitSelection} // 自定义修改：按钮只提交有效的原始选项 BUBBER EDIT
             on_cancel={on_cancel}
           />
         </Stack.Item>

@@ -1,6 +1,7 @@
 import { sortBy } from 'es-toolkit';
 import { filter } from 'es-toolkit/compat';
 import { useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：区分公告名和公告正文的搜索方式（BUBBER EDIT）
 import {
   Button,
   Input,
@@ -40,9 +41,9 @@ export const AutomatedAnnouncement = (props) => {
     if (!search) return true;
     const { name, announcementLinesMap = [], varsAndTooltipsMap = [] } = entry;
     switch (true) {
-      case name?.toLowerCase().includes(search?.toLowerCase()):
+      case matchesName(name, search): // 自定义修改：支持按拼音搜索公告名称（BUBBER EDIT）
       case Object.keys(announcementLinesMap).some((lineKey) =>
-        chineseDisplay(lineKey).toLowerCase().includes(search?.toLowerCase()),
+        matchesName(chineseDisplay(lineKey), search), // 自定义修改：按界面中的中文行名匹配拼音（BUBBER EDIT）
       ):
       case Object.values(announcementLinesMap).some((line) =>
         line.toLowerCase().includes(search?.toLowerCase()),

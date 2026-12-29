@@ -12,7 +12,7 @@ import {
   Tooltip,
   DmIcon,
 } from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：种子列表按名称匹配拼音（BUBBER EDIT）
 import { formatTime } from 'tgui-core/format';
 
 export type TraitData = {

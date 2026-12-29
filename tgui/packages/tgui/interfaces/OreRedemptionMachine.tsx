@@ -13,7 +13,8 @@ import {
 } from 'tgui-core/components';
 import { formatSiUnit } from 'tgui-core/format';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch, toTitleCase } from 'tgui-core/string';
+import { toTitleCase } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：矿石兑换机按材料名称匹配拼音（BUBBER EDIT）
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';

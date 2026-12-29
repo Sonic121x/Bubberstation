@@ -14,7 +14,7 @@ import {
   Tooltip,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：动态管理面板按规则集名称匹配拼音（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

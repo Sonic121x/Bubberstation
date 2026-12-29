@@ -11,7 +11,7 @@ import {
   Stack,
   Tabs,
 } from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入装备配置名称拼音搜索（BUBBER EDIT）
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -38,9 +38,10 @@ export function SelectEquipment(props) {
   ]);
   const [tab, setTab] = useState(categories[0]);
   const [searchText, setSearchText] = useState('');
-  const searchFilter = createSearch(
+  const searchFilter = createNameSearch( // 自定义修改：保留装备名称和路径的原文搜索（BUBBER EDIT）
     searchText,
     (entry) => entry.name + entry.path,
+    (entry) => entry.name, // 自定义修改：只有装备名称可用拼音搜索（BUBBER EDIT）
   );
 
   const visibleOutfits = sortBy(

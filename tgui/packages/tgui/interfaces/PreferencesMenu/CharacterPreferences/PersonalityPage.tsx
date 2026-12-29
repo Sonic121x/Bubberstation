@@ -8,7 +8,7 @@ import {
   Section,
   Stack,
 } from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入性格名称拼音搜索（BUBBER EDIT）
 import type { Personality, PreferencesMenuData } from '../types';
 import { useServerPrefs } from '../useServerPrefs';
 
@@ -268,7 +268,7 @@ export function PersonalityPage() {
     server_data.personality.personality_incompatibilities;
 
   const [searchQuery, setSearchQuery] = useState('');
-  const personalitySearch = createSearch(
+  const personalitySearch = createNameSearch( // 自定义修改：保留性格及玩法说明的原文搜索（BUBBER EDIT）
     searchQuery,
     (personality: Personality) =>
       personality.name +
@@ -276,6 +276,7 @@ export function PersonalityPage() {
       personality.pos_gameplay_description +
       personality.neg_gameplay_description +
       personality.neut_gameplay_description,
+    (personality) => personality.name, // 自定义修改：只对性格名称匹配拼音（BUBBER EDIT）
   );
   const selectedPersonalities = data.selected_personalities;
   const filteredPersonalities = personalities

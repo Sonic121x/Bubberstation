@@ -1,5 +1,6 @@
 // THIS IS A BUBBER UI FILE
 import { useMemo } from 'react';
+import { matchesPinyin } from 'tgui/pinyin'; // 自定义修改：引入互动名称拼音搜索（BUBBER EDIT）
 import {
   Box,
   Button,
@@ -73,9 +74,14 @@ export const InteractionsTab = (props: InteractionsTabProps) => {
   const filterInteractions = (category: string) => {
     let categoryInteractions = interactions[category] || [];
     if (searchText) {
-      categoryInteractions = categoryInteractions.filter((interaction) =>
-        `${zh(interaction)} ${interaction}`.toLowerCase().includes(searchLower),
-      );
+      categoryInteractions = categoryInteractions.filter((interaction) => {
+        const label = zh(interaction);
+        return (
+          `${label} ${interaction}`.toLowerCase().includes(searchLower) ||
+          matchesPinyin(label, searchLower) ||
+          matchesPinyin(interaction, searchLower)
+        );
+      }); // 自定义修改：分别匹配互动原名和显示名的拼音，保留原互动标识（BUBBER EDIT）
     }
     return categoryInteractions;
   };

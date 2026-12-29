@@ -10,7 +10,7 @@ import {
   Stack,
 } from 'tgui-core/components';
 import { type BooleanLike, classes } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入摄像头名称拼音搜索（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -70,9 +70,10 @@ const prevNextCamera = (
 const selectCameras = (cameras: Camera[], searchText = '', data: BatchDisplayData = {}): Camera[] => {
   let queriedCameras = filter(cameras, (camera: Camera) => !!camera.name);
   if (searchText) {
-    const testSearch = createSearch(
+    const testSearch = createNameSearch( // 自定义修改：保留摄像头原名与区域译名的原文搜索（BUBBER EDIT）
       searchText,
       (camera: Camera) => `${camera.name} ${areaDisplay(camera.name, data)}`,
+      (camera) => [camera.name, areaDisplay(camera.name, data)], // 自定义修改：分别匹配原名和区域显示名的拼音（BUBBER EDIT）
     );
     queriedCameras = filter(queriedCameras, testSearch);
   }

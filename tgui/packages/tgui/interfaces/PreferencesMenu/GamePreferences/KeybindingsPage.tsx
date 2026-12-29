@@ -2,6 +2,7 @@ import { range, sortBy } from 'es-toolkit';
 import { Component } from 'react';
 import { resolveAsset } from 'tgui/assets';
 import { useBackend } from 'tgui/backend';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入快捷键名称拼音搜索（BUBBER EDIT）
 import {
   Box,
   Button,
@@ -238,7 +239,8 @@ function getKeybindingNodes(
       if (
         searchText &&
         searchText.length >= 2 &&
-        !emoteDisplay(keybinding.name).toLowerCase().includes(searchText.toLowerCase())
+        !matchesName(keybinding.name, searchText) &&
+        !matchesName(emoteDisplay(keybinding.name ?? ''), searchText) // 自定义修改：按快捷键原名和显示名搜索，缺失名称时跳过空值（BUBBER EDIT）
       ) {
         return null;
       }

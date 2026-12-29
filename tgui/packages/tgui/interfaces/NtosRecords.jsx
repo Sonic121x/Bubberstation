@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Icon, Input, Section } from 'tgui-core/components';
 import { createSearch } from 'tgui-core/string';
+import { matchesPinyin } from 'tgui/pinyin'; // 自定义修改：引入人事档案名称拼音匹配（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -11,6 +12,7 @@ export const NtosRecords = (props) => {
   const { mode, records } = data; const zh = (value) => displayRole(recordDisplay(value, data));
 
   const isMatchingSearchTerms = createSearch(searchTerm);
+  const nameMatches = (name) => matchesPinyin(name, searchTerm.trim()); // 自定义修改：独立匹配档案名称，保留原有综合文本查询（BUBBER EDIT）
 
   return (
     <NtosWindow width={600} height={800}>
@@ -35,6 +37,7 @@ export const NtosRecords = (props) => {
               hidden={
                 !(
                   searchTerm === '' ||
+                  [record.name, record.rank, zh(record.rank), record.species, zh(record.species)].some(nameMatches) || // 自定义修改：安保档案只对姓名、职务名和种族名追加拼音搜索（BUBBER EDIT）
                   isMatchingSearchTerms(
                     record.name +
                       ' ' +
@@ -87,6 +90,7 @@ export const NtosRecords = (props) => {
               hidden={
                 !(
                   searchTerm === '' ||
+                  nameMatches(record.name) || // 自定义修改：医疗档案只对姓名追加拼音搜索（BUBBER EDIT）
                   isMatchingSearchTerms(
                     record.name +
                       ' ' +

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入角色目录拼音搜索（BUBBER EDIT）
 import {
   Button,
   Icon,
@@ -78,7 +79,7 @@ const CharacterDirectoryList = (props) => {
   };
 
   const filteredDirectory = directory.filter((character) =>
-    character.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    matchesName(character.name, searchTerm), // 自定义修改：只按原角色姓名匹配拼音（BUBBER EDIT）
   );
 
   // 自定义修改：取消成人状态排序。

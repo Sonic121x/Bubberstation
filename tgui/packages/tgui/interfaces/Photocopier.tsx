@@ -10,7 +10,7 @@ import {
   Stack,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：复印机按空白表格名称匹配拼音（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

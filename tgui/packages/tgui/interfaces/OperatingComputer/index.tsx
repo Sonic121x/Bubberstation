@@ -1,9 +1,10 @@
 import '../../styles/interfaces/OperatingComputer.scss';
 
+import { useFuzzyNameSearch } from 'tgui/pinyin/useFuzzyNameSearch'; // 自定义修改：为手术目录添加拼音检索 BUBBER EDIT
 import { Section, Stack, Tabs } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 import { useBackend, useSharedState } from '../../backend';
 import { Window } from '../../layouts';
+import { craftToolDisplay } from '../../localization/zhCraftToolDisplay'; // 自定义修改：采用手术目录实际显示的中文工具名 BUBBER EDIT
 import { ExperimentView } from './ExperimentView';
 import { PatientStateView } from './PatientStateView';
 import { SurgeryProceduresView } from './SurgeryProceduresView';
@@ -18,11 +19,15 @@ export const OperatingComputer = () => {
   const { data } = useBackend<OperatingComputerData>();
   const { surgeries, techwebs } = data;
 
-  const { query, setQuery, results } = useFuzzySearch({
+  const { query, setQuery, results } = useFuzzyNameSearch({
     searchArray: surgeries,
     matchStrategy: 'aggressive',
     getSearchString: (item: OperationData) => `${item.name} ${item.tool_rec}`,
-  });
+    getNames: (item) => [
+      item.name,
+      ...craftToolDisplay(item.tool_rec).split(' / '),
+    ],
+  }); // 自定义修改：手术名与各工具显示名独立匹配，保留原有英文模糊检索 BUBBER EDIT
 
   const [pinnedOperations, setPinnedOperations] = useSharedState<string[]>(
     'pinned_operation',

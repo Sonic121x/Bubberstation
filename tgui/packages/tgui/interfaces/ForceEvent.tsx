@@ -1,5 +1,6 @@
 import { chunk } from 'es-toolkit';
 import { createContext, useContext, useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入管理员事件名称拼音搜索（BUBBER EDIT）
 import {
   Button,
   Icon,
@@ -160,7 +161,7 @@ function EventSection(props) {
         typeof event.name === 'string' &&
         searchQuery &&
         typeof searchQuery === 'string' &&
-        !event.name.toLowerCase().includes(searchQuery.toLowerCase())
+        !matchesName(event.name, searchQuery) // 自定义修改：只按事件名称匹配拼音，保持事件类型和触发参数不变（BUBBER EDIT）
       ) {
         return false;
       }

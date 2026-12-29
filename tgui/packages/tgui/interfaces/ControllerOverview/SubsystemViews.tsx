@@ -1,4 +1,5 @@
 import { type Dispatch, useEffect, useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：引入子系统名称拼音搜索（BUBBER EDIT）
 import { Button, Section, Stack, Table } from 'tgui-core/components';
 import { displaySubsystem } from '../../localization/zhSubsystemDisplay';
 import { useBackend } from '../../backend';
@@ -26,7 +27,7 @@ export function SubsystemViews(props: Props) {
     .filter((subsystem) => {
       // Matches search
       const nameMatchesQuery = [subsystem.name, displaySubsystem(subsystem.name)].some(
-        (name) => name.toLowerCase().includes(query?.toLowerCase()),
+        (name) => matchesName(name, query), // 自定义修改：分别按子系统原名和译名匹配拼音（BUBBER EDIT）
       );
 
       // Filters out based on inactive

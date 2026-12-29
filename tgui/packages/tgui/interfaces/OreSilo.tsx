@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useFuzzyNameSearch } from 'tgui/pinyin/useFuzzyNameSearch'; // 自定义修改：为矿仓日志接入名称拼音匹配 BUBBER EDIT
 import {
   Box,
   Button,
@@ -13,7 +14,6 @@ import {
   Tooltip,
   VirtualList,
 } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 import { type BooleanLike, classes } from 'tgui-core/react';
 import { capitalize } from 'tgui-core/string';
 import { useBackend } from '../backend';
@@ -256,27 +256,34 @@ const RestrictButton = () => {
 const LogsList = (props: LogsListProps) => {
   const { logs } = props;
 
-  const searchableLogs = logs.map((log, index) => ({
-    id: index,
-    log,
-    searchString: [
-      log.action.toLowerCase(),
-      log.user_data.name.toLowerCase(),
-      log.user_data.assignment.toLowerCase(),
-      log.raw_materials.toLowerCase(),
-      log.machine_name.toLowerCase(),
-      log.area_name.toLowerCase(),
-      log.noun.toLowerCase(),
-    ].join(' '),
-  }));
-
-  const { query, setQuery, results } = useFuzzySearch({
-    searchArray: searchableLogs,
+  const { query, setQuery, results } = useFuzzyNameSearch({
+    searchArray: logs,
     matchStrategy: 'smart',
-    getSearchString: (item) => item.searchString,
-  });
+    getSearchString: (log) =>
+      [
+        log.action,
+        log.user_data.name,
+        log.user_data.assignment,
+        log.raw_materials,
+        log.machine_name,
+        log.area_name,
+        log.noun,
+      ]
+        .join(' ')
+        .toLowerCase(),
+    getNames: (log) => [
+      log.user_data.name,
+      oreSiloDisplay(log.user_data.assignment),
+      log.machine_name,
+      log.area_name,
+      oreSiloDisplay(log.noun),
+      ...log.raw_materials
+        .split(', ')
+        .map((entry) => entry.replace(/^[+-]\S+ /, '')),
+    ],
+  }); // 自定义修改：单独检索人名、职业、机器、地点和各材料物品名，操作与数量保持原文 BUBBER EDIT
 
-  const filteredLogs = query ? results.map((result) => result.log) : logs;
+  const filteredLogs = query ? results : logs; // 自定义修改：按原日志记录合并结果，保留同名条目 BUBBER EDIT
 
   return (
     <Stack vertical fill>

@@ -205,7 +205,7 @@ SUBSYSTEM_DEF(persistent_paintings)
 		return paintings
 
 	var/list/filtered_paintings = list()
-
+	var/list/pinyin_query = searching ? z121_pinyin_query(search_text) : null // 自定义修改：画作标题和作者检索共用一次拼音查询（BUBBER EDIT - ADDITION - PINYIN）
 	for(var/painting in paintings)
 		if(filter & PAINTINGS_FILTER_AI_PORTRAIT && ((painting["width"] != 24 && painting["width"] != 23) || (painting["height"] != 24 && painting["height"] != 23)))
 			continue
@@ -215,7 +215,7 @@ SUBSYSTEM_DEF(persistent_paintings)
 				haystack_text = painting["title"]
 			else if(filter & PAINTINGS_FILTER_SEARCH_CREATOR)
 				haystack_text = painting["creator"]
-			if(!findtext(haystack_text, search_text))
+			if(!findtext(haystack_text, search_text) && !z121_pinyin_find(haystack_text, pinyin_query)) // 自定义修改：只在所选画作名称字段中补充拼音匹配（BUBBER EDIT - CHANGE - PINYIN）
 				continue
 		filtered_paintings += list(painting)
 	return filtered_paintings

@@ -1,4 +1,5 @@
 // THIS IS A BUBBER UI FILE
+import { matchesName, matchesPinyin } from 'tgui/pinyin'; // 自定义修改：引入互动栏位与物品名称拼音搜索（BUBBER EDIT）
 import { Box, Button, Icon, Stack } from 'tgui-core/components';
 
 import { useBackend } from '../../../backend';
@@ -23,9 +24,12 @@ export const LewdItemsTab = (props: LewdItemsTabPropsData) => {
   const searchLower = searchText.toLowerCase();
 
   const filteredSlots = lewd_slots.filter((slot) => {
+    const label = zh(slot.name); // 自定义修改：复用提示中的栏位显示名（BUBBER EDIT）
     return (
-      `${zh(slot.name)} ${slot.name}`.toLowerCase().includes(searchLower) ||
-      slot.item_name?.toLowerCase().includes(searchLower)
+      `${label} ${slot.name}`.toLowerCase().includes(searchLower) ||
+      matchesPinyin(label, searchLower) ||
+      matchesPinyin(slot.name, searchLower) ||
+      matchesName(slot.item_name, searchLower) // 自定义修改：栏位原名、译名与物品名分别匹配拼音（BUBBER EDIT）
     );
   });
 

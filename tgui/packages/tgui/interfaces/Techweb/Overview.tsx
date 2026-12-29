@@ -1,5 +1,6 @@
 import { sortBy } from 'es-toolkit';
 import { useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：接入科技和解锁设计的名称搜索（BUBBER EDIT）
 import { Flex, Input, Section, Tabs, VirtualList } from 'tgui-core/components';
 
 import { useRemappedBackend } from './helpers';
@@ -25,10 +26,10 @@ export function TechwebOverview(props) {
     displayedNodes = displayedNodes.filter((x) => {
       const n = node_cache[x.path];
       return (
-        n.name.toLowerCase().includes(searchText) ||
+        matchesName(n.name, searchText) || // 自定义修改：按科技名称匹配全拼和首字母（BUBBER EDIT）
         n.description.toLowerCase().includes(searchText) ||
         n.unlocked_designs.some((e) =>
-          design_cache[e].name.toLowerCase().includes(searchText),
+          matchesName(design_cache[e].name, searchText), // 自定义修改：逐项检索科技解锁的设计名（BUBBER EDIT）
         )
       );
     });

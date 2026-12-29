@@ -1,5 +1,6 @@
 import { sortBy } from 'es-toolkit';
 import type { ReactNode } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：共用车床设计名称匹配（BUBBER EDIT）
 import {
   Dimmer,
   Icon,
@@ -283,9 +284,7 @@ export const DesignBrowser = <T extends Design = Design>(
                       (design: T) => design.name,
                     ])
                       .filter((design) =>
-                        design.name
-                          .toLowerCase()
-                          .includes(searchText.toLowerCase()),
+                        matchesName(design.name, searchText), // 自定义修改：按设计中文名匹配拼音，保留原配方引用（BUBBER EDIT）
                       )
                       .map((design) =>
                         buildRecipeElement(

@@ -1,4 +1,5 @@
 import { filter } from 'es-toolkit/compat';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：货运按补给包名称匹配拼音（BUBBER EDIT）
 import { flow } from 'tgui-core/fp';
 
 import type { Supply, SupplyCategory } from './types';
@@ -26,7 +27,7 @@ export function searchForSupplies(
       filter(
         flatMapped,
         (pack: Supply) =>
-          pack.name?.toLowerCase().includes(lowerSearch) ||
+          matchesName(pack.name, lowerSearch) || // 自定义修改：仅名称支持拼音，说明仍按原文查找（BUBBER EDIT）
           pack.desc?.toLowerCase().includes(lowerSearch),
       ),
     // Just the first page

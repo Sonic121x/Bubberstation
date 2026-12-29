@@ -1,3 +1,5 @@
+import { orbitDisplay } from 'tgui/localization/zhOrbitDisplay'; // 自定义修改：使用跟随菜单相同的职业显示名 BUBBER EDIT
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：为跟随目标名称添加拼音检索 BUBBER EDIT
 import { DEPARTMENT2COLOR, HEALTH, THREAT, VIEWMODE } from './constants';
 import type { AntagGroup, Antagonist, Observable, ViewMode } from './types';
 
@@ -123,18 +125,23 @@ export function getDisplayColor(
 export function isJobCkeyOrNameMatch(
   observable: Observable,
   searchQuery: string,
+  realNameDisplay = false, // 自定义修改：仅在显示真实姓名时补充开局职业搜索 BUBBER EDIT
 ): boolean {
   if (!searchQuery) return true;
 
-  const { full_name, job, name, ckey } = observable;
+  const { full_name, job, mind_job, name, ckey } = observable; // 自定义修改：读取真实姓名模式展示的职业 BUBBER EDIT
 
   return (
-    full_name?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
-    name?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
-    job?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+    matchesName(full_name, searchQuery) ||
+    matchesName(name, searchQuery) ||
+    matchesName(job, searchQuery) ||
+    (job && matchesName(orbitDisplay(job), searchQuery)) ||
+    (realNameDisplay &&
+      mind_job &&
+      matchesName(orbitDisplay(mind_job), searchQuery)) ||
     ckey?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
     false
-  );
+  ); // 自定义修改：按角色与职业的中文名称匹配拼音并保留账号原文搜索 BUBBER EDIT
 }
 
 /** Sorts by department */

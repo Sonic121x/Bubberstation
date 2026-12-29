@@ -8,7 +8,7 @@ import {
   Stack,
   Tabs,
 } from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+import { createNameSearch } from 'tgui/pinyin'; // 自定义修改：引入网络舱装备方案拼音搜索（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -36,7 +36,11 @@ export const NetpodOutfits = (props) => {
   const [selectedType, setSelectedType] = useState(collections[0]);
   const [search, setSearch] = useState('');
 
-  const searchFn = createSearch(search, (outfit: Outfit) => `${outfit.name} ${displayRole(outfit.name)}`);
+  const searchFn = createNameSearch(
+    search,
+    (outfit: Outfit) => `${outfit.name} ${displayRole(outfit.name)}`,
+    (outfit) => [outfit.name, displayRole(outfit.name)],
+  ); // 自定义修改：分别按装备原名和职业显示名匹配拼音（BUBBER EDIT）
 
   const filtered = selectedType?.outfits
     ?.filter(searchFn)

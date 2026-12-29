@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：AI 状态图案按显示名检索（BUBBER EDIT）
 import {
   Box,
   DmIcon,
@@ -49,7 +50,7 @@ const AiStatusDisplayPickerContent = () => {
 
   // Filter options based on search term
   const filteredOptions = options.filter((option) =>
-    option.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    matchesName(option.name, searchTerm), // 自定义修改：支持状态图案名全拼和首字母（BUBBER EDIT）
   );
 
   // Separate original emotions and new AI core options

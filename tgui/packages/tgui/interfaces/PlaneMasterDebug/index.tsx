@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { NameSearchDropdown } from 'tgui/pinyin/NameSearchDropdown'; // 自定义修改：平面名称下拉框接入拼音匹配 BUBBER EDIT
 import {
   Button,
   Dropdown,
@@ -551,11 +552,10 @@ export function PlaneMasterDebug() {
                 ) + 40
               }px`}
             >
-              <Dropdown
+              <NameSearchDropdown // 自定义修改：按平面名称或拼音定位原渲染平面 BUBBER EDIT
                 options={planes.map((plane) => plane.name).sort()}
                 placeholder="查找平面"
                 selected={zoomToPlane}
-                searchInput
                 onSelected={(value) => {
                   setZoomToPlane(value);
                   const locatedPlane = planes.find(

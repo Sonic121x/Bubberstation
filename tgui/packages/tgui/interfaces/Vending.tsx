@@ -8,7 +8,8 @@ import {
   Section,
   Stack,
 } from 'tgui-core/components';
-import { capitalizeAll, createSearch } from 'tgui-core/string';
+import { capitalizeAll } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：售货机按商品名称匹配拼音（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

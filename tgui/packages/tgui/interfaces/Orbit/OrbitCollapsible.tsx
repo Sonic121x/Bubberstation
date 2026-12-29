@@ -31,7 +31,7 @@ export function OrbitCollapsible(props: Props) {
     useContext(OrbitContext);
 
   const filteredSection = section.filter((observable) =>
-    isJobCkeyOrNameMatch(observable, searchQuery),
+    isJobCkeyOrNameMatch(observable, searchQuery, realNameDisplay), // 自定义修改：按当前显示模式筛选职业拼音 BUBBER EDIT
   );
 
   if (viewMode === VIEWMODE.Department) {

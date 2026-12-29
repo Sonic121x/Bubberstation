@@ -8,7 +8,8 @@ import {
   Stack,
 } from 'tgui-core/components';
 import { clamp } from 'tgui-core/math';
-import { createSearch, toTitleCase } from 'tgui-core/string';
+import { toTitleCase } from 'tgui-core/string';
+import { createNameSearch as createSearch } from 'tgui/pinyin'; // 自定义修改：堆叠材料制作按配方及分类名称匹配拼音（BUBBER EDIT）
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

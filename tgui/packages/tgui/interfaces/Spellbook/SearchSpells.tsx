@@ -1,4 +1,5 @@
 import { useAtom } from 'jotai';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：共用法术和分类名称的拼音匹配（BUBBER EDIT）
 import { Box, NoticeBox, Stack } from 'tgui-core/components';
 import { useBackend } from '../../backend';
 import { spellSearchAtom } from '.'; import { spellbookDisplay } from '../../localization/spellbookDisplay';
@@ -20,7 +21,7 @@ export function SearchSpells(props) {
   } else {
     filteredEntries = entries.filter(
       (entry) =>
-        entry.name.toLowerCase().includes(searchStatement) ||
+        matchesName(entry.name, searchStatement) || // 自定义修改：法术名可用拼音，说明保留原文查找（BUBBER EDIT）
         // Unsure about including description. Wizard spell descriptions
         // are painfully original and use the same verbiage often,
         // which may both be a benefit and a curse
@@ -29,9 +30,7 @@ export function SearchSpells(props) {
           .includes(searchStatement) ||
         // Also opting to include category
         // so you can search "rituals" to see them all at once
-        spellbookDisplay(entry.cat)
-          .toLowerCase()
-          .includes(searchStatement),
+        matchesName(spellbookDisplay(entry.cat), searchStatement), // 自定义修改：对法术分类的中文显示名搜索拼音（BUBBER EDIT）
     );
   }
 

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { matchesPinyin } from 'tgui/pinyin'; // 自定义修改：引入表情动作名称拼音搜索（BUBBER EDIT）
 import { Box, Button, Flex, Icon, Section, Stack } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 import { capitalizeFirst } from 'tgui-core/string';
@@ -51,7 +52,9 @@ export const EmotePanelContent = (props) => {
             emote.key &&
             (searchText.length > 0
               ? emote.key.toLowerCase().includes(searchText.toLowerCase()) ||
-                `${emote.name} ${emote.key == null ? '' : emoteDisplay(emote.key)}`.toLowerCase().includes(searchText.toLowerCase()) // 自定义修改：原搜索仅依赖名称，不因新增翻译要求表情键存在
+                `${emote.name} ${emoteDisplay(emote.key)}`.toLowerCase().includes(searchText.toLowerCase()) ||
+                matchesPinyin(emote.name, searchText) ||
+                matchesPinyin(emoteDisplay(emote.key), searchText) // 自定义修改：单独匹配表情动作原名和提示译名的拼音，保留命令键原文搜索（BUBBER EDIT）
               : true) &&
             (filterVisible ? emote.visible : true) &&
             (filterAudible ? emote.audible : true) &&

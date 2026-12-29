@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { matchesName } from 'tgui/pinyin'; // 自定义修改：AI 核心外观按显示名检索（BUBBER EDIT）
 import {
   Box,
   DmIcon,
@@ -47,7 +48,7 @@ const AiCoreDisplayPickerContent = () => {
 
   // Filter options based on search term
   const filteredOptions = options.filter((option) =>
-    option.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    matchesName(option.name, searchTerm), // 自定义修改：支持外观名全拼和首字母（BUBBER EDIT）
   );
 
   return (

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { resolveAsset } from 'tgui/assets';
 import { useBackend } from 'tgui/backend';
+import { NameSearchDropdown } from 'tgui/pinyin/NameSearchDropdown'; // 自定义修改：调试平面下拉框按中文名匹配拼音，保留常量查询 BUBBER EDIT
 import {
   Box,
   Button,
   ByondUi,
   ColorBox,
-  Dropdown,
   InfinitePlane,
   Input,
   Stack,
@@ -571,13 +571,12 @@ export function AppearanceDebug() {
                 ) + 40
               }px`}
             >
-              <Dropdown
+              <NameSearchDropdown // 自定义修改：保留按原平面标识筛选 BUBBER EDIT
                 options={Object.keys(planeToText).sort(
                   (a, b) => planeToText[a] - planeToText[b],
                 )}
                 placeholder="按渲染平面筛选"
                 selected={planeFilter || ''}
-                searchInput
                 onSelected={(value) => {
                   setSelection(null);
                   if (!(value in planeToText)) setPlaneFilter(null);
@@ -644,7 +643,7 @@ export function AppearanceDebug() {
           >
             <Stack vertical width="160px">
               <Stack.Item style={{ display: 'flex', flexDirection: 'row' }}>
-                <Dropdown
+                <NameSearchDropdown // 自定义修改：强制渲染平面使用相同的名称检索 BUBBER EDIT
                   options={Object.keys(planeToText).sort(
                     (a, b) => planeToText[a] - planeToText[b],
                   )}
@@ -654,7 +653,6 @@ export function AppearanceDebug() {
                       (x) => planeToText[x] === forcedPlane,
                     ) || ''
                   }
-                  searchInput
                   onSelected={(value) => {
                     if (!(value in planeToText)) act('resetForcedPlane');
                     act('setForcedPlane', { plane: planeToText[value] });
