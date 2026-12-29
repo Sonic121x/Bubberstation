@@ -680,7 +680,7 @@ function draw_verbs(cat) {
       a.onclick = make_verb_onclick(command.replace(/\s/g, '-'));
       a.className = 'grid-item';
       var t = document.createElement('span');
-      t.textContent = command;
+      t.textContent = name === 'OOC' && command === 'Vote' ? '投票' : command;
       t.className = 'grid-item-text';
       a.appendChild(t);
       (subCat ? additions[subCat] : table).appendChild(a);

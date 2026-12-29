@@ -458,7 +458,7 @@ SUBSYSTEM_DEF(vote)
 	voting -= user.client?.ckey
 
 /// Mob level verb that allows players to vote on the current vote.
-GAME_VERB(/mob, vote, "投票", "OOC")
+GAME_VERB(/mob, vote, "Vote", "OOC") // 自定义修改：保留投票公告和提醒链接调用的 vote 命令名
 
 	if(!SSvote.initialized)
 		to_chat(usr, span_notice("<i>投票尚未准备就绪！</i>"))
