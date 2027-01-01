@@ -134,6 +134,7 @@
 		/obj/item/experi_scanner,
 		/obj/item/storage/bag/bio,
 		/obj/item/storage/bag/ore/holding,
+		/obj/item/storage/bag/plants/cyborg,
 		/obj/item/cyborg_clamp,
 		//obj/item/weapon/gripper/mining,
 		/obj/item/t_scanner/adv_mining_scanner/cyborg,
