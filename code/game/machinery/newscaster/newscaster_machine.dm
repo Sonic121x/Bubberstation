@@ -314,25 +314,25 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/newscaster, 30)
 			return TRUE
 
 		if("startCreateChannel")
-			start_create_channel(user)
+			if(!creating_channel && !awaiting_approval) // 自定义修改：仅在开始新建时重置草稿，保留正在编辑或审批的频道；BUBBER EDIT CHANGE
+				channel_name = null // 自定义修改：清除上一次创建时的频道名称
+				channel_desc = null // 自定义修改：清除上一次创建时的频道说明
+				start_create_channel(user) // 自定义修改：新草稿仍需通过原有身份检查
 			return TRUE
 
 		if("setChannelName")
-			var/pre_channel_name = reject_bad_text(params["channeltext"], max_length = MAX_NAME_LEN)
-			if(!pre_channel_name)
-				return TRUE
-			channel_name = pre_channel_name
+			if(creating_channel) // 自定义修改：忽略表单关闭后到达的名称变更；BUBBER EDIT CHANGE
+				channel_name = reject_bad_text(params["channeltext"], max_length = MAX_NAME_LEN, ascii_only = FALSE) // 自定义修改：允许中文频道名，校验失败时清空旧值
+			return TRUE // 自定义修改：完成频道名称更新
 
 		if("setChannelDesc")
-			var/pre_channel_desc = reject_bad_text(params["channeldesc"], max_length = MAX_BROADCAST_LEN)
-			if(!pre_channel_desc)
-				return TRUE
-			channel_desc = pre_channel_desc
+			if(creating_channel) // 自定义修改：忽略表单关闭后到达的说明变更；BUBBER EDIT CHANGE
+				channel_desc = reject_bad_text(params["channeldesc"], max_length = MAX_BROADCAST_LEN, ascii_only = FALSE) // 自定义修改：允许中文频道说明，校验失败时清空旧值
+			return TRUE // 自定义修改：完成频道说明更新
 
 		if("createChannel")
-			var/locked = params["lockedmode"]
-			var/cross_sector = params["cross_sector"]
-			create_channel(user, locked, cross_sector)
+			if(creating_channel) // 自定义修改：仅允许提交正在编辑的频道；BUBBER EDIT CHANGE
+				create_channel(user, params["lockedmode"], params["cross_sector"], ui.src_object) // 自定义修改：记录实际打开新闻窗口的终端或 PDA
 			return TRUE
 
 		if("cancelCreation")
@@ -651,21 +651,21 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/newscaster, 30)
  * *channel_locked: This variable determines if other users than the author can make comments and new feed_stories on this channel.
  *
  */
-/obj/machinery/newscaster/proc/create_channel(mob/user, channel_locked, cross_sector)
+/obj/machinery/newscaster/proc/create_channel(mob/user, channel_locked, cross_sector, datum/ui_source) // 自定义修改：将新闻窗口所属设备传至频道创建完成时；BUBBER EDIT CHANGE
 	if(!channel_name)
-		return
+		tgui_alert(user, "请填写频道名称，最多 [MAX_NAME_LEN] 个字符。不能只填空白，也不能包含尖括号、斜杠或反斜杠。", "网络频道管理", list("确定")) // 自定义修改：提示频道名称为空或无效
+		return TRUE // 自定义修改：保留创建表单供玩家修改名称
 	if(cross_sector)
 		channel_locked = TRUE
-
 	if(!channel_desc)
+		tgui_alert(user, "请填写频道说明，最多 [MAX_BROADCAST_LEN] 个字符。不能只填空白，也不能包含尖括号、斜杠或反斜杠。", "网络频道管理", list("确定")) // 自定义修改：提示频道说明为空或无效
 		return TRUE
-
 	if(isnull(channel_locked))
 		return TRUE
 
 	var/datum/feed_channel/potential_channel = GLOB.news_network.network_channels_by_name[channel_name]
 	if(potential_channel)
-		tgui_alert(user, "错误：网络上已存在同名新闻频道。", list("确定"))
+		tgui_alert(user, "错误：网络上已存在同名新闻频道。", "网络频道管理", list("确定")) // 自定义修改：将重名提示的标题和按钮传入对应参数；BUBBER EDIT CHANGE
 		return TRUE
 
 	var/list/hard_filter_result = is_ic_filtered(channel_name)
@@ -691,7 +691,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/newscaster, 30)
 		approval_time = EXTENDED_CROSS_SECTOR_CANCEL_TIME
 
 	if(!cross_sector)
-		finish_channel_creation(user, channel_locked, FALSE)
+		finish_channel_creation(user, channel_locked, FALSE, ui_source) // 自定义修改：普通频道创建后刷新实际使用的设备；BUBBER EDIT CHANGE
 		return
 
 	awaiting_approval = TRUE
@@ -705,14 +705,14 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/newscaster, 30)
 			<b><a href='byond://?src=[REF(src)];reject_channel_creation=1'>拒绝</a></b>"\
 		)
 	)
-	channel_approval_timer = addtimer(CALLBACK(src, PROC_REF(finish_channel_creation), user, channel_locked, TRUE, approval_time), approval_time, TIMER_STOPPABLE)
+	channel_approval_timer = addtimer(CALLBACK(src, PROC_REF(finish_channel_creation), user, channel_locked, TRUE, ui_source, approval_time), approval_time, TIMER_STOPPABLE) // 自定义修改：跨星区审批结束后刷新发起申请的设备；BUBBER EDIT CHANGE
 
-/obj/machinery/newscaster/proc/finish_channel_creation(mob/user, channel_locked, cross_sector, cross_sector_delay)
+/obj/machinery/newscaster/proc/finish_channel_creation(mob/user, channel_locked, cross_sector, datum/ui_source, cross_sector_delay) // 自定义修改：接收频道创建窗口所属设备；BUBBER EDIT CHANGE
 	channel_approval_timer = null
 	awaiting_approval = FALSE
 	GLOB.news_network.create_feed_channel(channel_name, newscaster_username, channel_desc, locked = channel_locked, author_ckey = user.ckey, cross_sector = cross_sector, cross_sector_delay = cross_sector_delay)
 	SSblackbox.record_feedback("text", "newscaster_channels", 1, "[channel_name]")
-	update_static_data(user)
+	ui_source?.update_static_data(user) // 自定义修改：更新实体终端或 PDA 的频道列表；BUBBER EDIT CHANGE
 
 /obj/machinery/newscaster/Topic(href, href_list)
 	if (!href_list["reject_channel_creation"])
@@ -729,7 +729,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/newscaster, 30)
 
 	deltimer(channel_approval_timer)
 	channel_approval_timer = null
-
+	awaiting_approval = FALSE // 自定义修改：跨星区申请被拒后解除等待状态，允许重新创建；BUBBER EDIT ADDITION
 	log_admin("[key_name(usr)] has cancelled the creation of a cross-sector newscaster channel.")
 	message_admins("[key_name(usr)]取消了跨星区新闻频道的创建。")
 	return TRUE
@@ -762,7 +762,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/newscaster, 30)
 			existing_authors += iterated_feed_channel.author
 	if(!newscaster_username || (newscaster_username in existing_authors))
 		creating_channel = FALSE
-		tgui_alert(user, "错误：找不到用户，或用户已经拥有新闻频道。", list("确定"))
+		tgui_alert(user, "错误：找不到用户，或用户已经拥有新闻频道。", "网络频道管理", list("确定")) // 自定义修改：正确显示频道申请资格检查的提示按钮；BUBBER EDIT CHANGE
 		return TRUE
 	creating_channel = TRUE
 	return TRUE
