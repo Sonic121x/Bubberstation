@@ -4,6 +4,7 @@
 	if(isnull(labels))
 		labels = list(
 			"Expie" = "艾克斯派",
+			"Khanivore" = "噬人兽", "Khanivore (Large) (Wags)" = "噬人兽（大型，可摆动）",
 			"I Love Dogborgs" = "我爱机器狗", "Bra - Cowprint" = "胸罩 - 奶牛纹", "Panties - Cowprint" = "内裤 - 奶牛纹",
 			"Cropped Turtleneck" = "短款高领衫", "Loincloth" = "缠腰布", "Loincloth - Shorter" = "缠腰布 - 短款",
 			"Bikini - Cheetah" = "比基尼 - 猎豹纹", "Bikini - Cow" = "比基尼 - 奶牛纹", "Bikini - Zebra" = "比基尼 - 斑马纹",

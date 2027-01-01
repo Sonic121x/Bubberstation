@@ -11,7 +11,7 @@ import {
 } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Window } from '../layouts'; import { storytellerTagDisplay } from '../localization/storytellerTagDisplay';
+import { Window } from '../layouts'; import { storytellerEventDisplay, storytellerTagDisplay } from '../localization/storytellerTagDisplay';
 
 export type Storyteller_Data = {
   storyteller_name: string;
@@ -199,7 +199,7 @@ export const ZubbersStorytellerTrackData = (props) => {
               <Table.Cell textAlign="center">
                 {storyteller_halt ? '不适用' : `约 ${track_data.next} 分钟`}
               </Table.Cell>
-              <Table.Cell>{forced ? forced.name : ''}</Table.Cell>
+              <Table.Cell>{forced ? storytellerEventDisplay(forced.name) : ''}</Table.Cell>
               <Table.Cell>
                 <Button
                   onClick={() =>
@@ -233,7 +233,7 @@ export const ZubbersStorytellerScheduledData = (props) => {
           const timeNum = Number(event_data.time)?.toFixed(1);
           return (
             <Table.Row key={event_name}>
-              <Table.Cell>{event_name}</Table.Cell>
+              <Table.Cell>{storytellerEventDisplay(event_name)}</Table.Cell>
               <Table.Cell>{data.tracks_data[event_data.track]?.name ?? event_data.track}</Table.Cell>
               <Table.Cell>{timeNum ? `${timeNum} 秒` : '回合开始'}</Table.Cell>
               <Table.Cell>
@@ -407,7 +407,7 @@ export const ZubbersStorytellerEvent = (props: Event_Props) => {
   return (
     <Table.Row>
       <Table.Cell>
-        <Tooltip content={event.desc}>{event.name}</Tooltip>
+        <Tooltip content={event.desc}>{storytellerEventDisplay(event.name)}</Tooltip>
       </Table.Cell>
       <Table.Cell>
         {Object.values(event.tags).map((tag) => {

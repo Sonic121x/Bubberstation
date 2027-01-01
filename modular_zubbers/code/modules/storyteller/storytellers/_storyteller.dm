@@ -139,8 +139,8 @@
 	if(!bought_event.roundstart)
 		total_cost *= (1 - (rand(0, cost_variance) / 100)) //Apply cost variance if not roundstart event
 	mode.event_track_points[track] = max(0, mode.event_track_points[track] - total_cost)
-	message_admins("故事讲述者已在 [chinese_storyteller_track_display(track)] 轨道上购买并触发了 [bought_event] 事件，消耗 [total_cost] 点数。")
-	log_admin("故事讲述者已在 [chinese_storyteller_track_display(track)] 轨道上购买并触发了 [bought_event] 事件，消耗 [total_cost] 点数。")
+	message_admins("故事讲述者已在 [chinese_storyteller_track_display(track)] 轨道上购买并触发了 [chinese_force_event_name(bought_event)] 事件，消耗 [total_cost] 点数。")
+	log_admin("故事讲述者已在 [chinese_storyteller_track_display(track)] 轨道上购买并触发了 [chinese_force_event_name(bought_event)] 事件，消耗 [total_cost] 点数。")
 	if(bought_event.roundstart)
 		log_dynamic("故事讲述者根据权重抽取选定了回合开始事件 [bought_event]！")
 		mode.TriggerEvent(bought_event)

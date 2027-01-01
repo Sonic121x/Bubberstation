@@ -72,6 +72,6 @@
 	. = ..()
 	switch(href_list["action"])
 		if("force_next")
-			message_admins("[key_name_admin(usr)] 强制触发了预定事件 [src.name]。")
-			log_admin_private("[key_name(usr)] 强制触发了预定事件 [src.name]。")
+			message_admins("[key_name_admin(usr)] 强制触发了预定事件 [chinese_force_event_name(src)]。")
+			log_admin_private("[key_name(usr)] 强制触发了预定事件 [chinese_force_event_name(src)]。")
 			SSgamemode.force_event(src)

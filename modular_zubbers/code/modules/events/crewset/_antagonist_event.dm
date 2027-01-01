@@ -137,11 +137,16 @@
 
 	if(!length(possible_candidates))
 		if(do_prompt)
-			message_admins(span_yellowteamradio("无人接受[cast_control.name]的招募邀请。"))
-			log_game("无人接受[cast_control.name]的反派招募邀请。")
+			message_admins(span_yellowteamradio("无人接受[chinese_force_event_name(cast_control)]的招募邀请。"))
+			log_game("无人接受[chinese_force_event_name(cast_control)]的反派招募邀请。")
 			return
-		message_admins(span_yellowteamradio("[cast_control.name]未找到任何候选人！"))
-		log_game("[cast_control.name]未找到任何候选人！")
+		message_admins(span_yellowteamradio("[chinese_force_event_name(cast_control)]未找到任何候选人！"))
+		log_game("[chinese_force_event_name(cast_control)]未找到任何候选人！")
+		return
+
+	if(do_prompt && possible_candidates.len < cast_control.get_minimum_candidates()) // This won't run if there aren't enough candidates when prompts are off
+		message_admins(span_yellowteamradio("接受[chinese_force_event_name(cast_control)]招募邀请的玩家人数不足。"))
+		log_game("接受[chinese_force_event_name(cast_control)]反派招募邀请的玩家人数不足。")
 		return
 
 	for(var/i in 1 to antag_count)
@@ -171,8 +176,8 @@
 		if(!QDELETED(antag_mind.current) && !isnewplayer(antag_mind.current))
 			continue
 		drop_setup_mind(antag_mind)
-		log_game("[key_name(antag_mind)] was selected for antagonist role [antag_flag] but never spawned, skipping.")
-		message_admins(span_yellowteamradio("[key_name_admin(antag_mind)] was selected for antagonist role [antag_flag] but never spawned, skipping."))
+		log_game("[key_name(antag_mind)] 被选中担任反派角色[chinese_poll_role_display(antag_flag)]，但未进入游戏，已跳过。")
+		message_admins(span_yellowteamradio("[key_name_admin(antag_mind)] 被选中担任反派角色[chinese_poll_role_display(antag_flag)]，但未进入游戏，已跳过。"))
 	if(!length(setup_minds))
 		return
 	assign_antags()
@@ -180,8 +185,8 @@
 /datum/round_event/antagonist/proc/assign_antags()
 	for(var/datum/mind/antag_mind as anything in setup_minds)
 		add_datum_to_mind(antag_mind)
-		log_game("[antag_mind.current] 已被选中担任反派角色 [antag_flag]。")
-		message_admins(span_yellowteamradio("[ADMIN_LOOKUPFLW(antag_mind.current)] 已被选中担任反派角色 [antag_flag]。"))
+		log_game("[antag_mind.current] 已被选中担任反派角色[chinese_poll_role_display(antag_flag)]。")
+		message_admins(span_yellowteamradio("[ADMIN_LOOKUPFLW(antag_mind.current)] 已被选中担任反派角色[chinese_poll_role_display(antag_flag)]。"))
 
 /datum/round_event/antagonist/proc/add_datum_to_mind(datum/mind/antag_mind)
 	antag_mind.add_antag_datum(antag_datum)

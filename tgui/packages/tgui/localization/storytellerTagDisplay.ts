@@ -7,3 +7,6 @@ const labels: Record<string, string> = {
 };
 
 export const storytellerTagDisplay = (value: string) => labels[value] ?? value;
+
+export const storytellerEventDisplay = (value: string) =>
+  value === 'Blood Brothers' ? '血盟兄弟' : value;

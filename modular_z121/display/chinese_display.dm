@@ -172,6 +172,13 @@
 	if(isnull(display_names))
 		display_names = list("Ok" = "确定", "OK" = "确定", "Yes" = "是", "No" = "否", "Cancel" = "取消", "Save" = "保存", "Close" = "关闭", "Continue" = "继续", "Confirm" = "确认", "Delete" = "删除", "Retry" = "重试", "none" = "无", "Yes - Transfer Me" = "是，转移我", "No - Keep Me Here" = "否，留在这里")
 		display_names += list("Replace" = "替换", "Remove" = "移除")
+		display_names += list(
+			"Jump" = "跳转过去", "Place Another" = "再放置一个", "Normal" = "普通地图", "Shuttle" = "穿梭机", "Upload Anyways" = "仍然上传",
+			"YES" = "是", "NO" = "否", "OK thanks" = "知道了，谢谢", "Yield" = "让出执行时间", "Ignore the server" = "一次性执行",
+			"Players" = "玩家", "Admins" = "管理员", "Mobs" = "生物", "Living Mobs" = "活体生物", "Dead Mobs" = "死亡生物",
+			"Clients" = "客户端", "Joined Clients" = "已加入的客户端", "Atoms" = "原子对象", "Datums" = "数据对象",
+			"Avg time" = "平均耗时", "Total Time" = "总耗时", "Call Count" = "调用次数",
+		)
 	if(!istext(value))
 		return value
 	return display_names[value] || value

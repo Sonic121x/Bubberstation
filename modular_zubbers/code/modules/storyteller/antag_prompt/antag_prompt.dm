@@ -46,9 +46,9 @@
 	var/disabled_total = length(GLOB.poll_ignore[ANTAG_PROMPT_IGNORE_CATEGORY])
 	var/disabled_now = disabled_total - opted_out_before
 
-	log_antag_prompt("Antag prompt for [cast_control.name] ([cast_control.antag_flag]): [length(candidates)] eligible, [prompted] offered, [length(accepted)] accepted, [declined] declined. [disabled_total] have prompts disabled for the round ([disabled_now] this prompt). Decoy [decoy_flag || "none"]: [length(decoy_candidates)] offered, [length(decoy_accepted)] accepted.")
+	log_antag_prompt("[chinese_force_event_name(cast_control)]招募（[chinese_poll_role_display(cast_control.antag_flag)]）：符合条件 [length(candidates)] 人，已询问 [prompted] 人，接受 [length(accepted)] 人，拒绝 [declined] 人。本回合共有 [disabled_total] 人禁用了招募提示（本次新增 [disabled_now] 人）。虚假招募（[decoy_flag ? chinese_poll_role_display(decoy_flag) : "无"]）：已询问 [length(decoy_candidates)] 人，接受 [length(decoy_accepted)] 人。")
 	if(CONFIG_GET(flag/antag_prompt_admin_messages))
-		message_admins(span_yellowteamradio("反派招募（[cast_control.antag_flag]）：已询问 [prompted] 人，接受 [length(accepted)] 人，拒绝 [declined] 人。本回合共有 [disabled_total] 名玩家禁用了反派招募提示（其中 [disabled_now] 人在本次招募中禁用）。"))
+		message_admins(span_yellowteamradio("反派招募（[chinese_poll_role_display(cast_control.antag_flag)]）：已询问 [prompted] 人，接受 [length(accepted)] 人，拒绝 [declined] 人。本回合共有 [disabled_total] 名玩家禁用了反派招募提示（其中 [disabled_now] 人在本次招募中禁用）。"))
 	SSblackbox.record_feedback("associative", "antag_prompt", 1, list(
 		"antag" = cast_control.antag_flag,
 		"eligible" = length(candidates),

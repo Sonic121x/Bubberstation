@@ -4,6 +4,7 @@
 	if(isnull(display_names))
 		display_names = list(
 		"Space" = "太空",
+		"Cazador Nest" = "卡萨多巢穴",
 		"Auxiliary Base" = "辅助基地",
 		"Area Passthrough" = "区域透传占位区",
 		"ai_multicam_room" = "AI 多镜头监控室",

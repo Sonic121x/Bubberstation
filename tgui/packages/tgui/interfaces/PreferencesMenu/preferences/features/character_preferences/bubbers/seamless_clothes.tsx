@@ -1,4 +1,5 @@
 import {
+  CheckboxInput,
   type Feature,
   type FeatureChoiced,
   FeatureColorInput,
@@ -13,4 +14,9 @@ export const seamless_heel_type: FeatureChoiced = {
 export const seamless_shoe_color: Feature<string> = {
   name: '鞋子颜色',
   component: FeatureColorInput,
+};
+
+export const seamless_heel_sounds: Feature<boolean> = {
+  name: '高跟鞋声',
+  component: CheckboxInput,
 };

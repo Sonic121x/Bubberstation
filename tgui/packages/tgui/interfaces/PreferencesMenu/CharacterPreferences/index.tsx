@@ -146,7 +146,7 @@ export function CharacterPreferenceWindow(props) {
               }}
               fontSize="13px"
               icon="copy"
-              tooltip="复制当前角色（实验性功能）" //Delete this comment about being experimental before merge
+              tooltip="复制当前角色"
               tooltipPosition="top"
             />
             {/* BUBBER EDIT ADDITION END */}

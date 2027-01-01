@@ -11,7 +11,7 @@ ADMIN_VERB(map_template_load, R_DEBUG, "地图模板 - 放置", "在你当前所
 
 	var/list/preview = list()
 	var/center
-	var/centeralert = tgui_alert(user,"居中模板。","模板居中",list("Yes","No"))
+	var/centeralert = chinese_tgui_alert_display(user,"要将模板居中吗？","模板居中",list("Yes","No"))
 	switch(centeralert)
 		if("Yes")
 			center = TRUE
@@ -24,7 +24,7 @@ ADMIN_VERB(map_template_load, R_DEBUG, "地图模板 - 放置", "在你当前所
 		SET_PLANE(item, ABOVE_LIGHTING_PLANE, place_on)
 		preview += item
 	user.images += preview
-	if(tgui_alert(user,"确认位置。","模板确认",list("Yes","No")) == "Yes")
+	if(chinese_tgui_alert_display(user,"确认放置在此处吗？","模板确认",list("Yes","No")) == "Yes")
 		if(template.load(T, centered = center))
 			var/affected = template.get_affected_turfs(T, centered = center)
 			for(var/AT in affected)
@@ -46,7 +46,7 @@ ADMIN_VERB(map_template_upload, R_DEBUG, "地图模板 - 上传", "将地图模�
 		to_chat(user, span_warning("文件名必须以“.dmm”结尾：[map]"), confidential = TRUE)
 		return
 	var/datum/map_template/M
-	switch(tgui_alert(user, "这是哪种地图？", "地图类型", list("Normal", "Shuttle", "Cancel")))
+	switch(chinese_tgui_alert_display(user, "这是哪种地图？", "地图类型", list("Normal", "Shuttle", "Cancel")))
 		if("Normal")
 			M = new /datum/map_template(map, "[map]", TRUE)
 		if("Shuttle")
@@ -64,7 +64,7 @@ ADMIN_VERB(map_template_upload, R_DEBUG, "地图模板 - 上传", "将地图模�
 		report_link = " - <a href='byond://?src=[REF(report)];[HrefToken(forceGlobal = TRUE)];show=1'>校验报告</a>"
 		to_chat(user, span_warning("地图模板“[map]”<a href='byond://?src=[REF(report)];[HrefToken()];show=1'>未通过校验</a>。"), confidential = TRUE)
 		if(report.loadable)
-			var/response = tgui_alert(user, "该地图未通过校验，你仍要加载它吗？", "地图错误", list("Cancel", "Upload Anyways"))
+			var/response = chinese_tgui_alert_display(user, "该地图未通过校验，你仍要加载它吗？", "地图错误", list("Cancel", "Upload Anyways"))
 			if(response != "Upload Anyways")
 				return
 		else

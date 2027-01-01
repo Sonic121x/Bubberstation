@@ -29,7 +29,17 @@
 /proc/chinese_zubbers_template_display(value)
 	var/static/list/display_names
 	if(isnull(display_names))
-		display_names = list("Space-Ruin DK Excavator 453" = "太空遗迹 DK 挖掘者453号", "Space Ruin SYN-C Brutus" = "太空遗迹 SYN-C 布鲁图斯号")
+		display_names = list(
+			"Space-Ruin DK Excavator 453" = "太空遗迹 DK 挖掘者453号",
+			"Space Ruin SYN-C Brutus" = "太空遗迹 SYN-C 布鲁图斯号",
+			"---- Lava Ruins ----" = "---- 拉瓦兰遗迹 ----",
+			"---- Moonstation Ruins ----" = "---- 月球站地下遗迹 ----",
+			"---- Moonstation Surface Ruins ----" = "---- 月球站地表遗迹 ----",
+			"Moon-Surface Shattered Temple Fragment" = "月球站地表遗迹：神殿残垣",
+			"Moon-Underground Cazador Nest" = "月球站地下遗迹：卡萨多巢穴",
+			"Condo - Shuttle Home, Docked" = "公寓 - 穿梭机之家（停靠）",
+			"Condo - Shuttle Home, Space" = "公寓 - 穿梭机之家（太空）",
+		)
 	return display_names[value] || value
 
 /proc/chinese_zubbers_job_display(value)

@@ -810,3 +810,31 @@ Potential future ideas:
 	name = "\improper 银河联邦正式领针"
 	desc = "一枚特殊的金色领针，用以表达对联邦的真正忠诚。"
 	greyscale_colors = "#ffff66#0099ff"
+
+/obj/item/clothing/accessory/lone_skirt
+	name = "可调色夹扣式半身裙"
+	desc = "就是条半身裙！用裙子上的夹扣就能把它固定在衣服上。"
+	icon = 'icons/map_icons/clothing/under/dress.dmi'
+	icon_state = "/obj/item/clothing/under/dress/skirt/skyrat/lone_skirt"
+	post_init_icon_state = "lone_skirt"
+	body_parts_covered = GROIN
+	greyscale_config = /datum/greyscale_config/lone_skirt
+	greyscale_config_worn = /datum/greyscale_config/lone_skirt/worn
+	greyscale_colors = "#5f534a"
+	flags_1 = IS_PLAYER_COLORABLE_1
+	minimize_when_attached = TRUE
+	attachment_slot = NONE
+
+/obj/item/clothing/accessory/miniskirt
+	name = "可调色夹扣式迷你裙"
+	desc = "即使按迷你裙的标准来看，这条裙子也相当短。用裙子上的夹扣就能把它固定在衣服上。"
+	icon = 'icons/map_icons/clothing/under/dress.dmi'
+	icon_state = "/obj/item/clothing/under/dress/miniskirt"
+	post_init_icon_state = "miniskirt"
+	greyscale_colors = "#39393f#ffffff#ffffff"
+	greyscale_config = /datum/greyscale_config/miniskirt
+	greyscale_config_worn = /datum/greyscale_config/miniskirt_worn
+	greyscale_config_worn_teshari = /datum/greyscale_config/miniskirt_worn/teshari
+	flags_1 = IS_PLAYER_COLORABLE_1
+	minimize_when_attached = FALSE
+	attachment_slot = NONE

@@ -43,7 +43,7 @@
 
 	else
 		var/datum/map_template/chosen_condo
-		var/map = tgui_input_list(user, "你要入住哪种公寓？","公寓类型", sort_list(SScondos.condo_templates))
+		var/map = chinese_template_choice(user, "你要入住哪种公寓？","公寓类型", sort_list(SScondos.condo_templates), show_original = FALSE)
 		if(!map || !check_target_eligibility(target))
 			return
 		// Possible the room became active after we opened this UI - just enter it with a warning.

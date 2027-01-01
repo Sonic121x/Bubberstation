@@ -211,6 +211,7 @@ const names: Record<string, string> = {
   hshark: '锤头鲨', husky: '哈士奇', 'hybrid coyote': '混血郊狼', hyena: '鬣狗',
   insect: '昆虫', antenna: '触角', insectoid: '昆虫型', 'itty bitty': '微小',
   jackal: '胡狼', jackalope: '鹿角兔', jellyfish: '水母', jungle: '丛林',
+  khanivore: '噬人兽', 'khanivore (large) (wags)': '噬人兽（大型，可摆动）',
   kangaroo: '袋鼠', kitsune: '狐妖', ann: '安', inari: '稻荷', lunasune: '月狐',
   sabresune: '剑狐', septuple: '七尾', tamamo: '玉藻', labrador: '拉布拉多',
   circles: '圆斑', 'covered top': '顶部覆盖', 'painted tip': '染色尾尖',

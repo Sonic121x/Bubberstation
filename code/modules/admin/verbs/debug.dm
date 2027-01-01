@@ -79,16 +79,16 @@ ADMIN_VERB(cmd_del_all_hard, R_DEBUG|R_SPAWN, "硬删除全部", "硬删除指�
 	if(!type_to_del)
 		return
 
-	var/choice = alert(user, "你确定要硬删除此类型吗？这会造成极其严重的卡顿。", "好家伙，出什么事了？", "Yes", "No")
+	var/choice = chinese_admin_native_alert(user, "你确定要硬删除此类型吗？这会造成极其严重的卡顿。", "好家伙，出什么事了？", "Yes", "No")
 	if(choice != "Yes")
 		return
 
-	choice = alert(user, "要预先 qdel 该原子吗？这会显著加快速度，但可能因你搞砸的程度而出问题。", "你到底是怎么搞成这样的", "Yes", "No")
+	choice = chinese_admin_native_alert(user, "要预先 qdel 该原子吗？这会显著加快速度，但可能因你搞砸的程度而出问题。", "你到底是怎么搞成这样的", "Yes", "No")
 	var/should_pre_qdel = TRUE
 	if(choice == "No")
 		should_pre_qdel = FALSE
 
-	choice = alert(user, "好，最后一件事：你要让位给游戏主循环，还是一次全部做完？记住，这些是硬删除。", "我的老天啊", "Yield", "Ignore the server")
+	choice = chinese_admin_native_alert(user, "好，最后一件事：你要让位给游戏主循环，还是一次全部做完？记住，这些是硬删除。", "我的老天啊", "Yield", "Ignore the server")
 	var/should_check_tick = TRUE
 	if(choice == "Ignore the server")
 		should_check_tick = FALSE
@@ -166,7 +166,7 @@ ADMIN_VERB(cmd_admin_grantfullaccess, R_DEBUG, "授予全部权限", "为某个�
 ADMIN_VERB(cmd_assume_direct_control, R_ADMIN, "直接接管控制", "直接接管某个生物的控制权。", ADMIN_CATEGORY_DEBUG)
 	VERB_ARG_TYPED(M, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob)
 	if(M.ckey)
-		if(tgui_alert(user,"该生物目前由[M.key]控制。你确定要接管它吗？[M.key]将变为幽灵。",,list("Yes","No")) != "Yes")
+		if(chinese_tgui_alert_display(user,"该生物目前由[M.key]控制。你确定要接管它吗？[M.key]将变为幽灵。",,list("Yes","No")) != "Yes")
 			return
 	if(!M || QDELETED(M))
 		to_chat(user, span_warning("目标生物已不存在。"))
@@ -189,14 +189,14 @@ ADMIN_VERB(cmd_give_direct_control, R_ADMIN, "交出直接控制", "把某个生
 	if(!M)
 		return
 	if(M.ckey)
-		if(tgui_alert(user,"该生物目前由[M.key]控制。你确定要把它的控制权交给别人吗？[M.key]将变为幽灵。",,list("Yes","No")) != "Yes")
+		if(chinese_tgui_alert_display(user,"该生物目前由[M.key]控制。你确定要把它的控制权交给别人吗？[M.key]将变为幽灵。",,list("Yes","No")) != "Yes")
 			return
 	var/client/newkey = tgui_input_list(user, "选择要接管控制的玩家。", "新玩家", sort_list(GLOB.clients))
 	if(isnull(newkey))
 		return
 	var/mob/oldmob = newkey.mob
 	var/delmob = FALSE
-	if((isobserver(oldmob) || tgui_alert(user,"要删除[newkey]原来的生物吗？","删除？",list("Yes","No")) != "No"))
+	if((isobserver(oldmob) || chinese_tgui_alert_display(user,"要删除[newkey]原来的生物吗？","删除？",list("Yes","No")) != "No"))
 		delmob = TRUE
 	if(!M || QDELETED(M))
 		to_chat(user, span_warning("目标生物已不存在，正在中止。"))
@@ -504,7 +504,7 @@ ADMIN_VERB(modify_goals, R_ADMIN, "修改目标", "修改本班次的站点目�
 	browser.open()
 
 ADMIN_VERB(debug_mob_lists, R_DEBUG, "调试生物列表", "当你就是得知道的时候。", ADMIN_CATEGORY_DEBUG)
-	var/chosen_list = tgui_input_list(user, "哪个列表？", "选择列表", list("Players","Admins","Mobs","Living Mobs","Dead Mobs","Clients","Joined Clients"))
+	var/chosen_list = chinese_admin_option_choice(user, "哪个列表？", "选择列表", list("Players","Admins","Mobs","Living Mobs","Dead Mobs","Clients","Joined Clients"))
 	if(isnull(chosen_list))
 		return
 	switch(chosen_list)
@@ -637,7 +637,7 @@ ADMIN_VERB(place_ruin, R_DEBUG, "生成遗迹", "尝试随机放置指定的遗�
 		return
 	var/datum/map_template/ruin/template = data[1]
 	if (exists[template])
-		var/response = tgui_alert(user,"已经存在一个[template]。", "生成遗迹", list("Jump", "Place Another"))
+		var/response = chinese_tgui_alert_display(user,"已存在遗迹“[chinese_template_display(template.name)]”。", "生成遗迹", list("Jump", "Place Another"))
 		if (!response)
 			return
 		if (response == "Jump")
@@ -648,7 +648,7 @@ ADMIN_VERB(place_ruin, R_DEBUG, "生成遗迹", "尝试随机放置指定的遗�
 	seedRuins(SSmapping.levels_by_trait(data[2]), max(1, template.cost), data[3], list(ruinname = template), immediate_load = TRUE)
 	if (GLOB.ruin_landmarks.len > len)
 		var/obj/effect/landmark/ruin/landmark = GLOB.ruin_landmarks[GLOB.ruin_landmarks.len]
-		log_admin("[key_name(user)] randomly spawned ruin [ruinname] at [COORD(landmark)].")
+		log_admin("[key_name(user)] 在 [COORD(landmark)] 随机生成了遗迹“[chinese_template_display(template.name)]”。")
 		user.mob.forceMove(get_turf(landmark))
 		to_chat(user, span_name(chinese_template_display(template.name)), confidential = TRUE)
 		to_chat(user, span_italics("[template.description]"), confidential = TRUE)
@@ -682,7 +682,7 @@ ADMIN_VERB(test_pathfinding, R_DEBUG, "切换寻路测试", "启用/禁用寻路
 		QDEL_NULL(user.holder.path_debug)
 
 ADMIN_VERB(clear_turf_reservations, R_DEBUG, "清除动态地格预留", "释放所有预留空间，将其恢复为回合开始时的状态。", ADMIN_CATEGORY_DEBUG)
-	var/answer = tgui_alert(
+	var/answer = chinese_tgui_alert_display(
 		user,
 		"警告：这会把所有预留空间彻底清空！任何正在移动的穿梭机、电梯或进行中的摄影都将被删除！",
 		"确定要清空动态地格吗？",
@@ -744,14 +744,14 @@ ADMIN_VERB(show_line_profiling, R_DEBUG, "显示逐行性能分析", "显示来�
 		"Total Time" = GLOBAL_PROC_REF(cmp_profile_time_dsc),
 		"Call Count" = GLOBAL_PROC_REF(cmp_profile_count_dsc),
 	)
-	var/sort = input(user, "排序方式？", "排序方式", "Avg time") as null|anything in sortlist
+	var/sort = chinese_admin_option_choice(user, "排序方式？", "排序方式", sortlist, "Avg time")
 	if (!sort)
 		return
 	sort = sortlist[sort]
 	profile_show(user, sort)
 
 ADMIN_VERB(reload_configuration, R_DEBUG, "重新加载配置", "从磁盘的默认路径重新加载配置，抹除本回合内的所有修改。", ADMIN_CATEGORY_DEBUG)
-	if(tgui_alert(user, "你绝对确定要从磁盘默认路径重新加载配置，并抹除本回合内的所有修改吗？", "确定要重置吗？", list("No", "Yes")) != "Yes")
+	if(chinese_tgui_alert_display(user, "你绝对确定要从磁盘默认路径重新加载配置，并抹除本回合内的所有修改吗？", "确定要重置吗？", list("No", "Yes")) != "Yes")
 		return
 	config.admin_reload()
 
@@ -1007,7 +1007,7 @@ ADMIN_VERB(show_powernets, R_DEBUG, "为电网着色", "用不同颜色标记每
 			marker.powernet_owner = REF(net)
 
 ADMIN_VERB(count_instances, R_DEBUG, "统计原子/数据对象", "统计每种类型的原子或数据对象实例数量，然后输出为可下载的 JSON 文件。", ADMIN_CATEGORY_DEBUG)
-	var/option = tgui_alert(user, "你想统计哪种类型的实例？", "实例统计", list("Atoms", "Datums"))
+	var/option = chinese_tgui_alert_display(user, "你想统计哪种类型的实例？", "实例统计", list("Atoms", "Datums"))
 	if(!option)
 		return
 	var/list/result
@@ -1052,17 +1052,17 @@ ADMIN_VERB(count_instances, R_DEBUG, "统计原子/数据对象", "统计每种�
 ADMIN_VERB_VISIBILITY(export_save_to_dev_preference, ADMIN_VERB_VISIBLITY_FLAG_LOCALHOST)
 ADMIN_VERB(export_save_to_dev_preference, R_DEBUG, "导出存档为开发者偏好", "将你的存档文件导出，供连接到你本机服务器的访客使用。", ADMIN_CATEGORY_SERVER)
 	if(!user.is_localhost())
-		tgui_alert(user, "你现在不该使用这个！", "导出失败", list("OK"))
+		chinese_tgui_alert_display(user, "你现在不该使用这个！", "导出失败", list("OK"))
 		log_admin("[key_name(user)]尝试将偏好导出到[DEV_PREFS_PATH]，此功能通常仅限本机使用！")
 		stack_trace("非本机用户调用了“导出存档为开发者偏好”！")
 		return
 	if(is_guest_key(user.key))
-		tgui_alert(user, "访客没有可导出的偏好设置。", "导出失败", list("OK"))
+		chinese_tgui_alert_display(user, "访客没有可导出的偏好设置。", "导出失败", list("OK"))
 		return
 	var/datum/preferences/user_prefs = user.prefs
 	var/datum/json_savefile/dev_save = new(DEV_PREFS_PATH)
 	user_prefs.save_preferences()
 	user_prefs.savefile.copy_to_savefile(dev_save)
 	dev_save.save()
-	tgui_alert(user, "已将偏好导出到[DEV_PREFS_PATH]。 \
+	chinese_tgui_alert_display(user, "已将偏好导出到[DEV_PREFS_PATH]。 \
 		下次你以访客身份开启本机服务器时，将直接使用此存档文件。", "导出完成", list("OK thanks"))

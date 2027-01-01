@@ -32,6 +32,14 @@
 	name = "乳胶女仆围裙"
 	item_path = /obj/item/clothing/accessory/lewdapron
 
+/datum/loadout_item/accessory/lone_skirt
+	name = "可调色夹扣式半身裙"
+	item_path = /obj/item/clothing/accessory/lone_skirt
+
+/datum/loadout_item/accessory/miniskirt
+	name = "可调色夹扣式迷你裙"
+	item_path = /obj/item/clothing/accessory/miniskirt
+
 //No red armband for obvious reasons.
 
 /*

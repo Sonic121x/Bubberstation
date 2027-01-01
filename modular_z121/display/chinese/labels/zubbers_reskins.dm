@@ -4,6 +4,7 @@
 	if(isnull(translations))
 		translations = list(
 			"Standard" = "标准", "Black" = "黑色", "Sunglasses" = "太阳镜", "Plain Black" = "纯黑色",
+			"Allstar" = "群星", "Nanotrasen" = "纳米传讯", "Legacy" = "旧版",
 			"Greatcoat" = "长大衣", "Trenchcoat" = "风衣", "Trenchcloak" = "风衣斗篷", "korve" = "科尔韦", "default" = "默认",
 			"Pink" = "粉色", "Teal" = "青色",
 			"Bronze" = "青铜",

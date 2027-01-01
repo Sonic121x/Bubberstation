@@ -13,7 +13,7 @@
 	AddElement(/datum/element/update_icon_blocker)
 	. = ..()
 	employee_name = new_employee_name
-	name = "paper- [employee_name] 的雇佣合同"
+	name = "纸张 - [employee_name] 的雇佣合同"
 	add_raw_text("\
 	<center><font size=3>雇佣条件</center><font size=2>\
 	<br><hr><br>\
@@ -22,7 +22,7 @@
 	<br>\
 	<br><font size=3>兹证明：<font size=2>\
 	<br>\
-	鉴于，<i><u>雇员</u></i>为自然出生的人类、可接受的人形生物，或已证明具备智识的合成人形生物，其所具备的技能可\
+	<br>鉴于，<i><u>雇员</u></i>为自然出生的人类、符合要求的人形生物，或已证明具备智识的合成人形生物，其所具备的技能可\
 	协助<i><u>雇主</u></i>，且其有意受雇于<i><u>雇主</u></i>。\
 	<br>鉴于，<i><u>雇主</u></i>同意根据当地情况尽力及时向<i><u>雇员</u></i>支付报酬，\
 	以换取<i><u>雇员</u></i>完成其所分配岗位公告中所述的工作职责。\
@@ -42,8 +42,7 @@
 	<br>最后，<i><u>雇员</u></i>理解<i><u>雇主</u></i>不受与其相同的合同原则约束，并可在任何时候终止合同，\
 	无论出于何种理由，必要时无需事先警告。<i><u>雇员</u></i>同意将一切雇佣纠纷提交给指定的\
 	人事主管或纠纷发生时站内的中央指挥部代表处理。争议时可有<i><u>雇主</u></i>签约的律师在场，\
-	前提是<i><u>雇员</u></i>提出请求。工资不可协商，站内任何人（包括舰长）都无权提高薪资，\
-	因此<i><u>雇员</u></i>同意通过正当渠道处理薪资纠纷，否则将承担违约风险。\
+	前提是<i><u>雇员</u></i>提出请求。\
 	<br><br>签署：\
 	<br><span style=\"color:black;font-family:'Segoe Script';\"><p><b>[employee_name]</b></p></span>\
 	<br><br>\

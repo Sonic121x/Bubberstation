@@ -50,9 +50,10 @@
 		return variants[variant] ? "[shuttle_kinds[kind]]（[variants[variant]]）" : value
 	return chinese_zubbers_template_display(value)
 
-/proc/chinese_template_choice(user, message, title, list/choices)
+/proc/chinese_template_choice(user, message, title, list/choices, show_original = TRUE)
 	var/list/display_choices = list()
 	for(var/value in choices)
-		display_choices["[chinese_template_display(value)] ([value])"] = value
+		var/label = chinese_template_display(value)
+		display_choices[show_original ? "[label] ([value])" : label] = value
 	var/selection = tgui_input_list(user, message, title, display_choices)
 	return isnull(selection) ? null : display_choices[selection]

@@ -12,8 +12,9 @@
 #define COMPANY_SCARBOROUGH "上面印有<b>[span_orange("斯卡伯勒军火公司")]</b>的标记。"
 #define COMPANY_INTERDYNE "上面印有<b>[span_cyan("英特戴恩制药公司")]</b>的标记。"
 
-#define COMPANY_ALLSTAR "上面印有<b>[span_red("群星激光公司")]</b>的标记。"
+#define COMPANY_ALLSTAR "上面用激光蚀刻着一颗<b>[span_red("五角流星")]</b>，旁边是<b>[span_red("群星激光公司")]</b>的字样。"
 #define COMPANY_MICRON "上面刻有<b>[span_cyan("微米控制系统公司")]</b>的标记。"
+#define COMPANY_ALLSTAR_NT "上面用激光蚀刻着一颗<b>[span_red("五角流星")]</b>，旁边是<b>[span_blue("纳米传讯军械部")]</b>的字样。"
 
 #define COMPANY_SZOT "上面刻着一顶小小的<b>[span_engradio("三尖王冠")]</b>，旁边是<b>[span_engradio("绍特动力公司")]</b>的字样。"
 #define COMPANY_TKACH "上面印有<b>[span_robot("特卡奇设计局")]</b>的标记。"

@@ -291,8 +291,8 @@ SUBSYSTEM_DEF(gamemode)
 		if(!(dropped_mind in event.setup_minds))
 			continue
 		event.drop_setup_mind(dropped_mind)
-		log_game("[key_name(dropped_mind)] was selected for antagonist role [event.antag_flag] but could not be given any job, skipping.")
-		message_admins(span_yellowteamradio("[key_name_admin(dropped_mind)] was selected for antagonist role [event.antag_flag] but could not be given any job, skipping."))
+		log_game("[key_name(dropped_mind)] 被选中担任反派角色[chinese_poll_role_display(event.antag_flag)]，但未能分配到任何职位，已跳过。")
+		message_admins(span_yellowteamradio("[key_name_admin(dropped_mind)] 被选中担任反派角色[chinese_poll_role_display(event.antag_flag)]，但未能分配到任何职位，已跳过。"))
 
 /// Cancels roundstart events attempted during a failed setup, or it'll go into a retry loop
 /datum/controller/subsystem/gamemode/proc/cancel_roundstart_events()
@@ -305,7 +305,7 @@ SUBSYSTEM_DEF(gamemode)
 				antag_event.drop_setup_mind(antag_mind)
 		event.control.occurrences--
 		event.kill()
-		log_dynamic("Cancelled leftover roundstart event [event.control.name] from a failed setup.")
+		log_dynamic("已取消初始化失败后残留的回合开始事件 [chinese_force_event_name(event.control)]。")
 
 /// Gets the correct popcount, returning READY people if roundstart, and active people if not.
 /datum/controller/subsystem/gamemode/proc/get_correct_popcount()
@@ -401,9 +401,9 @@ SUBSYSTEM_DEF(gamemode)
 	var/datum/scheduled_event/scheduled = new (passed_event, world.time + passed_time, passed_cost, passed_ignore, passed_announce)
 	var/round_started = SSticker.HasRoundStarted()
 	if(round_started)
-		message_admins("事件：[passed_event] 已预定在 [passed_time / 10] 秒后运行。（<a href='byond://?src=[REF(scheduled)];action=cancel'>取消</a>）（<a href='byond://?src=[REF(scheduled)];action=refund'>退还</a>）")
+		message_admins("事件：[chinese_force_event_name(passed_event)] 已预定在 [passed_time / 10] 秒后运行。（<a href='byond://?src=[REF(scheduled)];action=cancel'>取消</a>）（<a href='byond://?src=[REF(scheduled)];action=refund'>退还</a>）")
 	else //Only roundstart events can be scheduled before round start
-		message_admins("事件：[passed_event] 已预定在回合开始时运行。（<a href='byond://?src=[REF(scheduled)];action=cancel'>取消</a>）")
+		message_admins("事件：[chinese_force_event_name(passed_event)] 已预定在回合开始时运行。（<a href='byond://?src=[REF(scheduled)];action=cancel'>取消</a>）")
 	scheduled_events += scheduled
 
 /datum/controller/subsystem/gamemode/proc/update_crew_infos()
