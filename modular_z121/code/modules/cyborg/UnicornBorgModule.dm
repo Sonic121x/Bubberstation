@@ -588,10 +588,6 @@
 	name = "\improper 科技手术铺巾"
 	desc = "纳米传讯牌电子手术铺巾,铺巾本身可以通过显影指导手术步骤,这张铺巾已经下载了所有已知最先进的手术."
 
-/obj/item/surgical_processor/surgical_drapes/Initialize(mapload)
-	. = ..()
-	AddElement(/datum/element/surgery_aid, name)
-
 /obj/item/surgical_processor/surgical_drapes/admin
 	loaded_surgeries = list(
 		/datum/surgery_operation/basic/tend_wounds/combo/upgraded/master,
