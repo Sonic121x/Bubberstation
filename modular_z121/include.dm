@@ -17,6 +17,7 @@
 #include "code/modules/cyborg/cyborgAndOtherInteract.dm"
 #include "code/modules/fixes/detectiveTempFix.dm"
 #include "code/modules/events/Eventcontrol.dm"
+#include "code/modules/events/telecomms_disruption.dm"
 #include "code/modules/tiles/FloorReskin.dm"
 #include "code/modules/admin/Hypo.dm"
 #include "code/modules/loadouts/loadout.dm"
